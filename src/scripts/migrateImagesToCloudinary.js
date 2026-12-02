@@ -79,9 +79,10 @@ async function main() {
 
     if (dryRun) return;
 
-    const chapters = JSON.parse(await readFile(config.dataFile, "utf-8")).Chapters;
+    const document = JSON.parse(await readFile(config.dataFile, "utf-8"));
+    const chapters = document.Chapters;
     const updated = applyCovers(chapters, urlByVolume);
-    await writeJsonAtomic(config.dataFile, { Chapters: chapters });
+    await writeJsonAtomic(config.dataFile, document);
 
     const withoutCloudCover = chapters.filter((c) => !/^https?:\/\//.test(c.Cover ?? "")).length;
     console.log(`\nUploaded: ${urlByVolume.size}/${files.length} | chapters updated: ${updated} | chapters still without a Cloudinary cover: ${withoutCloudCover}`);

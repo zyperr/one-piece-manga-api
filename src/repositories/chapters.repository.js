@@ -4,14 +4,18 @@ import { httpError } from "../utils/httpError.js";
 
 // Data access layer. Today it is a JSON file; replacing it with a database only touches this file.
 export function createChaptersRepository(dataFile) {
-    let cache = null;
+    let cache = null; // the whole file: { Chapters, Volumes, ... }
     let queue = Promise.resolve(); // serializes the writes
 
-    async function load() {
+    async function loadDocument() {
         if (!cache) {
-            cache = JSON.parse(await readFile(dataFile, "utf-8")).Chapters;
+            cache = JSON.parse(await readFile(dataFile, "utf-8"));
         }
         return cache;
+    }
+
+    async function load() {
+        return (await loadDocument()).Chapters;
     }
 
     return {
@@ -32,12 +36,13 @@ export function createChaptersRepository(dataFile) {
         // The duplicate check and the write happen inside the queue, so two concurrent requests can't clash
         create(chapter) {
             const run = queue.then(async () => {
-                const chapters = await load();
-                if (chapters.some((item) => item.Chapter === chapter.Chapter)) {
+                const document = await loadDocument();
+                if (document.Chapters.some((item) => item.Chapter === chapter.Chapter)) {
                     throw httpError(409, `Chapter ${chapter.Chapter} already exists`);
                 }
-                const next = [...chapters, chapter];
-                await writeJsonAtomic(dataFile, { Chapters: next });
+                // keep every other key of the file (e.g. Volumes)
+                const next = { ...document, Chapters: [...document.Chapters, chapter] };
+                await writeJsonAtomic(dataFile, next);
                 cache = next;
                 return chapter;
             });

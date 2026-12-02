@@ -82,6 +82,19 @@ The covers used to live in `public/imgs`. To upload them to Cloudinary and updat
 It can be run again safely (existing images are not overwritten). After that you can delete `public/imgs` from the repository.
 
 
+### Updating the data from the wiki
+
+```bash
+  pnpm scrap
+```
+Downloads the volumes page through the official [MediaWiki API](https://onepiece.fandom.com/api.php) of the wiki (no browser window, nothing to verify) and updates `data/data.json`. It reads the HTML in a headless Chromium that never visits the wiki, so puppeteer must be allowed to install it (`pnpm approve-builds`). Ids, covers and summaries that are already stored are kept.
+
+If Cloudflare also blocks the download, open the url that the error shows in your normal browser, save the JSON and run `pnpm scrap --file <saved file>`.
+
+What it stores in `data/data.json`:
+- `Chapters`: every chapter, now also with `TextJapanese` and `TextRomaji`.
+- `Volumes` (new): one entry per volume with `Japan` and `US` editions (`Title`, `ReleaseDate` as `YYYY-MM-DD`, `Pages`, `Isbn`), `CoverCharacters` and the numbers of its `Chapters`. The API does not serve it yet.
+
 ## API Reference
 ### little thing you'll need to know.
 The `Cover` of every chapter is the full url of the volume cover hosted on Cloudinary, so you can use it directly in an `<img>`.
