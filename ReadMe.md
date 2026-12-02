@@ -100,6 +100,16 @@ Downloads the volumes page through the official [MediaWiki API](https://onepiece
 
 If Cloudflare also blocks the download, open the url that the error shows in your normal browser, save the JSON and run `pnpm scrap --file <saved file>`.
 
+### Summaries of new chapters
+
+```bash
+  pnpm scrap:chapters                          # only chapters that have no summary yet
+  pnpm scrap:chapters --from 1111 --to 1190    # a range
+  pnpm scrap:chapters --all                    # every chapter (~1200 requests, slow)
+  pnpm scrap:chapters --dry-run                # just lists the chapters it would fetch
+```
+Fills `ShortSummary`, `CoverPageInfo` and `coverChapter` from each chapter page, one request per chapter through the wiki API (with a short pause). It saves progress every 20 chapters, never erases a stored value with an empty one, and lists the chapters that had no cover image or failed (run it again to retry them).
+
 What it stores in `data/data.json`:
 - `Chapters`: every chapter, now also with `TextJapanese` and `TextRomaji`.
 - `Volumes` (new): one entry per volume with `Japan` and `US` editions (`Title`, `ReleaseDate` as `YYYY-MM-DD`, `Pages`, `Isbn`), `CoverCharacters` and the numbers of its `Chapters`. The API does not serve it yet.
