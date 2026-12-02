@@ -10,6 +10,7 @@ const app = createApp({
     imageService: { uploadVolumeCover },
     apiKey: config.apiKey,
     uploadMaxBytes: config.uploadMaxBytes,
+    coverWidth: config.coverWidth,
 });
 
 if (!config.apiKey) {

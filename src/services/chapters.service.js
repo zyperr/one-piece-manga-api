@@ -1,6 +1,7 @@
 import { v4 as uuidv4 } from "uuid";
 import { pagination } from "../utils/pagination.js";
 import { httpError } from "../utils/httpError.js";
+import { withDeliveryCover } from "../utils/coverUrl.js";
 
 // "Volume_12" / "volume_12" -> 12
 const parseVolume = (volume) => parseInt(String(volume).split("_")[1], 10);
@@ -16,7 +17,9 @@ function toResult(chapters, { pages, currentPage }) {
 }
 
 // Business logic. It doesn't know about Express or about where the data/images are stored.
-export function createChaptersService({ chaptersRepository, imageService }) {
+export function createChaptersService({ chaptersRepository, imageService, coverWidth = 600 }) {
+    const present = (chapter) => withDeliveryCover(chapter, coverWidth);
+
     async function listByVolume(volume) {
         const chapters = await chaptersRepository.findByVolume(parseVolume(volume));
         return toResult(chapters, { pages: 1, currentPage: 1 });
@@ -45,7 +48,7 @@ export function createChaptersService({ chaptersRepository, imageService }) {
             if (result.dataPerPage === 0) {
                 throw httpError(404, "No items found");
             }
-            return result;
+            return { ...result, chapters: result.chapters.map(present) };
         },
 
         async getById(id) {
@@ -53,7 +56,7 @@ export function createChaptersService({ chaptersRepository, imageService }) {
             if (!chapter) {
                 throw httpError(404, `chapter ${id} not found`);
             }
-            return chapter;
+            return present(chapter);
         },
 
         // `data` was already validated and converted by the Joi schema (see schemas/chapters.schema.js)
@@ -67,7 +70,7 @@ export function createChaptersService({ chaptersRepository, imageService }) {
             chapter.id = uuidv4();
             const cover = await resolveCover(chapter, coverFile);
             if (cover) chapter.Cover = cover;
-            return chaptersRepository.create(chapter);
+            return present(await chaptersRepository.create(chapter));
         },
     };
 }

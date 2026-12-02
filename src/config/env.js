@@ -16,6 +16,8 @@ export const config = {
     // Secret that protects the write endpoints (sent in the x-api-key header)
     apiKey: process.env.API_KEY || "",
     dataFile: path.join(rootDir, "data", "data.json"),
+    // Width (px) of the covers that the API delivers; the full size is in CoverOriginal
+    coverWidth: Number(process.env.COVER_WIDTH) || 600,
     uploadMaxBytes: Number(process.env.UPLOAD_MAX_BYTES) || 5 * 1024 * 1024,
     cloudinary: {
         // Either CLOUDINARY_URL (cloudinary://key:secret@cloud) or the three variables below

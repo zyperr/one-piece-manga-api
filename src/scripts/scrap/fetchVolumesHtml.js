@@ -1,9 +1,9 @@
 import { readFile } from "fs/promises";
 
-const API_URL = "https://onepiece.fandom.com/api.php";
+export const API_URL = "https://onepiece.fandom.com/api.php";
 const PAGE = "Chapters_and_Volumes/Volumes";
 // MediaWiki asks API clients to say who they are
-const USER_AGENT = "one-piece-manga-api/1.0 (+https://github.com/zyperr/one-piece-manga-api)";
+export const USER_AGENT = "one-piece-manga-api/1.0 (+https://github.com/zyperr/one-piece-manga-api)";
 
 // Downloads the HTML of the volumes page through the official MediaWiki API of the wiki.
 export async function fetchVolumesHtml({ fetchImpl = fetch } = {}) {

@@ -9,12 +9,12 @@ import { createUpload } from "./middlewares/upload.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 
 // Builds the Express app from its dependencies (no listen, no env access): easy to test.
-export function createApp({ chaptersRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024 }) {
+export function createApp({ chaptersRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600 }) {
     const app = express();
 
-    const chaptersService = createChaptersService({ chaptersRepository, imageService });
+    const chaptersService = createChaptersService({ chaptersRepository, imageService, coverWidth });
     const chaptersController = createChaptersController({ chaptersService });
-    const volumesService = createVolumesService({ chaptersRepository });
+    const volumesService = createVolumesService({ chaptersRepository, coverWidth });
     const volumesController = createVolumesController({ volumesService });
 
     app.disable("x-powered-by");

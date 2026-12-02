@@ -26,7 +26,8 @@
     "start": "node src/server.js",
     "scrap": "node src/scripts/scrap/scrapVolumes.js",
     "migrate:images": "node src/scripts/migrateImagesToCloudinary.js",
-    "test": "node --test"
+    "test": "node --test",
+    "covers:missing": "node src/scripts/fetchMissingCovers.js"
   },
   "dependencies": {
     "cloudinary": "^2.5.0",

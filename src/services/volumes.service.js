@@ -1,14 +1,15 @@
 import { pagination } from "../utils/pagination.js";
 import { httpError } from "../utils/httpError.js";
+import { withDeliveryCover } from "../utils/coverUrl.js";
 
 // Business logic of the volumes. The cover is not stored in the volume: it is the one its chapters have.
-export function createVolumesService({ chaptersRepository }) {
+export function createVolumesService({ chaptersRepository, coverWidth = 600 }) {
     async function withCovers(volumes) {
         const covers = new Map();
         for (const chapter of await chaptersRepository.findAll()) {
             if (chapter.Cover && !covers.has(chapter.Volume)) covers.set(chapter.Volume, chapter.Cover);
         }
-        return volumes.map((volume) => ({ ...volume, Cover: covers.get(volume.Volume) ?? null }));
+        return volumes.map((volume) => withDeliveryCover({ ...volume, Cover: covers.get(volume.Volume) ?? null }, coverWidth));
     }
 
     return {

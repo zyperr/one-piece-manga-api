@@ -63,6 +63,7 @@ Create your environment file and fill it in (see `.env.example`)
 | `CLOUDINARY_FOLDER` | no | Folder for the covers. Default `one-piece-manga-api/volumes`. |
 | `PORT` | no | Default `8080`. |
 | `UPLOAD_MAX_BYTES` | no | Max size of an uploaded image. Default 5 MB. |
+| `COVER_WIDTH` | no | Width in px of the covers the API delivers. Default `600`. |
 
 Start the server
 
@@ -82,6 +83,14 @@ The covers used to live in `public/imgs`. To upload them to Cloudinary and updat
 It can be run again safely (existing images are not overwritten). After that you can delete `public/imgs` from the repository.
 
 
+### Covers that are still missing
+
+```bash
+  pnpm covers:missing --dry-run   # shows which volumes have no Cloudinary cover and where the wiki has the image
+  pnpm covers:missing             # uploads them to Cloudinary and updates data/data.json
+```
+It looks the images up through the wiki's official API (`File:Volume N.png`). Existing Cloudinary images are never overwritten, so it can be run again safely. Use `--volumes 19,44` to limit it to some volumes. To replace a wrong image that is already on Cloudinary use `pnpm covers:missing --volumes 110 --replace` (add `--dry-run` first).
+
 ### Updating the data from the wiki
 
 ```bash
@@ -97,7 +106,7 @@ What it stores in `data/data.json`:
 
 ## API Reference
 ### little thing you'll need to know.
-The `Cover` of every chapter is the full url of the volume cover hosted on Cloudinary, so you can use it directly in an `<img>`.
+`Cover` is the url of the volume cover on Cloudinary, **reduced** (600 px wide, automatic quality and format: a few KB instead of several MB), so you can use it directly in an `<img>`. `CoverOriginal` is the full size image. Chapters and volumes without a Cloudinary image have neither of the two.
 #### Get all items
 
 ```http
@@ -141,7 +150,7 @@ Requires the `x-api-key` header (the `API_KEY` of your `.env`). Without it, or w
 | `Cover` | file (jpg, png, webp, max 5 MB) | no | Uploaded to Cloudinary. If missing, the cover of the volume is reused when it exists |
 | `ShortSummary`, `CoverPageInfo`, `coverChapter` | string | no | |
 
-`id` is generated automatically and unknown fields are ignored.
+`id` is generated automatically and unknown fields are ignored. The answer has the same `Cover` / `CoverOriginal` pair as the GET endpoints.
 
 #### Request example
 ```bash
