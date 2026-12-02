@@ -182,3 +182,57 @@ curl -X POST http://localhost:8080/api/chapters \
 | `413` | Image bigger than the limit |
 | `502` | Cloudinary rejected the upload |
 | `503` | `API_KEY` or Cloudinary not configured |
+
+
+## Volumes
+
+Data that the scraper stores in `data/data.json` (`Volumes`), sorted by volume number. The `Cover` is the one its chapters have (`null` if the volume has no cover yet).
+
+#### Get all volumes
+
+```http
+  GET /api/volumes
+```
+| Parameter | Type | Description | optional | min | max | default |
+| :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
+| `page` | `integer` | select a page | `true` | `1` | - | `1` |
+| `perPage` | `integer` | amount of elements per page | `true` | `1` | `10` | `10` |
+
+```json
+{
+  "volumes": [ { "...": "see below" } ],
+  "totalItems": 116,
+  "pages": 12,
+  "dataPerPage": 10,
+  "currentPage": 1
+}
+```
+
+#### Get a volume
+
+```http
+  GET /api/volumes/:number
+```
+`number` must be an integer >= 1 (`400` otherwise, `404` if the volume does not exist).
+
+```json
+{
+  "Volume": 1,
+  "Japan": {
+    "Title": "ROMANCE DAWN—冒険の夜明け—",
+    "ReleaseDate": "1997-12-24",
+    "Pages": 208,
+    "Isbn": "978-4-08-872509-3"
+  },
+  "US": {
+    "Title": "Romance Dawn",
+    "ReleaseDate": "2003-06-30",
+    "Pages": 216,
+    "Isbn": "978-1-56931-901-7"
+  },
+  "CoverCharacters": ["Monkey D. Luffy", "Roronoa Zoro", "Nami"],
+  "Chapters": [1, 2, 3, 4, 5, 6, 7, 8],
+  "Cover": "https://res.cloudinary.com/<cloud>/image/upload/.../volume-1.png"
+}
+```
+`Chapters` are chapter numbers: get the full chapters with `GET /api/chapters?volume=Volume_1`. Dates are `YYYY-MM-DD` and any field of an edition can be `null` when the wiki doesn't have it yet.

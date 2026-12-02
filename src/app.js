@@ -1,6 +1,8 @@
 import express from "express";
 import { createChaptersService } from "./services/chapters.service.js";
+import { createVolumesService } from "./services/volumes.service.js";
 import { createChaptersController } from "./controllers/chapters.controller.js";
+import { createVolumesController } from "./controllers/volumes.controller.js";
 import { createRouter } from "./routes/index.js";
 import { requireApiKey } from "./middlewares/auth.js";
 import { createUpload } from "./middlewares/upload.js";
@@ -12,6 +14,8 @@ export function createApp({ chaptersRepository, imageService, apiKey, uploadMaxB
 
     const chaptersService = createChaptersService({ chaptersRepository, imageService });
     const chaptersController = createChaptersController({ chaptersService });
+    const volumesService = createVolumesService({ chaptersRepository });
+    const volumesController = createVolumesController({ volumesService });
 
     app.disable("x-powered-by");
     app.set("json spaces", 2);
@@ -20,6 +24,7 @@ export function createApp({ chaptersRepository, imageService, apiKey, uploadMaxB
 
     app.use(createRouter({
         chaptersController,
+        volumesController,
         requireApiKey: requireApiKey(apiKey),
         upload: createUpload({ maxBytes: uploadMaxBytes }),
     }));

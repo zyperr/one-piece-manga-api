@@ -2,7 +2,7 @@ import { readFile } from "fs/promises";
 import { writeJsonAtomic } from "../utils/fs.js";
 import { httpError } from "../utils/httpError.js";
 
-// Data access layer. Today it is a JSON file; replacing it with a database only touches this file.
+// Data access layer for chapters and volumes. Today it is a JSON file; replacing it with a database only touches this file.
 export function createChaptersRepository(dataFile) {
     let cache = null; // the whole file: { Chapters, Volumes, ... }
     let queue = Promise.resolve(); // serializes the writes
@@ -20,6 +20,17 @@ export function createChaptersRepository(dataFile) {
 
     return {
         findAll: () => load(),
+
+        // volumes, sorted by number (data/data.json -> Volumes, written by `pnpm scrap`)
+        async findAllVolumes() {
+            const { Volumes = [] } = await loadDocument();
+            return [...Volumes].sort((a, b) => a.Volume - b.Volume);
+        },
+
+        async findVolumeByNumber(number) {
+            const { Volumes = [] } = await loadDocument();
+            return Volumes.find((item) => item.Volume === number);
+        },
 
         async findById(id) {
             return (await load()).find((item) => item.id === id);

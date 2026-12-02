@@ -18,6 +18,15 @@ const chapters = Array.from({ length: 25 }, (_, i) => ({
     Cover: `https://img.example/volume-${Math.floor(i / 10) + 1}.png`,
 }));
 
+// 12 volumes; the chapters above only belong to volumes 1-3, so volume 12 has no cover
+const volumes = Array.from({ length: 12 }, (_, i) => ({
+    Volume: i + 1,
+    Japan: { Title: `JP ${i + 1}`, ReleaseDate: "1997-12-24", Pages: 208, Isbn: "978-4-08-872509-3" },
+    US: { Title: `US ${i + 1}`, ReleaseDate: "2003-06-30", Pages: 216, Isbn: null },
+    CoverCharacters: ["Luffy"],
+    Chapters: [],
+})).reverse(); // stored out of order on purpose: the API sorts them
+
 let server, base, dataFile, uploads;
 
 const fakeImageService = {
@@ -41,7 +50,7 @@ const post = (body, headers = { "x-api-key": API_KEY }) => fetch(`${base}/api/ch
 before(async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-api-"));
     dataFile = path.join(dir, "data.json");
-    await writeFile(dataFile, JSON.stringify({ Chapters: chapters }));
+    await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes }));
     uploads = [];
     const app = createApp({
         chaptersRepository: createChaptersRepository(dataFile),
@@ -168,4 +177,38 @@ test("API key not configured: write endpoints are closed (503)", async () => {
     const res = await fetch(`http://localhost:${s.address().port}/api/chapters`, { method: "POST", body: form(valid(300)), headers: { "x-api-key": "anything" } });
     s.close();
     assert.equal(res.status, 503);
+});
+
+test("GET /api/volumes lists volumes sorted, with the cover of their chapters", async () => {
+    const res = await fetch(`${base}/api/volumes`);
+    const json = await res.json();
+    assert.equal(res.status, 200);
+    assert.equal(json.volumes.length, 10);
+    assert.deepEqual(json.volumes.map((v) => v.Volume), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    assert.equal(json.totalItems, 12);
+    assert.equal(json.pages, 2);
+    assert.equal(json.volumes[0].Cover, "https://img.example/volume-1.png");
+    assert.equal(json.volumes[0].Japan.Title, "JP 1");
+    assert.equal(json.volumes[3].Cover, null); // no chapter of volume 4 in the fixture
+});
+
+test("GET /api/volumes paginates and validates", async () => {
+    const page2 = await (await fetch(`${base}/api/volumes?page=2`)).json();
+    assert.deepEqual(page2.volumes.map((v) => v.Volume), [11, 12]);
+    assert.equal(page2.dataPerPage, 2);
+    assert.equal((await fetch(`${base}/api/volumes?page=3`)).status, 404);
+    assert.equal((await fetch(`${base}/api/volumes?perPage=11`)).status, 400);
+});
+
+test("GET /api/volumes/:number", async () => {
+    const ok = await fetch(`${base}/api/volumes/2`);
+    const json = await ok.json();
+    assert.equal(ok.status, 200);
+    assert.equal(json.Volume, 2);
+    assert.equal(json.US.Title, "US 2");
+    assert.equal(json.Cover, "https://img.example/volume-2.png");
+    assert.equal((await fetch(`${base}/api/volumes/999`)).status, 404);
+    for (const bad of ["abc", "0", "-1", "1.5"]) {
+        assert.equal((await fetch(`${base}/api/volumes/${bad}`)).status, 400, bad);
+    }
 });
