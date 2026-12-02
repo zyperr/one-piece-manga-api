@@ -4,10 +4,8 @@
 //   pnpm scrap --file page.json uses a file saved from the API (or the page HTML) instead
 //
 // Existing ids, covers and summaries are kept (see mergeChapters.js).
-import { readFile } from "fs/promises";
 import { launch } from "puppeteer";
-import { config } from "../../config/env.js";
-import { writeJsonAtomic } from "../../utils/fs.js";
+import { readDocument, writeDocument, assertNotEmpty, runMain } from "../lib/dataDocument.js";
 import { fetchVolumesHtml, htmlFromFile } from "./fetchVolumesHtml.js";
 import { extractVolumes } from "./extractVolumes.js";
 import { mergeChapters } from "./mergeChapters.js";
@@ -26,15 +24,6 @@ async function extractFromHtml(html) {
     }
 }
 
-async function readStoredData() {
-    try {
-        return JSON.parse(await readFile(config.dataFile, "utf-8"));
-    } catch {
-        console.log("No previous data file, creating a new one");
-        return { Chapters: [] };
-    }
-}
-
 function fileFromArgs(argv) {
     const index = argv.indexOf("--file");
     return index === -1 ? undefined : argv[index + 1];
@@ -48,18 +37,12 @@ async function main() {
     console.log("Extracting chapters and volumes");
     const { chapters, volumes } = await extractFromHtml(html);
     console.log(`Found ${chapters.length} chapters in ${volumes.length} volumes`);
-    // never overwrite the stored data with an empty result (page changed, blocked...)
-    if (chapters.length === 0) {
-        throw new Error("Nothing was extracted: data/data.json was left untouched");
-    }
+    assertNotEmpty(chapters, "chapters");
 
-    const stored = await readStoredData();
+    const stored = await readDocument({ fallback: { Chapters: [] } });
     const merged = mergeChapters(chapters, stored.Chapters);
-    await writeJsonAtomic(config.dataFile, { ...stored, Chapters: merged, Volumes: volumes });
+    await writeDocument({ ...stored, Chapters: merged, Volumes: volumes });
     console.log(`Saved ${merged.length} chapters and ${volumes.length} volumes`);
 }
 
-main().catch((err) => {
-    console.error("Error happened:", err.message);
-    process.exitCode = 1;
-});
+runMain(main);

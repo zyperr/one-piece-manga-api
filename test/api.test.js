@@ -4,7 +4,16 @@ import { mkdtemp, writeFile, readFile } from "fs/promises";
 import os from "os";
 import path from "path";
 import { createApp } from "../src/app.js";
+import { createJsonStore } from "../src/repositories/jsonStore.js";
 import { createChaptersRepository } from "../src/repositories/chapters.repository.js";
+import { createVolumesRepository } from "../src/repositories/volumes.repository.js";
+import { createArcsRepository } from "../src/repositories/arcs.repository.js";
+
+// the repositories of a data file, as src/server.js wires them
+const repositories = (file) => {
+    const store = createJsonStore(file);
+    return { chaptersRepository: createChaptersRepository(store), volumesRepository: createVolumesRepository(store), arcsRepository: createArcsRepository(store) };
+};
 
 const API_KEY = "test-key";
 const chapters = Array.from({ length: 25 }, (_, i) => ({
@@ -26,6 +35,10 @@ const volumes = Array.from({ length: 12 }, (_, i) => ({
     CoverCharacters: ["Luffy"],
     Chapters: [],
 })).reverse(); // stored out of order on purpose: the API sorts them
+
+// arcs of the chapters above: two closed ones and one still running (stored out of order on purpose)
+const arc = (id, Arc, Saga, ChapterStart, ChapterEnd) => ({ id, Arc, Saga, ChapterStart, ChapterEnd, VolumeStart: 1, VolumeEnd: 3, EpisodeStart: 1, EpisodeEnd: 4, EpisodeNotes: null, Summary: "s", KeyPlotPoints: null });
+const arcs = [arc("third", "Third Arc", "Second", 21, null), arc("first", "First Arc", "First", 1, 10), arc("second", "Second Arc", "Second", 11, 20)];
 
 let server, base, dataFile, uploads;
 
@@ -50,10 +63,10 @@ const post = (body, headers = { "x-api-key": API_KEY }) => fetch(`${base}/api/ch
 before(async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-api-"));
     dataFile = path.join(dir, "data.json");
-    await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes }));
+    await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes, Arcs: arcs }));
     uploads = [];
     const app = createApp({
-        chaptersRepository: createChaptersRepository(dataFile),
+        ...repositories(dataFile),
         imageService: fakeImageService,
         apiKey: API_KEY,
         uploadMaxBytes: 1024,
@@ -172,7 +185,7 @@ test("malformed JSON body is 400", async () => {
 });
 
 test("API key not configured: write endpoints are closed (503)", async () => {
-    const app = createApp({ chaptersRepository: createChaptersRepository(dataFile), imageService: fakeImageService, apiKey: "" });
+    const app = createApp({ ...repositories(dataFile), imageService: fakeImageService, apiKey: "" });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const res = await fetch(`http://localhost:${s.address().port}/api/chapters`, { method: "POST", body: form(valid(300)), headers: { "x-api-key": "anything" } });
     s.close();
@@ -211,4 +224,68 @@ test("GET /api/volumes/:number", async () => {
     for (const bad of ["abc", "0", "-1", "1.5"]) {
         assert.equal((await fetch(`${base}/api/volumes/${bad}`)).status, 400, bad);
     }
+});
+
+test("GET /api/arcs lists the arcs in story order and marks the one that is running", async () => {
+    const json = await (await fetch(`${base}/api/arcs`)).json();
+    assert.deepEqual(json.arcs.map((a) => a.id), ["first", "second", "third"]);
+    assert.deepEqual(json.arcs.map((a) => a.Ongoing), [false, false, true]);
+    assert.equal(json.arcs[2].ChapterEnd, null);
+    assert.equal(json.totalItems, 3);
+});
+
+test("GET /api/arcs?saga= filters (any case) and 404s when nothing matches", async () => {
+    const json = await (await fetch(`${base}/api/arcs?saga=second`)).json();
+    assert.deepEqual(json.arcs.map((a) => a.id), ["second", "third"]);
+    assert.equal((await fetch(`${base}/api/arcs?saga=Nope`)).status, 404);
+});
+
+test("GET /api/arcs/:id returns the arc; unknown ids are 404 and malformed ids are 400", async () => {
+    const res = await fetch(`${base}/api/arcs/second`);
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).Arc, "Second Arc");
+    assert.equal((await fetch(`${base}/api/arcs/missing`)).status, 404);
+    assert.equal((await fetch(`${base}/api/arcs/Not_An_Id`)).status, 400);
+});
+
+test("GET /api/arcs/:id/chapters and /api/chapters?arc= list the chapters of the arc", async () => {
+    const byPath = await (await fetch(`${base}/api/arcs/second/chapters`)).json();
+    assert.equal(byPath.totalItems, 10);
+    assert.deepEqual(byPath.chapters.map((c) => c.Chapter), [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+
+    const byQuery = await (await fetch(`${base}/api/chapters?arc=second`)).json();
+    assert.deepEqual(byQuery.chapters.map((c) => c.Chapter), byPath.chapters.map((c) => c.Chapter));
+
+    const running = await (await fetch(`${base}/api/arcs/third/chapters?perPage=10`)).json();
+    // no upper limit: it starts at 21 and also takes the chapters that other tests added later
+    assert.deepEqual(running.chapters.slice(0, 5).map((c) => c.Chapter), [21, 22, 23, 24, 25]);
+    assert.ok(running.totalItems >= 5);
+    assert.equal((await fetch(`${base}/api/arcs/third/chapters?page=2&perPage=3`)).status, 200);
+    assert.equal((await fetch(`${base}/api/arcs/missing/chapters`)).status, 404);
+});
+
+test("chapters come with their arc and saga, and volume and arc filters are exclusive", async () => {
+    const json = await (await fetch(`${base}/api/chapters?page=2`)).json();
+    const chapter = json.chapters.find((c) => c.Chapter === 11);
+    assert.equal(chapter.Arc, "Second Arc");
+    assert.equal(chapter.ArcId, "second");
+    assert.equal(chapter.Saga, "Second");
+
+    const res = await fetch(`${base}/api/chapters?volume=Volume_1&arc=first`);
+    assert.equal(res.status, 400);
+    assert.match((await res.json()).error, /either volume or arc/);
+});
+
+test("without arcs in the file the endpoints answer 404 and chapters have no arc", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "op-noarcs-"));
+    const file = path.join(dir, "data.json");
+    await writeFile(file, JSON.stringify({ Chapters: chapters }));
+    const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
+    const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
+    const url = `http://localhost:${s.address().port}`;
+    const arcsRes = await fetch(`${url}/api/arcs`);
+    const chapter = (await (await fetch(`${url}/api/chapters`)).json()).chapters[0];
+    s.close();
+    assert.equal(arcsRes.status, 404);
+    assert.equal(chapter.Arc, undefined);
 });

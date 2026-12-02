@@ -1,12 +1,18 @@
 import { config } from "./config/env.js";
 import { createApp } from "./app.js";
+import { createJsonStore } from "./repositories/jsonStore.js";
 import { createChaptersRepository } from "./repositories/chapters.repository.js";
+import { createVolumesRepository } from "./repositories/volumes.repository.js";
+import { createArcsRepository } from "./repositories/arcs.repository.js";
 import { uploadVolumeCover } from "./services/images.service.js";
 import { isCloudinaryConfigured } from "./config/cloudinary.js";
 
 // Composition root: the only place where the real dependencies are wired together
+const store = createJsonStore(config.dataFile);
 const app = createApp({
-    chaptersRepository: createChaptersRepository(config.dataFile),
+    chaptersRepository: createChaptersRepository(store),
+    volumesRepository: createVolumesRepository(store),
+    arcsRepository: createArcsRepository(store),
     imageService: { uploadVolumeCover },
     apiKey: config.apiKey,
     uploadMaxBytes: config.uploadMaxBytes,

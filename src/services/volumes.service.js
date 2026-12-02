@@ -3,7 +3,7 @@ import { httpError } from "../utils/httpError.js";
 import { withDeliveryCover } from "../utils/coverUrl.js";
 
 // Business logic of the volumes. The cover is not stored in the volume: it is the one its chapters have.
-export function createVolumesService({ chaptersRepository, coverWidth = 600 }) {
+export function createVolumesService({ chaptersRepository, volumesRepository, coverWidth = 600 }) {
     async function withCovers(volumes) {
         const covers = new Map();
         for (const chapter of await chaptersRepository.findAll()) {
@@ -14,7 +14,7 @@ export function createVolumesService({ chaptersRepository, coverWidth = 600 }) {
 
     return {
         async list({ page = 1, perPage = 10 } = {}) {
-            const paged = pagination(await chaptersRepository.findAllVolumes(), page, perPage);
+            const paged = pagination(await volumesRepository.findAll(), page, perPage);
             if (paged.elements.length === 0) {
                 throw httpError(404, "No items found");
             }
@@ -28,7 +28,7 @@ export function createVolumesService({ chaptersRepository, coverWidth = 600 }) {
         },
 
         async getByNumber(number) {
-            const volume = await chaptersRepository.findVolumeByNumber(number);
+            const volume = await volumesRepository.findByNumber(number);
             if (!volume) {
                 throw httpError(404, `volume ${number} not found`);
             }

@@ -28,7 +28,8 @@
     "migrate:images": "node src/scripts/migrateImagesToCloudinary.js",
     "test": "node --test",
     "covers:missing": "node src/scripts/fetchMissingCovers.js",
-    "scrap:chapters": "node src/scripts/scrap/scrapChapters.js"
+    "scrap:chapters": "node src/scripts/scrap/scrapChapters.js",
+    "scrap:arcs": "node src/scripts/scrap/scrapArcs.js"
   },
   "dependencies": {
     "cloudinary": "^2.5.0",

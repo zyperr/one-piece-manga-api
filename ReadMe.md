@@ -19,13 +19,13 @@ src/
   config/            environment variables and Cloudinary setup
   routes/            URL -> controller
   controllers/       read the request / write the response
-  services/          business logic (chapters, image upload)
-  repositories/      data access (today a JSON file)
+  services/          business logic (chapters, volumes, arcs, image upload)
+  repositories/      data access: one JSON store shared by the chapters, volumes and arcs repositories
   middlewares/       auth (API key), upload, validation (Joi), error handling
   schemas/           Joi schemas (query and body validation)
   utils/             pagination, errors, atomic file writes
   scripts/           scraping and one-off scripts (not used by the server)
-data/data.json       the chapters
+data/data.json       chapters, volumes and arcs
 test/                node:test tests
 ```
 
@@ -110,9 +110,18 @@ If Cloudflare also blocks the download, open the url that the error shows in you
 ```
 Fills `ShortSummary`, `CoverPageInfo` and `coverChapter` from each chapter page, one request per chapter through the wiki API (with a short pause). It saves progress every 20 chapters, never erases a stored value with an empty one, and lists the chapters that had no cover image or failed (run it again to retry them).
 
+### Story arcs
+
+```bash
+  pnpm scrap:arcs             # downloads the "Story Arcs" page and saves the arcs
+  pnpm scrap:arcs --dry-run   # shows what it found without saving
+```
+Reads the arcs (saga, chapters, volumes, episodes, summary and key plot points) from the wiki's official API and stores them in `data/data.json` (`Arcs`). It warns if two arcs leave a hole or overlap in the chapters, and it never saves an empty result. An arc that is still running has `ChapterEnd: null`, so nothing has to be edited when new chapters are added.
+
 What it stores in `data/data.json`:
 - `Chapters`: every chapter, now also with `TextJapanese` and `TextRomaji`.
-- `Volumes` (new): one entry per volume with `Japan` and `US` editions (`Title`, `ReleaseDate` as `YYYY-MM-DD`, `Pages`, `Isbn`), `CoverCharacters` and the numbers of its `Chapters`. The API does not serve it yet.
+- `Arcs`: one entry per story arc (see [Arcs](#arcs)).
+- `Volumes`: one entry per volume with `Japan` and `US` editions (`Title`, `ReleaseDate` as `YYYY-MM-DD`, `Pages`, `Isbn`), `CoverCharacters` and the numbers of its `Chapters`.
 
 ## API Reference
 ### little thing you'll need to know.
@@ -128,6 +137,7 @@ What it stores in `data/data.json`:
 | `page` | `integer` | select a page | `true` | `1` |`111` |`1` |`-` |
 | `perPage` | `integer` | select the amount of elements per page| `true` |`1` |`10` |`10` |`-` |
 | `volume` | `string` | select a specific volume | `true` |`-` |`-` |`-` |`v/Volume_{number}` |
+| `arc` | `string` | only the chapters of an arc (not together with `volume`) | `true` |`-` |`-` |`-` |`e.g. romance-dawn` |
 
 
 #### Get volume
@@ -255,3 +265,54 @@ Data that the scraper stores in `data/data.json` (`Volumes`), sorted by volume n
 }
 ```
 `Chapters` are chapter numbers: get the full chapters with `GET /api/chapters?volume=Volume_1`. Dates are `YYYY-MM-DD` and any field of an edition can be `null` when the wiki doesn't have it yet.
+
+## Arcs
+
+Data that `pnpm scrap:arcs` stores in `data/data.json` (`Arcs`), in story order. The arc of a chapter is not saved inside the chapter: it is calculated from the chapter ranges of the arcs, so chapters returned by `/api/chapters` also carry `Arc`, `ArcId` and `Saga`.
+
+#### Get all arcs
+
+```http
+  GET /api/arcs
+```
+| Parameter | Type | Description | optional | min | max | default |
+| :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
+| `page` | `integer` | select a page | `true` | `1` | - | `1` |
+| `perPage` | `integer` | amount of elements per page | `true` | `1` | `10` | `10` |
+| `saga` | `string` | only the arcs of a saga, e.g. `East Blue` (not case sensitive) | `true` | - | - | - |
+
+`404` if there are no arcs (or none of that saga).
+
+#### Get an arc
+
+```http
+  GET /api/arcs/:id
+```
+`id` is lowercase words joined by hyphens, e.g. `romance-dawn` (`400` if malformed, `404` if the arc does not exist).
+
+```json
+{
+  "id": "orange-town",
+  "Arc": "Orange Town Arc",
+  "Saga": "East Blue",
+  "ChapterStart": 8,
+  "ChapterEnd": 21,
+  "VolumeStart": 1,
+  "VolumeEnd": 3,
+  "EpisodeStart": 4,
+  "EpisodeEnd": 8,
+  "EpisodeNotes": null,
+  "Summary": "Luffy and his first crew member Zoro arrive at Orange Town...",
+  "KeyPlotPoints": "Nami is introduced, and unofficially joins; ...",
+  "Ongoing": false
+}
+```
+`ChapterEnd` (and `EpisodeEnd` / `VolumeEnd`) is `null` while the arc is still running, and then `Ongoing` is `true`. `EpisodeNotes` keeps the wiki's note about fillers or recaps as plain text. `KeyPlotPoints` can be `null`.
+
+#### Get the chapters of an arc
+
+```http
+  GET /api/arcs/:id/chapters
+  GET /api/chapters?arc=:id
+```
+Same answer and same `page` / `perPage` parameters as `GET /api/chapters`. `volume` and `arc` cannot be used together (`400`).

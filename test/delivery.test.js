@@ -36,8 +36,10 @@ const repository = {
     findAll: async () => chapters,
     findById: async (id) => chapters.find((c) => c.id === id),
     findByVolume: async (v) => chapters.filter((c) => c.Volume === v),
-    findAllVolumes: async () => [{ Volume: 1, Chapters: [1, 2] }, { Volume: 2, Chapters: [3] }],
-    findVolumeByNumber: async (n) => (n === 1 ? { Volume: 1, Chapters: [1, 2] } : undefined),
+};
+const volumesRepository = {
+    findAll: async () => [{ Volume: 1, Chapters: [1, 2] }, { Volume: 2, Chapters: [3] }],
+    findByNumber: async (n) => (n === 1 ? { Volume: 1, Chapters: [1, 2] } : undefined),
 };
 
 test("the chapters service delivers the reduced cover (list, by volume, by id) without touching the stored data", async () => {
@@ -54,7 +56,7 @@ test("the chapters service delivers the reduced cover (list, by volume, by id) w
 });
 
 test("the volumes service delivers the reduced cover and the original", async () => {
-    const service = createVolumesService({ chaptersRepository: repository, coverWidth: 400 });
+    const service = createVolumesService({ chaptersRepository: repository, volumesRepository, coverWidth: 400 });
     const volume = await service.getByNumber(1);
     assert.equal(volume.Cover, REDUCED.replace("w_600", "w_400"));
     assert.equal(volume.CoverOriginal, ORIGINAL);

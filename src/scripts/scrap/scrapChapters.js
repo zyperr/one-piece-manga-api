@@ -5,17 +5,14 @@
 //   pnpm scrap:chapters --from 1111 --to 1190    a range of chapters
 //   pnpm scrap:chapters --all                    every chapter (slow: ~1200 requests)
 //   pnpm scrap:chapters --dry-run                shows which chapters it would fetch
-import { readFile } from "fs/promises";
 import { launch } from "puppeteer";
-import { config } from "../../config/env.js";
-import { writeJsonAtomic } from "../../utils/fs.js";
+import { readDocument, writeDocument, sleep, runMain } from "../lib/dataDocument.js";
 import { fetchChapterHtml } from "./fetchChapterHtml.js";
 import { extractChapterInfo } from "./extractChapterInfo.js";
 import { parseChapterArgs, chaptersToFetch, applyChapterInfo } from "./chapterInfo.js";
 
 const PAUSE_MS = 300;       // be kind to the wiki
 const SAVE_EVERY = 20;      // chapters between two saves, so an interruption does not lose the work
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function fetchWithRetry(chapter) {
     try {
@@ -28,7 +25,7 @@ async function fetchWithRetry(chapter) {
 
 async function main() {
     const args = parseChapterArgs(process.argv.slice(2));
-    const document = JSON.parse(await readFile(config.dataFile, "utf-8"));
+    const document = await readDocument();
     const pending = chaptersToFetch(document.Chapters, args);
     if (pending.length === 0) {
         console.log("Every chapter already has its summary");
@@ -44,7 +41,7 @@ async function main() {
     let saved = 0;
     const save = async () => {
         saved += applyChapterInfo(document.Chapters, infoByChapter);
-        await writeJsonAtomic(config.dataFile, document);
+        await writeDocument(document);
     };
     try {
         const page = await browser.newPage();
@@ -79,7 +76,4 @@ async function main() {
     }
 }
 
-main().catch((err) => {
-    console.error("Error happened:", err.message);
-    process.exitCode = 1;
-});
+runMain(main);

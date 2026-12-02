@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { createChaptersRouter } from "./chapters.routes.js";
 import { createVolumesRouter } from "./volumes.routes.js";
+import { createArcsRouter } from "./arcs.routes.js";
 
 export function createRouter(deps) {
     const router = Router();
@@ -16,11 +17,15 @@ export function createRouter(deps) {
                 { url: `${baseUrl}/api/chapters`, description: "Create a new chapter (requires x-api-key header)", method: "Post" },
                 { url: `${baseUrl}/api/volumes`, description: "Get all volumes", method: "Get" },
                 { url: `${baseUrl}/api/volumes/:number`, description: "Get a specific volume", method: "Get" },
+                { url: `${baseUrl}/api/arcs`, description: "Get all story arcs", method: "Get" },
+                { url: `${baseUrl}/api/arcs/:id`, description: "Get a specific arc", method: "Get" },
+                { url: `${baseUrl}/api/arcs/:id/chapters`, description: "Get the chapters of an arc", method: "Get" },
             ],
         });
     });
 
     router.use("/api/chapters", createChaptersRouter(deps));
     router.use("/api/volumes", createVolumesRouter(deps));
+    router.use("/api/arcs", createArcsRouter(deps));
     return router;
 }
