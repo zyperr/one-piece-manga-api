@@ -21,9 +21,8 @@ src/
   controllers/       read the request / write the response
   services/          business logic (chapters, image upload)
   repositories/      data access (today a JSON file)
-  middlewares/       auth (API key), upload, error handling
-  validators/        query and body validation
-  schemas/           JSON schemas
+  middlewares/       auth (API key), upload, validation (Joi), error handling
+  schemas/           Joi schemas (query and body validation)
   utils/             pagination, errors, atomic file writes
   scripts/           scraping and one-off scripts (not used by the server)
 data/data.json       the chapters
@@ -123,7 +122,7 @@ Requires the `x-api-key` header (the `API_KEY` of your `.env`). Without it, or w
 | `Text` | string | yes | Title of the chapter |
 | `Chapter` | integer >= 1 | yes | Must not exist yet (`409` otherwise) |
 | `Volume` | integer >= 1 | yes | |
-| `CoverCharacters` | array of strings | yes | Repeat the field (`-F CoverCharacters=Luffy -F CoverCharacters=Zoro`) or send a JSON array |
+| `CoverCharacters` | array of strings | yes | Repeat the field: `-F CoverCharacters=Luffy -F CoverCharacters=Zoro` |
 | `TotalPagesPerVolume` | integer >= 1 | yes | |
 | `VolumeTitle` | string | yes | |
 | `Cover` | file (jpg, png, webp, max 5 MB) | no | Uploaded to Cloudinary. If missing, the cover of the volume is reused when it exists |

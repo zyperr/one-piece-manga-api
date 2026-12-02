@@ -19,8 +19,11 @@ const FILE_PATTERN = /^Volume (\d+)\.(png|jpe?g|webp)$/i;
 function parseArgs(argv) {
     const args = { dir: path.join(config.rootDir, "public", "imgs"), dryRun: false };
     for (let i = 0; i < argv.length; i++) {
-        if (argv[i] === "--dry-run") args.dryRun = true;
-        else if (argv[i] === "--dir") args.dir = path.resolve(argv[++i] ?? "");
+        if (argv[i] === "--dry-run") {
+            args.dryRun = true;
+            continue;
+        }
+        if (argv[i] === "--dir") args.dir = path.resolve(argv[++i] ?? "");
     }
     return args;
 }
@@ -30,10 +33,9 @@ export function applyCovers(chapters, urlByVolume) {
     let updated = 0;
     for (const chapter of chapters) {
         const url = urlByVolume.get(chapter.Volume);
-        if (url && chapter.Cover !== url) {
-            chapter.Cover = url;
-            updated++;
-        }
+        if (!url || chapter.Cover === url) continue;
+        chapter.Cover = url;
+        updated++;
     }
     return updated;
 }

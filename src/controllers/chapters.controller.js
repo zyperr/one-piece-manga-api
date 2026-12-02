@@ -1,16 +1,8 @@
-import { validationResult } from "express-validator";
-
-// Thin layer: reads the request, calls the service, writes the response
+// Thin layer: reads the (already validated) request, calls the service, writes the response
 export function createChaptersController({ chaptersService }) {
     return {
         async list(req, res) {
-            // validate the query BEFORE touching the data
-            const errors = validationResult(req);
-            if (!errors.isEmpty()) {
-                return res.status(400).json({ errors: errors.array() });
-            }
-            const { page, perPage, volume } = req.query;
-            res.json(await chaptersService.list({ page, perPage, volume }));
+            res.json(await chaptersService.list(req.valid.query));
         },
 
         async getById(req, res) {
@@ -18,7 +10,7 @@ export function createChaptersController({ chaptersService }) {
         },
 
         async create(req, res) {
-            const chapter = await chaptersService.create(req.body, req.file);
+            const chapter = await chaptersService.create(req.valid.body, req.file);
             res.status(201).json(chapter);
         },
     };

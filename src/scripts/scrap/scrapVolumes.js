@@ -37,20 +37,8 @@ async function getChapters() {
                 const pages = el.closest("tbody")?.childNodes[6]?.childNodes[7]
                 const volTitle = el.closest("tbody")?.childNodes[6]?.childNodes[3]
                 const vol = el.closest("tr").parentElement.firstChild.textContent.replace(/\n/g, "")
-                //TODO : FIX THIS TO HANDLE PROPERLY UNDEFINED TYPES for pages and volTitle <--- DONE!
-                if (el.title.match(/Chapter \d+/) && pages && volTitle) {
-                    console.log(`Mapping chapter ${index}`)
-                    if (pages.textContent && volTitle.textContent) {
-                        return {
-                            Text: el.textContent,
-                            Chapter: parseInt(el.title.split(" ")[1]),
-                            Volume: parseInt(vol.split(" ")[1]),
-                            CoverCharacters: el.closest("tr").childNodes[3].childNodes[3].textContent.split("\n"),
-                            TotalPagesPerVolume: parseInt(pages.textContent.replace(/\n/, "")),
-                            VolumeTitle: volTitle.textContent.replace(/\n/, "")
-                        }
-                    }
-                } else {
+                const isChapter = el.title.match(/Chapter \d+/) && pages && volTitle
+                if (!isChapter) {
                     console.log(`Non chapter ${index}`)
                     return {
                         id: null,
@@ -61,6 +49,16 @@ async function getChapters() {
                         VolumeTitle: "No provided",
                         TotalPagesPerVolume: 0
                     }
+                }
+                if (!pages.textContent || !volTitle.textContent) return null // incomplete row: mergeChapters drops it
+                console.log(`Mapping chapter ${index}`)
+                return {
+                    Text: el.textContent,
+                    Chapter: parseInt(el.title.split(" ")[1]),
+                    Volume: parseInt(vol.split(" ")[1]),
+                    CoverCharacters: el.closest("tr").childNodes[3].childNodes[3].textContent.split("\n"),
+                    TotalPagesPerVolume: parseInt(pages.textContent.replace(/\n/, "")),
+                    VolumeTitle: volTitle.textContent.replace(/\n/, "")
                 }
             })
             console.log("Returning data")
@@ -80,6 +78,10 @@ async function getChapters() {
             console.log("No previous data file, creating a new one")
         }
         const merged = mergeChapters(chapter.data, existing)
+        // never overwrite the stored data with an empty result (page changed, blocked, not loaded...)
+        if (merged.length === 0) {
+            throw new Error("The scrape returned 0 chapters: data/data.json was left untouched")
+        }
         await writeJsonAtomic(config.dataFile, { Chapters: merged })
         console.log(`Saved ${merged.length} chapters`)
         console.log("All Done here!")

@@ -43,12 +43,10 @@ async function getChaptersInfo(domain, from = 999, to = 1110) {
             const dataParse = JSON.parse(dataJson);
             console.log("Pushing data to parsed json")
             dataParse.Chapters.forEach((chapter) => {
-                if (chapter.Chapter == i) {
-                    chapter.ShortSummary = summaryChapter
-                    chapter.CoverPageInfo = coverPageInfo
-                    chapter.coverChapter = coverImage
-                }
-
+                if (chapter.Chapter != i) return
+                chapter.ShortSummary = summaryChapter
+                chapter.CoverPageInfo = coverPageInfo
+                chapter.coverChapter = coverImage
             })
             console.log("Writing json")
             try {

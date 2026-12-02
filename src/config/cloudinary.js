@@ -15,13 +15,14 @@ export function getCloudinary() {
     if (!isCloudinaryConfigured()) {
         throw httpError(503, "Image storage is not configured");
     }
-    if (!configured) {
-        // With CLOUDINARY_URL the SDK reads the credentials by itself
-        if (!url) {
-            cloudinary.config({ cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret });
-        }
-        cloudinary.config({ secure: true });
-        configured = true;
+    if (configured) {
+        return cloudinary;
     }
+    // With CLOUDINARY_URL the SDK reads the credentials by itself
+    if (!url) {
+        cloudinary.config({ cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret });
+    }
+    cloudinary.config({ secure: true });
+    configured = true;
     return cloudinary;
 }

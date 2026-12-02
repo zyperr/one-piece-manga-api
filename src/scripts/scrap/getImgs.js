@@ -19,15 +19,7 @@ async function openPageToGetImgs(domain) {
         console.log(`Attempting to obtain element for volume ${countVolumes}`)
         try {
             console.log(`Attempting to obtain element ${countVolumes}`)
-            const element = await obtainElementImg(page, countVolumes)
-            if (!element) {
-                console.log(`ERROR: Could not obtain element for volume ${countVolumes}`)
-            } else if (element !== null && element !== undefined) {
-                const { href, alt } = element;
-                await takeScreenshot(page, href, alt)
-            } else {
-                console.log(`ERROR: null or undefined element for volume ${countVolumes}`)
-            }
+            await processVolume(page, countVolumes)
             await page.goBack();
         } catch (err) {
             console.log(err)
@@ -39,6 +31,16 @@ async function openPageToGetImgs(domain) {
 
     console.log(`Closing browser`)
     await browser.close();
+}
+
+async function processVolume(page, volume) {
+    const element = await obtainElementImg(page, volume)
+    if (!element) {
+        console.log(`ERROR: Could not obtain element for volume ${volume}`)
+        return
+    }
+    const { href, alt } = element;
+    await takeScreenshot(page, href, alt)
 }
 
 async function obtainElementImg(page, volume) {
@@ -63,19 +65,15 @@ async function obtainElementImg(page, volume) {
         if (!imageUrl) {
             console.log(`ERROR: Could not obtain element for volume ${volume}`)
             return null
-        } else {
-            console.log(`Element obtained for volume ${volume}`)
-            return imageUrl
         }
+        console.log(`Element obtained for volume ${volume}`)
+        return imageUrl
 
     } catch (err) {
-        if (err instanceof TimeoutError) {
-            console.log("Timed out")
-        } else {
-            throw err
-        }
+        if (!(err instanceof TimeoutError)) throw err
+        console.log("Timed out")
+        return null
     }
-
 }
 
 
@@ -90,13 +88,9 @@ async function takeScreenshot(page, href, alt) {
         const screenShot = await page.screenshot({ path: `./tmp/covers/${alt}.png`, type: 'png', fullPage: true, captureBeyondViewport: false })
         console.log(`Screenshot taken for ${alt}`)
     } catch (err) {
-        if (err instanceof TimeoutError) {
-            console.log("Timed out")
-        } else {
-            throw err
-        }
+        if (!(err instanceof TimeoutError)) throw err
+        console.log("Timed out")
     }
-
 }
 
 export {
