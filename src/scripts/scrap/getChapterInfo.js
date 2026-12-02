@@ -1,9 +1,13 @@
 import { launch } from "puppeteer";
+import { readFile } from "fs/promises";
+import { config } from "../../config/env.js";
+import { writeJsonAtomic } from "../../utils/fs.js";
 
-async function getChaptersInfo(domain) {
+// domain: e.g. "https://onepiece.fandom.com"; from/to: chapter range to scrape
+async function getChaptersInfo(domain, from = 999, to = 1110) {
     try {
         console.log("Launching browser")
-        let timea = 10000 * (1110 - 999)
+        let timea = 10000 * (to - from + 1)
         const browser = await launch({
             headless: true,
             protocolTimeout: timea,
@@ -17,9 +21,9 @@ async function getChaptersInfo(domain) {
 
         console.log("Evaluating page")
 
-        let i = 999;
+        let i = from;
 
-        while (i <= 1110) {
+        while (i <= to) {
             await page.goto(`${domain}/wiki/Chapter_${i}`);
 
             const summaryChapter = await page.evaluate(() => {
@@ -34,23 +38,21 @@ async function getChaptersInfo(domain) {
 
 
             console.log("reading json")
-            const dataJson = await readFile('./data.json', 'utf-8');
+            const dataJson = await readFile(config.dataFile, 'utf-8');
             console.log("Parsing json")
             const dataParse = JSON.parse(dataJson);
             console.log("Pushing data to parsed json")
             dataParse.Chapters.forEach((chapter) => {
                 if (chapter.Chapter == i) {
-                    chapter.Summary = summaryChapter
+                    chapter.ShortSummary = summaryChapter
                     chapter.CoverPageInfo = coverPageInfo
-                    chapter.Cover = coverImage
+                    chapter.coverChapter = coverImage
                 }
 
             })
-            console.log("Converting json to string")
-            const newData = JSON.stringify(dataParse, null, 2);
             console.log("Writing json")
             try {
-                await writeFile('data.json', newData, 'utf-8');
+                await writeJsonAtomic(config.dataFile, dataParse);
             } catch (e) {
                 console.log(e)
             }

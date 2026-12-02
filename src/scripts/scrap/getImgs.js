@@ -1,10 +1,9 @@
-import { launch } from "puppeteer";
-import {readdir} from "fs/promises"
-import path from "path";
+import { launch, TimeoutError } from "puppeteer";
+import { mkdir } from "fs/promises"
 
-let maxVolumes = 109;
-let countVolumes = 0;
-async function openPageToGetImgs(domain,) {
+const maxVolumes = 109;
+async function openPageToGetImgs(domain) {
+    let countVolumes = 1; // there is no "Volume 0"
     const browser = await launch({
         headless: false,
         slowMo: 400,
@@ -13,6 +12,7 @@ async function openPageToGetImgs(domain,) {
     const page = await browser.newPage();
     page.setDefaultNavigationTimeout(120000);
 
+    await mkdir("./tmp/covers", { recursive: true })
     console.log(`Attempting to go to ${domain}`)
     await page.goto(domain);
     while (countVolumes <= maxVolumes) {
@@ -86,8 +86,8 @@ async function takeScreenshot(page, href, alt) {
         await page.goto(href)
         console.log(`Waiting for image to be loaded`)
         await page.waitForSelector('body img');
-        console.log(`Saving screenshot at ./imgs/${alt}.png`)
-        const screenShot = await page.screenshot({ path: `./imgs/${alt}.png`, type: 'png', fullPage: true, captureBeyondViewport: false })
+        console.log(`Saving screenshot at ./tmp/covers/${alt}.png`)
+        const screenShot = await page.screenshot({ path: `./tmp/covers/${alt}.png`, type: 'png', fullPage: true, captureBeyondViewport: false })
         console.log(`Screenshot taken for ${alt}`)
     } catch (err) {
         if (err instanceof TimeoutError) {
@@ -99,25 +99,6 @@ async function takeScreenshot(page, href, alt) {
 
 }
 
-async function addImages(){
-    const folder = "./public/imgs"
-    const files = await readdir(folder)
-
-    const items = await readFile('./data.json', 'utf-8');
-    const itemsParse = JSON.parse(items);
-    for (const el of itemsParse.Chapters) {
-        for (const file of files) {
-            const fileNumber = parseInt(file.split(" ")[1].replace(".png", ""))
-            if (el.Volume == fileNumber) {
-                const pathToImage = path.join(folder, file).replace(/\\/g, "/").replace("public", "/static")
-                el.Cover = pathToImage
-            }
-        }
-    }
-    await writeFile('data.json', JSON.stringify({ Chapters: itemsParse.Chapters }, null, 2), "utf-8");
-}
-
 export {
-    openPageToGetImgs,
-    addImages
+    openPageToGetImgs
 }

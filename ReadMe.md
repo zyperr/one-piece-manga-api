@@ -8,7 +8,27 @@ A One piece API that provides you all the current chapter and volumes to 109 wit
 
 ## Appendix
 
-The information is extracted from <a href="https://onepiece.fandom.com/wiki/Chapters_and_Volumes/Volumes">One Piece wiki</a> by scrapping it with puppeter and it stores on a json file.Besides, the api it's built with express.js and node.js.
+The information is extracted from <a href="https://onepiece.fandom.com/wiki/Chapters_and_Volumes/Volumes">One Piece wiki</a> by scrapping it with puppeteer and it is stored in a json file (`data/data.json`). The API is built with express.js and node.js, and the volume covers are hosted on [Cloudinary](https://cloudinary.com/), so the repository stays light.
+
+## Project structure
+
+```
+src/
+  server.js          entry point: wires the dependencies and starts the server
+  app.js             builds the Express app (no listen, easy to test)
+  config/            environment variables and Cloudinary setup
+  routes/            URL -> controller
+  controllers/       read the request / write the response
+  services/          business logic (chapters, image upload)
+  repositories/      data access (today a JSON file)
+  middlewares/       auth (API key), upload, error handling
+  validators/        query and body validation
+  schemas/           JSON schemas
+  utils/             pagination, errors, atomic file writes
+  scripts/           scraping and one-off scripts (not used by the server)
+data/data.json       the chapters
+test/                node:test tests
+```
 
 ## Run Locally
 
@@ -24,29 +44,48 @@ Go to the project directory
   cd one-piece-manga-api
 ```
 
-Install dependencies
+Install dependencies (this project uses [pnpm](https://pnpm.io/installation), Node >= 20.12)
 
 ```bash
-  npm install
+  pnpm install
 ```
-or if you're using yarn
+puppeteer is only needed for the scraping scripts. If you want to run them, allow its install script (it downloads Chromium) with `pnpm approve-builds`.
+
+Create your environment file and fill it in (see `.env.example`)
+
 ```bash
-  yarn install
+  cp .env.example .env
 ```
+
+| Variable | Required | Description |
+| :------- | :------- | :---------- |
+| `API_KEY` | for POST | Secret that protects the write endpoints. Without it they answer `503`. |
+| `CLOUDINARY_URL` | for uploads | `cloudinary://<key>:<secret>@<cloud>` from your Cloudinary dashboard. Or use `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. |
+| `CLOUDINARY_FOLDER` | no | Folder for the covers. Default `one-piece-manga-api/volumes`. |
+| `PORT` | no | Default `8080`. |
+| `UPLOAD_MAX_BYTES` | no | Max size of an uploaded image. Default 5 MB. |
+
 Start the server
 
 ```bash
-  npm run dev
+  pnpm dev
 ```
-or
+and run the tests with `pnpm test`.
+
+### Moving the covers to Cloudinary (one time)
+
+The covers used to live in `public/imgs`. To upload them to Cloudinary and update `data/data.json`:
+
 ```bash
-  yarn run dev
+  pnpm migrate:images --dry-run   # shows what it would do
+  pnpm migrate:images             # uploads and rewrites the Cover urls
 ```
+It can be run again safely (existing images are not overwritten). After that you can delete `public/imgs` from the repository.
 
 
 ## API Reference
 ### little thing you'll need to know.
-cover of the volumes are represent by the following way /static/imgs/Volume 109.png basically you must add the current url of your local host or where the api is located I mean the server. e.g. http://localhost:8080/static/imgs/Volume%201.png, http://{url}/static/imgs/Volume%201.png so as a result you'll able to show the images
+The `Cover` of every chapter is the full url of the volume cover hosted on Cloudinary, so you can use it directly in an `<img>`.
 #### Get all items
 
 ```http
@@ -70,26 +109,38 @@ cover of the volumes are represent by the following way /static/imgs/Volume 109.
 | :-------- | :------- | :-------------------------------- | :------- |
 | `id`      | `string` | **Required**. Id of item to fetch | `false` |
 
-### Post volume
+### Post chapter
 
- **Endpoint**: /api/chapters 
+Requires the `x-api-key` header (the `API_KEY` of your `.env`). Without it, or with a wrong one, the API answers `401`; if the server has no `API_KEY` configured it answers `503`.
+
+ **Endpoint**: /api/chapters
  </br>
  **Content-Type**: multipart/form-data
 
-#### Body 
-```javascript
-   {
-        "Text": { type: 'string' },
-        "Chapter": { type: 'integer', description: "Must be an integer greater than 1",minimun: 1 },
-        "Volume": { type: 'integer', description: "Must be an integer greater than 1",minimum:1 },
-        "CoverCharacters": { type: 'array', items: { type: 'string' } },
-        "TotalPagesPerVolume": { type: 'string'},
-        "VolumeTitle": { type: 'string' },
-        "Cover": { type: 'string' },
-        "id": { type: 'string',description:"It generates automatically so don't worry it's not required" }
-    }
-```
+#### Body
+| Field | Type | Required | Notes |
+| :---- | :--- | :------- | :---- |
+| `Text` | string | yes | Title of the chapter |
+| `Chapter` | integer >= 1 | yes | Must not exist yet (`409` otherwise) |
+| `Volume` | integer >= 1 | yes | |
+| `CoverCharacters` | array of strings | yes | Repeat the field (`-F CoverCharacters=Luffy -F CoverCharacters=Zoro`) or send a JSON array |
+| `TotalPagesPerVolume` | integer >= 1 | yes | |
+| `VolumeTitle` | string | yes | |
+| `Cover` | file (jpg, png, webp, max 5 MB) | no | Uploaded to Cloudinary. If missing, the cover of the volume is reused when it exists |
+| `ShortSummary`, `CoverPageInfo`, `coverChapter` | string | no | |
+
+`id` is generated automatically and unknown fields are ignored.
+
 #### Request example
+```bash
+curl -X POST http://localhost:8080/api/chapters \
+  -H "x-api-key: $API_KEY" \
+  -F "Text=Romance Dawn - The Dawn of the Adventure" \
+  -F "Chapter=1" -F "Volume=1" -F "TotalPagesPerVolume=216" -F "VolumeTitle=Romance Dawn" \
+  -F "CoverCharacters=Monkey D. Luffy" -F "CoverCharacters=Roronoa Zoro" \
+  -F "Cover=@Volume 1.png"
+```
+
 ```http
     HTTP/1.1 201 Created
 ````
@@ -101,12 +152,21 @@ cover of the volumes are represent by the following way /static/imgs/Volume 109.
         "Volume": 1,
         "CoverCharacters": [
             "Monkey D. Luffy",
-            "Roronoa Zoro",
-            "Nami"
+            "Roronoa Zoro"
         ],
         "TotalPagesPerVolume": 216,
         "VolumeTitle": "Romance Dawn",
-        "Cover": "/static/imgs/Volume 1.png",
-        "id": "3b9017d4-215a-4903-81fd-7900cb9ebbce"
+        "id": "3b9017d4-215a-4903-81fd-7900cb9ebbce",
+        "Cover": "https://res.cloudinary.com/<cloud>/image/upload/.../volume-1.png"
     }
-````
+```
+
+#### Errors
+| Status | When |
+| :----- | :--- |
+| `400` | Invalid data or image type |
+| `401` | Missing or invalid API key |
+| `409` | The chapter number already exists |
+| `413` | Image bigger than the limit |
+| `502` | Cloudinary rejected the upload |
+| `503` | `API_KEY` or Cloudinary not configured |

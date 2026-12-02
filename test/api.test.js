@@ -1,0 +1,171 @@
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, writeFile, readFile } from "fs/promises";
+import os from "os";
+import path from "path";
+import { createApp } from "../src/app.js";
+import { createChaptersRepository } from "../src/repositories/chapters.repository.js";
+
+const API_KEY = "test-key";
+const chapters = Array.from({ length: 25 }, (_, i) => ({
+    id: `id-${i + 1}`,
+    Text: `Chapter ${i + 1}`,
+    Chapter: i + 1,
+    Volume: Math.floor(i / 10) + 1,
+    CoverCharacters: ["Luffy"],
+    TotalPagesPerVolume: 200,
+    VolumeTitle: "Title",
+    Cover: `https://img.example/volume-${Math.floor(i / 10) + 1}.png`,
+}));
+
+let server, base, dataFile, uploads;
+
+const fakeImageService = {
+    async uploadVolumeCover(buffer, volume) {
+        uploads.push({ bytes: buffer.length, volume });
+        return { url: `https://img.example/new-volume-${volume}.png` };
+    },
+};
+
+function form(fields, file) {
+    const body = new FormData();
+    for (const [key, value] of Object.entries(fields)) {
+        for (const v of [].concat(value)) body.append(key, String(v));
+    }
+    if (file) body.append("Cover", new Blob([file.content], { type: file.type }), file.name);
+    return body;
+}
+const valid = (n, extra = {}) => ({ Text: "New", Chapter: n, Volume: 3, TotalPagesPerVolume: 180, VolumeTitle: "T", CoverCharacters: ["A", "B"], ...extra });
+const post = (body, headers = { "x-api-key": API_KEY }) => fetch(`${base}/api/chapters`, { method: "POST", body, headers });
+
+before(async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "op-api-"));
+    dataFile = path.join(dir, "data.json");
+    await writeFile(dataFile, JSON.stringify({ Chapters: chapters }));
+    uploads = [];
+    const app = createApp({
+        chaptersRepository: createChaptersRepository(dataFile),
+        imageService: fakeImageService,
+        apiKey: API_KEY,
+        uploadMaxBytes: 1024,
+    });
+    await new Promise((resolve) => { server = app.listen(0, resolve); });
+    base = `http://localhost:${server.address().port}`;
+});
+after(() => server.close());
+
+test("GET /api/chapters paginates (default 10 per page)", async () => {
+    const res = await fetch(`${base}/api/chapters`);
+    const json = await res.json();
+    assert.equal(res.status, 200);
+    assert.equal(json.chapters.length, 10);
+    assert.equal(json.totalItems, 25);
+    assert.equal(json.pages, 3);
+    assert.equal(json.currentPage, 1);
+});
+
+test("GET /api/chapters last page is partial, page beyond is 404", async () => {
+    const last = await (await fetch(`${base}/api/chapters?page=3`)).json();
+    assert.equal(last.chapters.length, 5);
+    assert.equal(last.dataPerPage, 5);
+    assert.equal((await fetch(`${base}/api/chapters?page=4`)).status, 404);
+});
+
+test("GET /api/chapters rejects invalid query params with 400", async () => {
+    for (const q of ["page=0", "page=abc", "perPage=11", "volume=abc"]) {
+        assert.equal((await fetch(`${base}/api/chapters?${q}`)).status, 400, q);
+    }
+});
+
+test("GET /api/chapters?volume filters by volume number", async () => {
+    const json = await (await fetch(`${base}/api/chapters?volume=Volume_2`)).json();
+    assert.equal(json.chapters.length, 10);
+    assert.ok(json.chapters.every((c) => c.Volume === 2));
+    assert.equal((await fetch(`${base}/api/chapters?volume=Volume_99`)).status, 404);
+});
+
+test("GET /api/chapters/:id", async () => {
+    const ok = await fetch(`${base}/api/chapters/id-5`);
+    assert.equal(ok.status, 200);
+    assert.equal((await ok.json()).Chapter, 5);
+    assert.equal((await fetch(`${base}/api/chapters/nope`)).status, 404);
+});
+
+test("unknown route is a JSON 404", async () => {
+    const res = await fetch(`${base}/nope`);
+    assert.equal(res.status, 404);
+    assert.deepEqual(await res.json(), { error: "Route not found" });
+});
+
+test("POST without or with a wrong API key is 401 and never reaches the uploader", async () => {
+    const file = { content: "x".repeat(10), type: "image/png", name: "a.png" };
+    assert.equal((await post(form(valid(100), file), {})).status, 401);
+    assert.equal((await post(form(valid(100), file), { "x-api-key": "wrong" })).status, 401);
+    assert.equal(uploads.length, 0);
+    assert.equal((await fetch(`${base}/api/chapters/id-1`)).status, 200); // data untouched
+});
+
+test("POST with API key and cover creates the chapter (201) with the Cloudinary URL", async () => {
+    const res = await post(form(valid(101), { content: "x".repeat(10), type: "image/png", name: "any-name.png" }));
+    const json = await res.json();
+    assert.equal(res.status, 201);
+    assert.equal(json.Chapter, 101);
+    assert.equal(json.Volume, 3);
+    assert.deepEqual(json.CoverCharacters, ["A", "B"]);
+    assert.equal(json.Cover, "https://img.example/new-volume-3.png");
+    assert.ok(json.id);
+    assert.equal(uploads.at(-1).volume, 3);
+    const stored = JSON.parse(await readFile(dataFile, "utf-8")).Chapters;
+    assert.ok(stored.some((c) => c.Chapter === 101));
+});
+
+test("POST without cover reuses the cover of the volume", async () => {
+    const res = await post(form(valid(102, { Volume: 1 })));
+    assert.equal(res.status, 201);
+    assert.equal((await res.json()).Cover, "https://img.example/volume-1.png");
+});
+
+test("POST ignores unknown fields such as id", async () => {
+    const res = await post(form(valid(103, { id: "hacked", admin: "true" })));
+    const json = await res.json();
+    assert.equal(res.status, 201);
+    assert.notEqual(json.id, "hacked");
+    assert.equal(json.admin, undefined);
+});
+
+test("POST with invalid data is 400 with details", async () => {
+    const res = await post(form({ Text: "x", Chapter: "abc", Volume: 1 }));
+    const json = await res.json();
+    assert.equal(res.status, 400);
+    assert.ok(Array.isArray(json.errors) && json.errors.length > 0);
+});
+
+test("POST duplicated chapter number is 409", async () => {
+    assert.equal((await post(form(valid(1)))).status, 409);
+});
+
+test("POST with a non-image file is 400 and a too big image is 413", async () => {
+    assert.equal((await post(form(valid(110), { content: "hello", type: "text/plain", name: "a.txt" }))).status, 400);
+    assert.equal((await post(form(valid(111), { content: "x".repeat(5000), type: "image/png", name: "a.png" }))).status, 413);
+});
+
+test("concurrent POSTs of the same chapter: exactly one wins, file stays valid", async () => {
+    const results = await Promise.all([1, 2, 3, 4, 5].map(() => post(form(valid(200)))));
+    const statuses = results.map((r) => r.status).sort();
+    assert.deepEqual(statuses, [201, 409, 409, 409, 409]);
+    const stored = JSON.parse(await readFile(dataFile, "utf-8")).Chapters;
+    assert.equal(stored.filter((c) => c.Chapter === 200).length, 1);
+});
+
+test("malformed JSON body is 400", async () => {
+    const res = await fetch(`${base}/api/chapters`, { method: "POST", headers: { "x-api-key": API_KEY, "content-type": "application/json" }, body: "{bad" });
+    assert.equal(res.status, 400);
+});
+
+test("API key not configured: write endpoints are closed (503)", async () => {
+    const app = createApp({ chaptersRepository: createChaptersRepository(dataFile), imageService: fakeImageService, apiKey: "" });
+    const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
+    const res = await fetch(`http://localhost:${s.address().port}/api/chapters`, { method: "POST", body: form(valid(300)), headers: { "x-api-key": "anything" } });
+    s.close();
+    assert.equal(res.status, 503);
+});

@@ -3,11 +3,11 @@ const chaptersSchema = {
     type: 'object',
     properties: {
 
-        "Text": { type: 'string' },
-        "Chapter": { type: 'integer', description: "Must be an integer greater than 1",minimun: 1 },
-        "Volume": { type: 'integer', description: "Must be an integer greater than 1",minimum:1 },
+        "Text": { type: 'string', minLength: 1 },
+        "Chapter": { type: 'integer', description: "Must be an integer greater than or equal to 1", minimum: 1 },
+        "Volume": { type: 'integer', description: "Must be an integer greater than or equal to 1", minimum: 1 },
         "CoverCharacters": { type: 'array', items: { type: 'string' } },
-        "TotalPagesPerVolume": { type: 'string'},
+        "TotalPagesPerVolume": { type: 'integer', minimum: 1 },
         "VolumeTitle": { type: 'string' },
         "coverChapter": { type: 'string' },
         "CoverPageInfo": { type: 'string' },

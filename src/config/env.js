@@ -1,0 +1,28 @@
+import path from "path";
+import { fileURLToPath } from "url";
+
+// Loads ./.env when it exists (built into Node >= 20.12, no extra dependency)
+try {
+    process.loadEnvFile();
+} catch {
+    // no .env file: rely on the real environment variables
+}
+
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+export const config = {
+    rootDir,
+    port: Number(process.env.PORT) || 8080,
+    // Secret that protects the write endpoints (sent in the x-api-key header)
+    apiKey: process.env.API_KEY || "",
+    dataFile: path.join(rootDir, "data", "data.json"),
+    uploadMaxBytes: Number(process.env.UPLOAD_MAX_BYTES) || 5 * 1024 * 1024,
+    cloudinary: {
+        // Either CLOUDINARY_URL (cloudinary://key:secret@cloud) or the three variables below
+        url: process.env.CLOUDINARY_URL || "",
+        cloudName: process.env.CLOUDINARY_CLOUD_NAME || "",
+        apiKey: process.env.CLOUDINARY_API_KEY || "",
+        apiSecret: process.env.CLOUDINARY_API_SECRET || "",
+        folder: process.env.CLOUDINARY_FOLDER || "one-piece-manga-api/volumes",
+    },
+};

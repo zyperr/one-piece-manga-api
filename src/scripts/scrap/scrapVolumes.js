@@ -1,11 +1,18 @@
 import { launch } from "puppeteer"
-//import { addToJson } from "./src/manageJson";
-//import {addImages,openPageToGetImgs} from "./src/scrap/getImgs.js"
-//import {getChaptersInfo} from "./src/scrap/getChapterInfo.js"
+import { readFile } from "fs/promises"
+import { config } from "../../config/env.js"
+import { writeJsonAtomic } from "../../utils/fs.js"
+import { mergeChapters } from "./mergeChapters.js"
+//import {openPageToGetImgs} from "./getImgs.js"
+//import {getChaptersInfo} from "./getChapterInfo.js"
+
+const domain = "https://onepiece.fandom.com/wiki/Chapters_and_Volumes/Volumes";
+
 async function getChapters() {
+    let browser;
     try {
         console.log("Launching browser")
-        const browser = await launch({
+        browser = await launch({
             headless: false,
             protocolTimeout: 600000,
         });
@@ -65,12 +72,24 @@ async function getChapters() {
         })
         // console.log(chapter.data)
         console.log("Writing to json")
-        await addToJson(chapter.data, readFolder);
-        console.log("Closing browser")
-        await browser.close();
+        // keep ids, covers and summaries that are already stored
+        let existing = []
+        try {
+            existing = JSON.parse(await readFile(config.dataFile, "utf-8")).Chapters
+        } catch {
+            console.log("No previous data file, creating a new one")
+        }
+        const merged = mergeChapters(chapter.data, existing)
+        await writeJsonAtomic(config.dataFile, { Chapters: merged })
+        console.log(`Saved ${merged.length} chapters`)
         console.log("All Done here!")
     } catch (err) {
         console.error("Error happened", err)
+    } finally {
+        if (browser) {
+            console.log("Closing browser")
+            await browser.close();
+        }
     }
 }
 
