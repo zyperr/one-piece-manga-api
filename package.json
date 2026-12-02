@@ -2,13 +2,13 @@
   "name": "",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/server.js",
   "type": "module",
   "license": "AGPL-version-3.0",
   "private": false,
   "engines": {
-    "node": ">= 14.0.0",
-    "npm": ">= 6.0.0"
+    "node": ">= 20.12.0",
+    "pnpm": ">= 9.0.0"
   },
   "homepage": "",
   "repository": {
@@ -24,11 +24,14 @@
   },
   "contributors": [],
   "scripts": {
-    "dev": "nodemon index.js",
-    "scrap": "node scrap.js",
-    "test": ""
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "scrap": "node src/scripts/scrap/scrapVolumes.js",
+    "migrate:images": "node src/scripts/migrateImagesToCloudinary.js",
+    "test": "node --test"
   },
   "dependencies": {
+    "cloudinary": "^2.5.0",
     "express": "^4.19.2",
     "express-validator": "^7.2.0",
     "jsonschema": "^1.4.1",
