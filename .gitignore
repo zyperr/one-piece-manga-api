@@ -145,4 +145,4 @@ dist
 # Scraper output and local temp files
 tmp/
 .agent/
-TASKS.md
+TASKS.md_to_delete/

@@ -19,6 +19,6 @@ Las reglas completas están en `.agent/rules/` (proyecto y capas, estilo y tests
 
 ## Flujo de trabajo en dos roles
 1. Claude (arquitecto) escribe tareas en `TASKS.md` con archivos, especificación, fuera de alcance y criterio de aceptación.
-2. Antigravity (implementador) las ejecuta (`.agent/workflows/implementar.md`) y las marca `[x]`.
-3. Claude audita el diff con el checklist de `.agent/workflows/auditar.md` y propone el mensaje de commit.
+2. Antigravity (implementador) las ejecuta (skill `.agent/skills/implementar`) y las marca `[x]`.
+3. Claude audita el diff con el checklist de la skill `.agent/skills/auditar` y propone el mensaje de commit.
 4. El usuario hace el commit antes de empezar la ronda siguiente, para que `git diff` muestre solo una ronda.
