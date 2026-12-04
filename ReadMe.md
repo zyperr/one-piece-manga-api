@@ -19,13 +19,13 @@ src/
   config/            environment variables and Cloudinary setup
   routes/            URL -> controller
   controllers/       read the request / write the response
-  services/          business logic (chapters, volumes, arcs, image upload)
-  repositories/      data access: one JSON store shared by the chapters, volumes and arcs repositories
+  services/          business logic (chapters, volumes, arcs, characters, image upload)
+  repositories/      data access: one JSON store shared by the entity repositories
   middlewares/       auth (API key), upload, validation (Joi), error handling
   schemas/           Joi schemas (query and body validation)
   utils/             pagination, errors, atomic file writes
   scripts/           scraping and one-off scripts (not used by the server)
-data/data.json       chapters, volumes and arcs
+data/data.json       chapters, volumes, arcs and characters
 test/                node:test tests
 ```
 
@@ -118,9 +118,18 @@ Fills `ShortSummary`, `CoverPageInfo` and `coverChapter` from each chapter page,
 ```
 Reads the arcs (saga, chapters, volumes, episodes, summary and key plot points) from the wiki's official API and stores them in `data/data.json` (`Arcs`). It warns if two arcs leave a hole or overlap in the chapters, and it never saves an empty result. An arc that is still running has `ChapterEnd: null`, so nothing has to be edited when new chapters are added.
 
+### Characters
+
+```bash
+  pnpm scrap:characters             # downloads character infoboxes and saves
+  pnpm scrap:characters --dry-run   # shows summary without saving
+```
+Fetches every page using `Template:Char Box` from the wiki's official MediaWiki API (`pageprops.infoboxes`, no browser needed) and stores them in `data/data.json` (`Characters`). Only characters that have a `bounty` field (including `Unknown`, saved with `Bounty: null`) and a manga debut (`Chapter <n>`) are included; movie/game-only characters and characters without a bounty are skipped. It never saves an empty result.
+
 What it stores in `data/data.json`:
 - `Chapters`: every chapter, now also with `TextJapanese` and `TextRomaji`.
 - `Arcs`: one entry per story arc (see [Arcs](#arcs)).
+- `Characters`: manga characters with bounties (see [Characters](#characters)).
 - `Volumes`: one entry per volume with `Japan` and `US` editions (`Title`, `ReleaseDate` as `YYYY-MM-DD`, `Pages`, `Isbn`), `CoverCharacters` and the numbers of its `Chapters`.
 
 ## API Reference
@@ -316,3 +325,82 @@ Data that `pnpm scrap:arcs` stores in `data/data.json` (`Arcs`), in story order.
   GET /api/chapters?arc=:id
 ```
 Same answer and same `page` / `perPage` parameters as `GET /api/chapters`. `volume` and `arc` cannot be used together (`400`).
+
+## Characters
+
+Data that `pnpm scrap:characters` stores in `data/data.json` (`Characters`), sorted alphabetically by `Name`. Only manga characters with a bounty field (including `Unknown`) are included.
+
+#### Get all characters
+
+```http
+  GET /api/characters
+```
+| Parameter | Type | Description | optional | min | max | default |
+| :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
+| `page` | `integer` | select a page | `true` | `1` | - | `1` |
+| `perPage` | `integer` | amount of elements per page | `true` | `1` | `10` | `10` |
+| `name` | `string` | substring match (case-insensitive) across `Name`, `Epithet` and `Alias` | `true` | - | - | - |
+| `status` | `string` | exact match (case-insensitive) against `Status` (e.g. `Alive`, `Deceased`) | `true` | - | - | - |
+| `devilFruit` | `boolean` | `true` for characters with at least one Devil Fruit, `false` for none | `true` | - | - | - |
+| `affiliation` | `string` | substring match (case-insensitive) against `Affiliations` | `true` | - | - | - |
+| `sort` | `string` | `name` (A-Z) or `bounty` (highest first, `null` bounties at the end) | `true` | - | - | `name` |
+
+All filters can be combined. Answers `400` on invalid query parameters and `404` (`"No items found"`) if there are no characters or none match.
+
+```json
+{
+  "characters": [ { "...": "see below" } ],
+  "totalItems": 344,
+  "pages": 35,
+  "dataPerPage": 10,
+  "currentPage": 1
+}
+```
+
+#### Get a character
+
+```http
+  GET /api/characters/:id
+```
+`id` is lowercase words joined by hyphens, e.g. `monkey-d-luffy` (`400` if malformed, `404` if the character does not exist).
+
+```json
+{
+  "id": "monkey-d-luffy",
+  "Name": "Monkey D. Luffy",
+  "JapaneseName": "モンキー・D・ルフィ",
+  "RomanizedName": "Monkī Dī Rufi",
+  "Epithet": "Straw Hat Luffy",
+  "Alias": ["Lucy", "Luffy-tarou"],
+  "Bounty": 3000000000,
+  "BountyAtLeast": false,
+  "BountyStars": null,
+  "Status": "Alive",
+  "Age": 19,
+  "Birthday": "May 5th",
+  "HeightCm": 174,
+  "Origin": "East Blue (Foosha Village)",
+  "Affiliations": ["Straw Hat Pirates", "Four Emperors", "Dadan Family (former)"],
+  "Occupations": ["Pirate Captain", "Emperor"],
+  "DevilFruits": [
+    {
+      "Name": "Gomu Gomu no Mi",
+      "EnglishName": "Gum-Gum Fruit",
+      "Meaning": "Rubber; Human; Nika",
+      "Type": "Paramecia (Mythical Zoan)"
+    }
+  ],
+  "DebutChapter": 1,
+  "DebutEpisode": 1,
+  "DebutArc": {
+    "id": "romance-dawn",
+    "Arc": "Romance Dawn Arc",
+    "Saga": "East Blue"
+  }
+}
+```
+
+- `Bounty: null`: characters whose current bounty on the wiki is `Unknown` (such as Monkey D. Dragon or Silvers Rayleigh).
+- `BountyAtLeast`: `true` when the current bounty is stated as `"At least ..."`.
+- `BountyStars`: number of Cross Guild stars (`★`, 1-5) when applicable, otherwise `null`.
+- `DebutArc`: `{ id, Arc, Saga }` calculated dynamically from `DebutChapter` and the stored `Arcs` (or `null` when arcs are not loaded or no arc matches).

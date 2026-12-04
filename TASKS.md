@@ -1,6 +1,6 @@
 # Plan de Implementación — Personajes con recompensa
 
-**Estado general:** `PENDIENTE` | **Última actualización:** 2026-12-04  
+**Estado general:** `EN_PROGRESO` | **Última actualización:** 2026-12-04  
 **Arquitecto:** Claude | **Implementador:** Antigravity
 
 ---
@@ -51,7 +51,7 @@ Obligatorios: `id`, `Name`, `Status`, `DebutChapter`. Todo lo demás puede ser `
 
 ## 2. Tareas Pendientes (Contrato de Ejecución)
 
-- [ ] **T1: Normalización pura de personajes**
+- [x] **T1: Normalización pura de personajes**
   - **Archivos a crear:** `src/scripts/scrap/normalizeCharacters.js`, `test/characters-scrap.test.js`
   - **Archivos de referencia (leer solo estos):** `src/scripts/scrap/normalizeArcs.js`, `test/arcs-scrap.test.js`
   - **Especificación:** funciones puras exportadas, sin DOM ni red (el código corre en Node):
@@ -75,7 +75,7 @@ Obligatorios: `id`, `Name`, `Status`, `DebutChapter`. Todo lo demás puede ser `
   - **Fuera de alcance:** I/O, red, escritura de archivos.
   - **Criterio de aceptación:** `pnpm test` pasa; cada ejemplo de esta tarea está en `test/characters-scrap.test.js`, más un test de `normalizeCharacter` con un personaje vivo con fruta, uno muerto (`age2`) y uno de película (`null`).
 
-- [ ] **T2: Descarga y script `pnpm scrap:characters`**
+- [x] **T2: Descarga y script `pnpm scrap:characters`**
   - **Dependencia:** T1.
   - **Archivos a crear/modificar:** `src/scripts/scrap/fetchCharacters.js`, `src/scripts/scrap/scrapCharacters.js`, `package.json` (script `scrap:characters`), `test/characters-scrap.test.js`
   - **Archivos de referencia:** `src/scripts/scrap/fetchWikiPage.js`, `src/scripts/scrap/fetchVolumesHtml.js` (`API_URL`, `USER_AGENT`), `src/scripts/scrap/scrapArcs.js`, `src/scripts/lib/dataDocument.js`
@@ -85,14 +85,14 @@ Obligatorios: `id`, `Name`, `Status`, `DebutChapter`. Todo lo demás puede ser `
   - **Fuera de alcance:** ejecutar el script contra la wiki real (lo corre el usuario).
   - **Criterio de aceptación:** `pnpm test` pasa con un test de `fetchCharacterPages` que usa un `fetchImpl` falso de dos lotes (con `continue`) y verifica parámetros, User-Agent y unión de páginas; y otro que verifica el error ante HTML/403.
 
-- [ ] **T3: Repositorio de personajes**
+- [x] **T3: Repositorio de personajes**
   - **Dependencia:** ninguna (puede hacerse en paralelo con T1).
   - **Archivos a crear/modificar:** `src/repositories/characters.repository.js`, `src/server.js`, `src/app.js` (solo recibir `charactersRepository`), helper `repositories()` de `test/api.test.js`
   - **Archivos de referencia:** `src/repositories/arcs.repository.js`, `src/repositories/jsonStore.js`
   - **Especificación:** `createCharactersRepository(store)` con `findAll()` (ordenados por `Name`) y `findById(id)`. Sin clave `Characters` → `[]` / `undefined`.
   - **Criterio de aceptación:** `pnpm test` pasa sin cambios en el resto de los tests.
 
-- [ ] **T4: Endpoints `/api/characters`**
+- [x] **T4: Endpoints `/api/characters`**
   - **Dependencia:** T3.
   - **Archivos a crear/modificar:** `src/schemas/characters.schema.js`, `src/services/characters.service.js`, `src/controllers/characters.controller.js`, `src/routes/characters.routes.js`, `src/routes/index.js`, `src/app.js`, `test/api.test.js`
   - **Archivos de referencia:** `src/schemas/arcs.schema.js`, `src/services/arcs.service.js`, `src/controllers/arcs.controller.js`, `src/routes/arcs.routes.js`, `src/utils/arcs.js`
@@ -106,14 +106,34 @@ Obligatorios: `id`, `Name`, `Status`, `DebutChapter`. Todo lo demás puede ser `
   - **Fuera de alcance:** endpoints de escritura (POST/PUT/DELETE) de personajes.
   - **Criterio de aceptación:** `pnpm test` pasa con tests nuevos en `test/api.test.js` para: listado y paginación; cada filtro; `sort=bounty` con un `Bounty: null` al final; `DebutArc` presente y `null` sin arcos; 400 por query inválida (`devilFruit=quizas`, `sort=edad`); 404 por id inexistente y por filtro sin resultados.
 
-- [ ] **T5: Documentación**
+- [x] **T5: Documentación**
   - **Dependencia:** T2 y T4.
   - **Archivos a modificar:** `ReadMe.md`
   - **Especificación:** sección del script `pnpm scrap:characters` (qué hace, `--dry-run`, criterio de inclusión) y sección `## Characters` con la tabla de parámetros, ejemplo de respuesta y explicación de `Bounty: null`, `BountyAtLeast`, `BountyStars` y `DebutArc`. Agregar `Characters` a la lista de lo que guarda `data/data.json`.
   - **Criterio de aceptación:** el README describe todos los parámetros de T4 con los mismos nombres.
 
+- [ ] **T6: Quitar la lectura japonesa de epítetos y alias (datos reales)**
+  - **Archivos a modificar:** `src/scripts/scrap/normalizeCharacters.js`, `test/characters-scrap.test.js`
+  - **Problema:** en el HTML de `pageprops` la lectura japonesa **no** trae `?` (el ejemplo de T1 venía de otra vista de la wiki; error de la especificación). Hoy el epíteto de Luffy queda `"Straw Hat Luffy (麦わらのルフィ, Mugiwara no Rufi)"`, y en Gin el `;` dentro del paréntesis parte el epíteto en dos.
+  - **Especificación:**
+    - `cleanName`: quitar el paréntesis cuyo contenido **empieza con un carácter japonés** (kana o kanji: rangos `\u3040-\u30ff`, `\u3400-\u9fff`), respetando paréntesis anidados (ej.: `"Pirate King (海賊王, Kaizoku-Ō, King of the Pirates (English versions))"` → `"Pirate King"`). Mantener el caso con `?`.
+    - `splitList`: no separar por `;` ni por salto de línea cuando están **dentro de paréntesis** (contar profundidad).
+    - Agregar a los tests estos valores HTML **reales** (copiados tal cual de `pageprops`) y su resultado con `normalizeCharacter`/`cleanName`:
+      - Luffy `epithet`: `Straw Hat Luffy<span style="font-weight: normal"> (<span class="t&#95;nihongo&#95;kanji" lang="ja">麦わらのルフィ</span><span class="t&#95;nihongo&#95;comma">,</span> <i><span class="t&#95;nihongo&#95;romaji">Mugiwara no Rufi</span></i><span class="t&#95;nihongo&#95;help"><sup><!--IWLINK'" 30--></sup></span>)</span><sup id="cite&#95;ref-Epithet&#95;10-0" class="reference"><a href="#cite_note-Epithet-10"><span class="cite-bracket">&#91;</span>10<span class="cite-bracket">&#93;</span></a></sup>` → `Epithet: "Straw Hat Luffy"`.
+      - Gin `epithet`: `Gin the "Man-Demon"<span style="font-weight: normal"> (<span class="t&#95;nihongo&#95;kanji" lang="ja">鬼人のギン</span><span class="t&#95;nihongo&#95;comma">,</span> <i><span class="t&#95;nihongo&#95;romaji">Kijin no Gin</span></i><span class="t&#95;nihongo&#95;help"><sup><!--IWLINK'" 7--></sup></span>, 4Kids: "Diablo"; Funimation: "Cold-Hearted Demon")</span>` → `Epithet: "Gin the Man-Demon"`.
+      - Luffy `alias`: `Lucy<span style="font-weight: normal"> (<span class="t&#95;nihongo&#95;kanji" lang="ja">ルーシー</span><span class="t&#95;nihongo&#95;comma">,</span> <i><span class="t&#95;nihongo&#95;romaji">Rūshī</span></i>)</span><br/><p>Luffy-tarou` → `Alias: ["Lucy", "Luffy-tarou"]`.
+  - **Fuera de alcance:** cambiar el formato de otros campos.
+  - **Criterio de aceptación:** `pnpm test` pasa con los tres casos reales anteriores.
+
+- [ ] **T7: El scraper de personajes no debe pisar un `data.json` dañado**
+  - **Archivos a modificar:** `src/scripts/scrap/scrapCharacters.js`
+  - **Problema:** usa `readDocument({ fallback: {} })`. Si `data/data.json` existe pero no se puede leer (JSON roto), guarda `{ Characters }` y se pierden `Chapters`, `Volumes` y `Arcs`.
+  - **Especificación:** usar `readDocument()` sin `fallback` (igual que `scrapArcs.js`), y leer el documento **antes** de descargar, para fallar sin gastar pedidos. En `--dry-run`, imprimir además `Name | Epithet | Bounty` de 5 personajes, incluido `monkey-d-luffy` si existe, para revisar la limpieza a ojo.
+  - **Criterio de aceptación:** `pnpm test` pasa; en el código no queda ningún `fallback` en este script.
+
 ---
 
 ## 3. Bitácora de Cambios y Auditoría
-- `[Antigravity]`: *(El agente implementador anota acá qué archivos tocó y si encontró algún bloqueo).*
+- `[Antigravity]`: Implementadas T1-T5. Archivos creados: `src/scripts/scrap/normalizeCharacters.js`, `src/scripts/scrap/fetchCharacters.js`, `src/scripts/scrap/scrapCharacters.js`, `src/repositories/characters.repository.js`, `src/schemas/characters.schema.js`, `src/services/characters.service.js`, `src/controllers/characters.controller.js`, `src/routes/characters.routes.js`, `test/characters-scrap.test.js`. Modificados: `package.json`, `src/server.js`, `src/app.js`, `src/routes/index.js`, `test/api.test.js`, `ReadMe.md`. Nota: en `src/routes/index.js` se agregaron las 2 rutas de personajes definidas en T4 (`GET /api/characters` y `GET /api/characters/:id`). Verificado con `pnpm test` (75 tests pasan).
 - `[Claude]`: Fuente validada el 2026-12-04 contra la API real: 2540 páginas con `Char Box` en 51 pedidos; 440 con recompensa, 344 del manga (26 de ellos con `Unknown`). No ejecutar el scraper contra la wiki: el usuario lo corre al final.
+- `[Claude]` (auditoría ronda 1, 2026-12-04): `pnpm test` corrido por el auditor: 75/75. T1–T5 cumplen sus criterios: capas e inyección correctas, Joi y `httpError` bien usados, guard clauses, sin dependencias nuevas, `.env` y `data/data.json` sin tocar, README completo. Contra los datos reales de la wiki (344 personajes, sin ids repetidos ni nombres no ASCII) aparecieron dos fallas, cargadas como T6 (lectura japonesa sin `?`, error de la especificación del arquitecto) y T7 (riesgo de perder datos con un `data.json` dañado). Pendiente de nueva ronda.

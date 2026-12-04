@@ -29,7 +29,8 @@
     "test": "node --test",
     "covers:missing": "node src/scripts/fetchMissingCovers.js",
     "scrap:chapters": "node src/scripts/scrap/scrapChapters.js",
-    "scrap:arcs": "node src/scripts/scrap/scrapArcs.js"
+    "scrap:arcs": "node src/scripts/scrap/scrapArcs.js",
+    "scrap:characters": "node src/scripts/scrap/scrapCharacters.js"
   },
   "dependencies": {
     "cloudinary": "^2.5.0",

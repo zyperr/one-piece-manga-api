@@ -2,16 +2,18 @@ import express from "express";
 import { createChaptersService } from "./services/chapters.service.js";
 import { createVolumesService } from "./services/volumes.service.js";
 import { createArcsService } from "./services/arcs.service.js";
+import { createCharactersService } from "./services/characters.service.js";
 import { createChaptersController } from "./controllers/chapters.controller.js";
 import { createVolumesController } from "./controllers/volumes.controller.js";
 import { createArcsController } from "./controllers/arcs.controller.js";
+import { createCharactersController } from "./controllers/characters.controller.js";
 import { createRouter } from "./routes/index.js";
 import { requireApiKey } from "./middlewares/auth.js";
 import { createUpload } from "./middlewares/upload.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 
 // Builds the Express app from its dependencies (no listen, no env access): easy to test.
-export function createApp({ chaptersRepository, volumesRepository, arcsRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600 }) {
+export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600 }) {
     const app = express();
 
     const chaptersService = createChaptersService({ chaptersRepository, arcsRepository, imageService, coverWidth });
@@ -20,6 +22,8 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     const volumesController = createVolumesController({ volumesService });
     const arcsService = createArcsService({ arcsRepository });
     const arcsController = createArcsController({ arcsService, chaptersService });
+    const charactersService = createCharactersService({ charactersRepository, arcsRepository });
+    const charactersController = createCharactersController({ charactersService });
 
     app.disable("x-powered-by");
     app.set("json spaces", 2);
@@ -30,6 +34,7 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
         chaptersController,
         volumesController,
         arcsController,
+        charactersController,
         requireApiKey: requireApiKey(apiKey),
         upload: createUpload({ maxBytes: uploadMaxBytes }),
     }));

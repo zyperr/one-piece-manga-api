@@ -4,6 +4,7 @@ import { createJsonStore } from "./repositories/jsonStore.js";
 import { createChaptersRepository } from "./repositories/chapters.repository.js";
 import { createVolumesRepository } from "./repositories/volumes.repository.js";
 import { createArcsRepository } from "./repositories/arcs.repository.js";
+import { createCharactersRepository } from "./repositories/characters.repository.js";
 import { uploadVolumeCover } from "./services/images.service.js";
 import { isCloudinaryConfigured } from "./config/cloudinary.js";
 
@@ -13,6 +14,7 @@ const app = createApp({
     chaptersRepository: createChaptersRepository(store),
     volumesRepository: createVolumesRepository(store),
     arcsRepository: createArcsRepository(store),
+    charactersRepository: createCharactersRepository(store),
     imageService: { uploadVolumeCover },
     apiKey: config.apiKey,
     uploadMaxBytes: config.uploadMaxBytes,

@@ -8,11 +8,17 @@ import { createJsonStore } from "../src/repositories/jsonStore.js";
 import { createChaptersRepository } from "../src/repositories/chapters.repository.js";
 import { createVolumesRepository } from "../src/repositories/volumes.repository.js";
 import { createArcsRepository } from "../src/repositories/arcs.repository.js";
+import { createCharactersRepository } from "../src/repositories/characters.repository.js";
 
 // the repositories of a data file, as src/server.js wires them
 const repositories = (file) => {
     const store = createJsonStore(file);
-    return { chaptersRepository: createChaptersRepository(store), volumesRepository: createVolumesRepository(store), arcsRepository: createArcsRepository(store) };
+    return {
+        chaptersRepository: createChaptersRepository(store),
+        volumesRepository: createVolumesRepository(store),
+        arcsRepository: createArcsRepository(store),
+        charactersRepository: createCharactersRepository(store),
+    };
 };
 
 const API_KEY = "test-key";
@@ -40,6 +46,62 @@ const volumes = Array.from({ length: 12 }, (_, i) => ({
 const arc = (id, Arc, Saga, ChapterStart, ChapterEnd) => ({ id, Arc, Saga, ChapterStart, ChapterEnd, VolumeStart: 1, VolumeEnd: 3, EpisodeStart: 1, EpisodeEnd: 4, EpisodeNotes: null, Summary: "s", KeyPlotPoints: null });
 const arcs = [arc("third", "Third Arc", "Second", 21, null), arc("first", "First Arc", "First", 1, 10), arc("second", "Second Arc", "Second", 11, 20)];
 
+const char = (id, Name, extra = {}) => ({
+    id,
+    Name,
+    JapaneseName: null,
+    RomanizedName: null,
+    Epithet: null,
+    Alias: [],
+    Bounty: 100000000,
+    BountyAtLeast: false,
+    BountyStars: null,
+    Status: "Alive",
+    Age: 20,
+    Birthday: null,
+    HeightCm: 175,
+    Origin: "East Blue",
+    Affiliations: ["Straw Hat Pirates"],
+    Occupations: ["Pirate"],
+    DevilFruits: [],
+    DebutChapter: 1,
+    DebutEpisode: 1,
+    ...extra,
+});
+const characters = [
+    char("roronoa-zoro", "Roronoa Zoro", { Epithet: "Pirate Hunter", Bounty: 1111000000, DebutChapter: 3 }),
+    char("monkey-d-luffy", "Monkey D. Luffy", {
+        Epithet: "Straw Hat Luffy",
+        Alias: ["Lucy", "Luffy-tarou"],
+        Bounty: 3000000000,
+        DevilFruits: [{ Name: "Gomu Gomu no Mi", EnglishName: "Gum-Gum Fruit", Meaning: "Rubber", Type: "Paramecia" }],
+        Affiliations: ["Straw Hat Pirates", "Four Emperors"],
+        DebutChapter: 1,
+    }),
+    char("silvers-rayleigh", "Silvers Rayleigh", {
+        Epithet: "Dark King",
+        Bounty: null,
+        Affiliations: ["Roger Pirates"],
+        DebutChapter: 19,
+    }),
+    char("portgas-d-ace", "Portgas D. Ace", {
+        Epithet: "Fire Fist Ace",
+        Bounty: 550000000,
+        Status: "Deceased",
+        DevilFruits: [{ Name: "Mera Mera no Mi", EnglishName: "Flame-Flame Fruit", Meaning: "Flame", Type: "Logia" }],
+        Affiliations: ["Whitebeard Pirates", "Spade Pirates"],
+        DebutChapter: 15,
+    }),
+    char("buggy", "Buggy", { Epithet: "Star Clown", Bounty: 3189000000, DevilFruits: [{ Name: "Bara Bara no Mi", EnglishName: null, Meaning: null, Type: "Paramecia" }], Affiliations: ["Cross Guild", "Four Emperors"], DebutChapter: 9 }),
+    char("nami", "Nami", { Epithet: "Cat Burglar", Bounty: 366000000, DebutChapter: 8 }),
+    char("usopp", "Usopp", { Epithet: "God Usopp", Alias: ["Sogeking"], Bounty: 500000000, DebutChapter: 23 }),
+    char("sanji", "Sanji", { Epithet: "Black Leg", Alias: ["Mr. Prince"], Bounty: 1032000000, DebutChapter: 12 }),
+    char("arlong", "Arlong", { Bounty: 20000000, Affiliations: ["Arlong Pirates"], DebutChapter: 22 }),
+    char("crocodile", "Crocodile", { Alias: ["Mr. 0"], Bounty: 1965000000, DevilFruits: [{ Name: "Suna Suna no Mi", EnglishName: null, Meaning: null, Type: "Logia" }], Affiliations: ["Cross Guild", "Baroque Works (former)"], DebutChapter: 24 }),
+    char("jinbe", "Jinbe", { Epithet: "Knight of the Sea", Bounty: 1100000000, Affiliations: ["Straw Hat Pirates", "Sun Pirates (former)"], DebutChapter: 25 }),
+    char("alvida", "Alvida", { Bounty: 5000000, DevilFruits: [{ Name: "Sube Sube no Mi", EnglishName: null, Meaning: null, Type: "Paramecia" }], Affiliations: ["Alvida Pirates", "Cross Guild"], DebutChapter: 2 }),
+];
+
 let server, base, dataFile, uploads;
 
 const fakeImageService = {
@@ -63,7 +125,7 @@ const post = (body, headers = { "x-api-key": API_KEY }) => fetch(`${base}/api/ch
 before(async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-api-"));
     dataFile = path.join(dir, "data.json");
-    await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes, Arcs: arcs }));
+    await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes, Arcs: arcs, Characters: characters }));
     uploads = [];
     const app = createApp({
         ...repositories(dataFile),
@@ -284,8 +346,88 @@ test("without arcs in the file the endpoints answer 404 and chapters have no arc
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const url = `http://localhost:${s.address().port}`;
     const arcsRes = await fetch(`${url}/api/arcs`);
+    const charsRes = await fetch(`${url}/api/characters`);
     const chapter = (await (await fetch(`${url}/api/chapters`)).json()).chapters[0];
     s.close();
     assert.equal(arcsRes.status, 404);
+    assert.equal(charsRes.status, 404);
     assert.equal(chapter.Arc, undefined);
+});
+
+test("GET /api/characters lists sorted by Name and paginates", async () => {
+    const res = await fetch(`${base}/api/characters`);
+    const json = await res.json();
+    assert.equal(res.status, 200);
+    assert.equal(json.characters.length, 10);
+    assert.equal(json.totalItems, 12);
+    assert.equal(json.pages, 2);
+    assert.equal(json.dataPerPage, 10);
+    assert.equal(json.currentPage, 1);
+    assert.equal(json.characters[0].Name, "Alvida");
+
+    const page2 = await (await fetch(`${base}/api/characters?page=2`)).json();
+    assert.deepEqual(page2.characters.map((c) => c.Name), ["Silvers Rayleigh", "Usopp"]);
+    assert.equal(page2.dataPerPage, 2);
+    assert.equal((await fetch(`${base}/api/characters?page=3`)).status, 404);
+});
+
+test("GET /api/characters filters by name, status, devilFruit, affiliation and combines them", async () => {
+    // name searches Name, Epithet and Alias (case-insensitive)
+    const byAlias = await (await fetch(`${base}/api/characters?name=lucy`)).json();
+    assert.deepEqual(byAlias.characters.map((c) => c.id), ["monkey-d-luffy"]);
+    const byEpithet = await (await fetch(`${base}/api/characters?name=PIRATE%20HUNTER`)).json();
+    assert.deepEqual(byEpithet.characters.map((c) => c.id), ["roronoa-zoro"]);
+
+    const deceased = await (await fetch(`${base}/api/characters?status=deceased`)).json();
+    assert.deepEqual(deceased.characters.map((c) => c.id), ["portgas-d-ace"]);
+
+    const withFruit = await (await fetch(`${base}/api/characters?devilFruit=true`)).json();
+    assert.equal(withFruit.totalItems, 5);
+    assert.ok(withFruit.characters.every((c) => c.DevilFruits.length > 0));
+
+    const withoutFruit = await (await fetch(`${base}/api/characters?devilFruit=false`)).json();
+    assert.equal(withoutFruit.totalItems, 7);
+    assert.ok(withoutFruit.characters.every((c) => c.DevilFruits.length === 0));
+
+    const byAffiliation = await (await fetch(`${base}/api/characters?affiliation=cross%20guild`)).json();
+    assert.deepEqual(byAffiliation.characters.map((c) => c.id), ["alvida", "buggy", "crocodile"]);
+
+    const combined = await (await fetch(`${base}/api/characters?affiliation=emperors&devilFruit=true&status=alive`)).json();
+    assert.deepEqual(combined.characters.map((c) => c.id), ["buggy", "monkey-d-luffy"]);
+});
+
+test("GET /api/characters?sort=bounty sorts highest first and puts Bounty: null last", async () => {
+    const page1 = await (await fetch(`${base}/api/characters?sort=bounty`)).json();
+    assert.equal(page1.characters[0].id, "buggy");
+    assert.equal(page1.characters[1].id, "monkey-d-luffy");
+
+    const page2 = await (await fetch(`${base}/api/characters?sort=bounty&page=2`)).json();
+    assert.equal(page2.characters.at(-1).id, "silvers-rayleigh");
+    assert.equal(page2.characters.at(-1).Bounty, null);
+});
+
+test("GET /api/characters/:id returns character with DebutArc, and DebutArc is null when there are no arcs", async () => {
+    const res = await fetch(`${base}/api/characters/portgas-d-ace`);
+    const ace = await res.json();
+    assert.equal(res.status, 200);
+    assert.deepEqual(ace.DebutArc, { id: "second", Arc: "Second Arc", Saga: "Second" });
+
+    assert.equal((await fetch(`${base}/api/characters/missing`)).status, 404);
+    assert.equal((await fetch(`${base}/api/characters/Not_An_Id`)).status, 400);
+
+    const dir = await mkdtemp(path.join(os.tmpdir(), "op-chars-noarcs-"));
+    const file = path.join(dir, "data.json");
+    await writeFile(file, JSON.stringify({ Characters: [characters[1]] }));
+    const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
+    const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
+    const charNoArcs = await (await fetch(`http://localhost:${s.address().port}/api/characters/monkey-d-luffy`)).json();
+    s.close();
+    assert.equal(charNoArcs.DebutArc, null);
+});
+
+test("GET /api/characters validates query params (400) and 404s when no match", async () => {
+    for (const q of ["devilFruit=quizas", "sort=edad", "page=0", "perPage=11"]) {
+        assert.equal((await fetch(`${base}/api/characters?${q}`)).status, 400, q);
+    }
+    assert.equal((await fetch(`${base}/api/characters?name=does-not-exist`)).status, 404);
 });
