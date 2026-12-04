@@ -118,7 +118,7 @@ export function parseDebut(text) {
     };
 }
 
-const JAPANESE_START = /^\s*[\u3040-\u30ff\u3400-\u9fff]/;
+const READING_OR_DUB = /[\u3040-\u30ff\u3400-\u9fff?]|\b(dub|english version|funimation|4kids|viz|odex|bstation|netflix|official translation)/i;
 
 function findClosingParen(text, openIndex) {
     let depth = 0;
@@ -145,7 +145,7 @@ function stripReadingParens(text) {
             continue;
         }
         const inside = text.slice(i + 1, close);
-        if (JAPANESE_START.test(inside) || inside.includes("?")) {
+        if (READING_OR_DUB.test(inside)) {
             i = close;
             continue;
         }
@@ -179,7 +179,7 @@ export function splitList(text) {
     return items;
 }
 
-// Removes double quotes and Japanese reading parentheticals (with "?" or starting with kana/kanji).
+// Removes double quotes, Japanese reading parentheticals and dub/translation notes.
 export function cleanName(text) {
     if (!text) return "";
     return stripReadingParens(String(text))
@@ -257,6 +257,10 @@ export function normalizeCharacters(pages) {
     const characters = [];
     const skipped = [];
     for (const page of pages) {
+        if (page?.title?.includes("/")) {
+            skipped.push(page.title);
+            continue;
+        }
         const fields = infoboxFields(page?.pageprops?.infoboxes);
         const character = normalizeCharacter(page?.title, fields);
         if (!character) {

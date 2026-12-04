@@ -1,6 +1,6 @@
 # Plan de Implementación — Personajes con recompensa
 
-**Estado general:** `EN_PROGRESO` | **Última actualización:** 2026-12-04  
+**Estado general:** `COMPLETADO` | **Última actualización:** 2026-12-04  
 **Arquitecto:** Claude | **Implementador:** Antigravity
 
 ---
@@ -131,13 +131,13 @@ Obligatorios: `id`, `Name`, `Status`, `DebutChapter`. Todo lo demás puede ser `
   - **Especificación:** usar `readDocument()` sin `fallback` (igual que `scrapArcs.js`), y leer el documento **antes** de descargar, para fallar sin gastar pedidos. En `--dry-run`, imprimir además `Name | Epithet | Bounty` de 5 personajes, incluido `monkey-d-luffy` si existe, para revisar la limpieza a ojo.
   - **Criterio de aceptación:** `pnpm test` pasa; en el código no queda ningún `fallback` en este script.
 
-- [ ] **T8: Excluir las subpáginas de personajes**
+- [x] **T8: Excluir las subpáginas de personajes**
   - **Archivos a modificar:** `src/scripts/scrap/normalizeCharacters.js`, `test/characters-scrap.test.js`
   - **Problema:** las subpáginas (`Monkey D. Luffy/Personality`, `Franky/History`, `Sanji/Abilities and Powers`...) también usan `Char Box` y hoy se guardarían como personajes aparte (`monkey-d-luffy-personality`). Son 97 de los 344: el total real es **247** (26 con recompensa `Unknown`). Error de la validación del arquitecto.
   - **Especificación:** `normalizeCharacters` descarta las páginas cuyo título contiene `/` y las cuenta en `skipped`. `normalizeCharacter` no cambia.
   - **Criterio de aceptación:** `pnpm test` pasa con un test donde `Monkey D. Luffy` y `Monkey D. Luffy/History` (misma infobox) dan un solo personaje y la subpágina queda en `skipped`.
 
-- [ ] **T9: Lecturas japonesas que empiezan en caracteres latinos y notas de doblaje**
+- [x] **T9: Lecturas japonesas que empiezan en caracteres latinos y notas de doblaje**
   - **Archivos a modificar:** `src/scripts/scrap/normalizeCharacters.js`, `test/characters-scrap.test.js`
   - **Problema (datos reales, después de T6):** quedan lecturas que no empiezan con kana/kanji y notas de traducción en epítetos y alias.
   - **Especificación:** en `stripReadingParens`, quitar el paréntesis si su contenido **contiene** (no solo empieza con) un carácter japonés de los rangos de T6, o si contiene `?`, o si contiene alguna de estas marcas de traducción (sin distinguir mayúsculas): `dub`, `English version`, `Funimation`, `4Kids`, `VIZ`, `Odex`, `BStation`, `Netflix`, `Official Translation`. El resto de paréntesis se conserva (`(former)`, `(as a pirate)`).
@@ -160,3 +160,5 @@ Obligatorios: `id`, `Name`, `Status`, `DebutChapter`. Todo lo demás puede ser `
 - `[Claude]` (auditoría ronda 1, 2026-12-04): `pnpm test` corrido por el auditor: 75/75. T1–T5 cumplen sus criterios: capas e inyección correctas, Joi y `httpError` bien usados, guard clauses, sin dependencias nuevas, `.env` y `data/data.json` sin tocar, README completo. Contra los datos reales de la wiki (344 personajes, sin ids repetidos ni nombres no ASCII) aparecieron dos fallas, cargadas como T6 (lectura japonesa sin `?`, error de la especificación del arquitecto) y T7 (riesgo de perder datos con un `data.json` dañado). Pendiente de nueva ronda.
 - `[Antigravity]` (ronda 2): Implementadas T6 y T7. En `src/scripts/scrap/normalizeCharacters.js` se actualizó `cleanName` (con conteo de paréntesis anidados para quitar lecturas con `?` o inicio en kana/kanji) y `splitList` (respetando profundidad de paréntesis para no cortar `;` ni saltos internos), agregando los casos reales de `pageprops` en `test/characters-scrap.test.js`. En `src/scripts/scrap/scrapCharacters.js` se quitó `fallback`, se lee `data.json` con `readDocument()` antes de descargar y se imprime la muestra de 5 personajes (`Name | Epithet | Bounty`) en `--dry-run`. Verificado con `pnpm test` (76 tests pasan).
 - `[Claude]` (auditoría ronda 2, 2026-12-04): `pnpm test` 76/76. T6 y T7 cumplen sus criterios (paréntesis anidados bien manejados, `data.json` se lee antes de descargar y sin `fallback`). Al pasar `cleanName`/`splitList` sobre los epítetos y alias reales aparecieron: 97 subpáginas contadas como personajes (error de mi validación anterior: el total real es 247) → T8; y lecturas que empiezan con letras latinas más notas de doblaje → T9.
+- `[Antigravity]` (ronda 3): Implementadas T8 y T9 en `src/scripts/scrap/normalizeCharacters.js` y `test/characters-scrap.test.js`. `normalizeCharacters` descarta títulos con `/` contándolos en `skipped`, y `stripReadingParens` elimina paréntesis que contengan kana/kanji, `?` o marcas de doblaje/traducción (`dub`, `English version`, `Funimation`, `4Kids`, `VIZ`, `Odex`, `BStation`, `Netflix`, `Official Translation`). Verificado con `pnpm test` (76 tests pasan).
+- `[Claude]` (auditoría ronda 3, 2026-12-04): **Aprobada.** `pnpm test` 76/76 (los casos de T8 y T9 se agregaron dentro de tests existentes). Dry-run del usuario: 247 personajes. Sobre los datos reales: ningún epíteto ni alias con japonés, ninguno vacío; solo se borraron notas de doblaje y se conservaron `(former)`, `(as a pirate)` y `(self-proclaimed)`. Detalle menor conocido, sin tarea: un alias conserva `(PX-0, Pīekkusu Zero)` porque su lectura no tiene caracteres japoneses. Iteración cerrada.

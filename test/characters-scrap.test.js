@@ -114,10 +114,17 @@ test("splitList splits by newlines and semicolons outside parentheses, trims and
     assert.deepEqual(splitList(null), []);
 });
 
-test("cleanName strips quotes and Japanese reading parentheticals (with ? or kana/kanji, including nested)", () => {
+test("cleanName strips quotes, Japanese reading parentheticals and dub/translation notes", () => {
     assert.equal(cleanName('"Straw Hat Luffy" (麦わらのルフィ, Mugiwara no Rufi?)'), "Straw Hat Luffy");
     assert.equal(cleanName("Straw Hat Luffy (麦わらのルフィ, Mugiwara no Rufi)"), "Straw Hat Luffy");
     assert.equal(cleanName("Pirate King (海賊王, Kaizoku-Ō, King of the Pirates (English versions))"), "Pirate King");
+    assert.equal(cleanName("Mr. Prince (Mr. プリンス, Misutā Purinsu)"), "Mr. Prince");
+    assert.equal(cleanName("Mr. 1 (Mr. 1（ミスター・ワン）, Misutā Wan)"), "Mr. 1");
+    assert.equal(cleanName("Master (M（マスター）, Masutā)"), "Master");
+    assert.equal(cleanName("One-Two Jango (as a pirate) (1・2のジャンゴ, Ichi Ni no Jango)"), "One-Two Jango (as a pirate)");
+    assert.equal(cleanName("Blackbeard (Black Beard in the edited dub)"), "Blackbeard");
+    assert.equal(cleanName("Arlong the Saw (English versions: Saw-Tooth Arlong)"), "Arlong the Saw");
+    assert.equal(cleanName("Big Mom (Funimation subs (formerly): Big Mam)"), "Big Mom");
     assert.equal(cleanName('"First Son of the Sea" (海侠, Kaikyō?) (former)'), "First Son of the Sea (former)");
 });
 
@@ -254,6 +261,15 @@ test("normalizeCharacters sorts by Name, tracks skipped pages and rejects duplic
         { type: "data", data: { source: "first", value: "Chapter 69" } },
     ]);
     assert.throws(() => normalizeCharacters([arlong, dup]), /same id: arlong/);
+
+    const luffyData = [
+        { type: "data", data: { source: "bounty", value: "3,000,000,000" } },
+        { type: "data", data: { source: "status", value: "Alive" } },
+        { type: "data", data: { source: "first", value: "Chapter 1" } },
+    ];
+    const subpageResult = normalizeCharacters([page("Monkey D. Luffy", luffyData), page("Monkey D. Luffy/History", luffyData)]);
+    assert.deepEqual(subpageResult.characters.map((c) => c.id), ["monkey-d-luffy"]);
+    assert.deepEqual(subpageResult.skipped, ["Monkey D. Luffy/History"]);
 });
 
 test("fetchCharacterPages follows continue across batches, sends User-Agent and merges pages", async () => {
