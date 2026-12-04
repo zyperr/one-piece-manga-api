@@ -118,19 +118,71 @@ export function parseDebut(text) {
     };
 }
 
-export function splitList(text) {
-    if (!text) return [];
-    return String(text)
-        .split(/[\r\n;]+/)
-        .map((item) => item.trim())
-        .filter(Boolean);
+const JAPANESE_START = /^\s*[\u3040-\u30ff\u3400-\u9fff]/;
+
+function findClosingParen(text, openIndex) {
+    let depth = 0;
+    for (let i = openIndex; i < text.length; i++) {
+        if (text[i] === "(") depth += 1;
+        else if (text[i] === ")") {
+            depth -= 1;
+            if (depth === 0) return i;
+        }
+    }
+    return -1;
 }
 
-// Removes double quotes and Japanese reading parentheticals like "(麦わらのルフィ, Mugiwara no Rufi?)".
+function stripReadingParens(text) {
+    let out = "";
+    for (let i = 0; i < text.length; i++) {
+        if (text[i] !== "(") {
+            out += text[i];
+            continue;
+        }
+        const close = findClosingParen(text, i);
+        if (close === -1) {
+            out += text[i];
+            continue;
+        }
+        const inside = text.slice(i + 1, close);
+        if (JAPANESE_START.test(inside) || inside.includes("?")) {
+            i = close;
+            continue;
+        }
+        out += `(${stripReadingParens(inside)})`;
+        i = close;
+    }
+    return out;
+}
+
+export function splitList(text) {
+    if (!text) return [];
+    const items = [];
+    let current = "";
+    let depth = 0;
+
+    for (const ch of String(text)) {
+        if (ch === "(") depth += 1;
+        else if (ch === ")" && depth > 0) depth -= 1;
+
+        if (depth === 0 && (ch === ";" || ch === "\n" || ch === "\r")) {
+            const trimmed = current.trim();
+            if (trimmed) items.push(trimmed);
+            current = "";
+            continue;
+        }
+        current += ch;
+    }
+
+    const trimmed = current.trim();
+    if (trimmed) items.push(trimmed);
+    return items;
+}
+
+// Removes double quotes and Japanese reading parentheticals (with "?" or starting with kana/kanji).
 export function cleanName(text) {
     if (!text) return "";
-    return String(text)
-        .replace(/\([^)]*\?[^)]*\)/g, "")
+    return stripReadingParens(String(text))
         .replace(/["“”]/g, "")
         .replace(/\s{2,}/g, " ")
         .trim();

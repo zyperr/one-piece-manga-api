@@ -8,7 +8,7 @@
 ## 1. Contexto de esta iteración
 > Las reglas permanentes (stack, capas, estilo, seguridad) están en `.agent/rules/` y en `CLAUDE.md`. Acá solo va lo específico de esta iteración.
 
-- **Objetivo:** Agregar los personajes del manga que tienen recompensa (≈344) a `data/data.json` (clave `Characters`) y servirlos en `/api/characters`.
+- **Objetivo:** Agregar los personajes del manga que tienen recompensa (≈247) a `data/data.json` (clave `Characters`) y servirlos en `/api/characters`.
 - **Fuente (ya validada por el arquitecto):** la wiki guarda cada infobox como JSON en `pageprops.infoboxes`. Se pide con la API oficial en lotes de 50, sin navegador:
   `https://onepiece.fandom.com/api.php?action=query&generator=embeddedin&geititle=Template:Char%20Box&geinamespace=0&geilimit=50&prop=pageprops&ppprop=infoboxes&format=json&formatversion=2`
   - Paginar con el objeto `continue` de la respuesta (se agrega tal cual a los parámetros del siguiente pedido) hasta que no venga. Son ≈51 pedidos.
@@ -112,7 +112,7 @@ Obligatorios: `id`, `Name`, `Status`, `DebutChapter`. Todo lo demás puede ser `
   - **Especificación:** sección del script `pnpm scrap:characters` (qué hace, `--dry-run`, criterio de inclusión) y sección `## Characters` con la tabla de parámetros, ejemplo de respuesta y explicación de `Bounty: null`, `BountyAtLeast`, `BountyStars` y `DebutArc`. Agregar `Characters` a la lista de lo que guarda `data/data.json`.
   - **Criterio de aceptación:** el README describe todos los parámetros de T4 con los mismos nombres.
 
-- [ ] **T6: Quitar la lectura japonesa de epítetos y alias (datos reales)**
+- [x] **T6: Quitar la lectura japonesa de epítetos y alias (datos reales)**
   - **Archivos a modificar:** `src/scripts/scrap/normalizeCharacters.js`, `test/characters-scrap.test.js`
   - **Problema:** en el HTML de `pageprops` la lectura japonesa **no** trae `?` (el ejemplo de T1 venía de otra vista de la wiki; error de la especificación). Hoy el epíteto de Luffy queda `"Straw Hat Luffy (麦わらのルフィ, Mugiwara no Rufi)"`, y en Gin el `;` dentro del paréntesis parte el epíteto en dos.
   - **Especificación:**
@@ -125,11 +125,32 @@ Obligatorios: `id`, `Name`, `Status`, `DebutChapter`. Todo lo demás puede ser `
   - **Fuera de alcance:** cambiar el formato de otros campos.
   - **Criterio de aceptación:** `pnpm test` pasa con los tres casos reales anteriores.
 
-- [ ] **T7: El scraper de personajes no debe pisar un `data.json` dañado**
+- [x] **T7: El scraper de personajes no debe pisar un `data.json` dañado**
   - **Archivos a modificar:** `src/scripts/scrap/scrapCharacters.js`
   - **Problema:** usa `readDocument({ fallback: {} })`. Si `data/data.json` existe pero no se puede leer (JSON roto), guarda `{ Characters }` y se pierden `Chapters`, `Volumes` y `Arcs`.
   - **Especificación:** usar `readDocument()` sin `fallback` (igual que `scrapArcs.js`), y leer el documento **antes** de descargar, para fallar sin gastar pedidos. En `--dry-run`, imprimir además `Name | Epithet | Bounty` de 5 personajes, incluido `monkey-d-luffy` si existe, para revisar la limpieza a ojo.
   - **Criterio de aceptación:** `pnpm test` pasa; en el código no queda ningún `fallback` en este script.
+
+- [ ] **T8: Excluir las subpáginas de personajes**
+  - **Archivos a modificar:** `src/scripts/scrap/normalizeCharacters.js`, `test/characters-scrap.test.js`
+  - **Problema:** las subpáginas (`Monkey D. Luffy/Personality`, `Franky/History`, `Sanji/Abilities and Powers`...) también usan `Char Box` y hoy se guardarían como personajes aparte (`monkey-d-luffy-personality`). Son 97 de los 344: el total real es **247** (26 con recompensa `Unknown`). Error de la validación del arquitecto.
+  - **Especificación:** `normalizeCharacters` descarta las páginas cuyo título contiene `/` y las cuenta en `skipped`. `normalizeCharacter` no cambia.
+  - **Criterio de aceptación:** `pnpm test` pasa con un test donde `Monkey D. Luffy` y `Monkey D. Luffy/History` (misma infobox) dan un solo personaje y la subpágina queda en `skipped`.
+
+- [ ] **T9: Lecturas japonesas que empiezan en caracteres latinos y notas de doblaje**
+  - **Archivos a modificar:** `src/scripts/scrap/normalizeCharacters.js`, `test/characters-scrap.test.js`
+  - **Problema (datos reales, después de T6):** quedan lecturas que no empiezan con kana/kanji y notas de traducción en epítetos y alias.
+  - **Especificación:** en `stripReadingParens`, quitar el paréntesis si su contenido **contiene** (no solo empieza con) un carácter japonés de los rangos de T6, o si contiene `?`, o si contiene alguna de estas marcas de traducción (sin distinguir mayúsculas): `dub`, `English version`, `Funimation`, `4Kids`, `VIZ`, `Odex`, `BStation`, `Netflix`, `Official Translation`. El resto de paréntesis se conserva (`(former)`, `(as a pirate)`).
+  - **Casos obligatorios (texto real) → resultado de `cleanName`:**
+    - `Mr. Prince (Mr. プリンス, Misutā Purinsu)` → `Mr. Prince`
+    - `Mr. 1 (Mr. 1（ミスター・ワン）, Misutā Wan)` → `Mr. 1`
+    - `Master (M（マスター）, Masutā)` → `Master`
+    - `One-Two Jango (as a pirate) (1・2のジャンゴ, Ichi Ni no Jango)` → `One-Two Jango (as a pirate)`
+    - `Blackbeard (Black Beard in the edited dub)` → `Blackbeard`
+    - `Arlong the Saw (English versions: Saw-Tooth Arlong)` → `Arlong the Saw`
+    - `Big Mom (Funimation subs (formerly): Big Mam)` → `Big Mom`
+    - `"First Son of the Sea" (海侠, Kaikyō?) (former)` → `First Son of the Sea (former)` (se mantiene)
+  - **Criterio de aceptación:** `pnpm test` pasa con todos los casos anteriores.
 
 ---
 
@@ -137,3 +158,5 @@ Obligatorios: `id`, `Name`, `Status`, `DebutChapter`. Todo lo demás puede ser `
 - `[Antigravity]`: Implementadas T1-T5. Archivos creados: `src/scripts/scrap/normalizeCharacters.js`, `src/scripts/scrap/fetchCharacters.js`, `src/scripts/scrap/scrapCharacters.js`, `src/repositories/characters.repository.js`, `src/schemas/characters.schema.js`, `src/services/characters.service.js`, `src/controllers/characters.controller.js`, `src/routes/characters.routes.js`, `test/characters-scrap.test.js`. Modificados: `package.json`, `src/server.js`, `src/app.js`, `src/routes/index.js`, `test/api.test.js`, `ReadMe.md`. Nota: en `src/routes/index.js` se agregaron las 2 rutas de personajes definidas en T4 (`GET /api/characters` y `GET /api/characters/:id`). Verificado con `pnpm test` (75 tests pasan).
 - `[Claude]`: Fuente validada el 2026-12-04 contra la API real: 2540 páginas con `Char Box` en 51 pedidos; 440 con recompensa, 344 del manga (26 de ellos con `Unknown`). No ejecutar el scraper contra la wiki: el usuario lo corre al final.
 - `[Claude]` (auditoría ronda 1, 2026-12-04): `pnpm test` corrido por el auditor: 75/75. T1–T5 cumplen sus criterios: capas e inyección correctas, Joi y `httpError` bien usados, guard clauses, sin dependencias nuevas, `.env` y `data/data.json` sin tocar, README completo. Contra los datos reales de la wiki (344 personajes, sin ids repetidos ni nombres no ASCII) aparecieron dos fallas, cargadas como T6 (lectura japonesa sin `?`, error de la especificación del arquitecto) y T7 (riesgo de perder datos con un `data.json` dañado). Pendiente de nueva ronda.
+- `[Antigravity]` (ronda 2): Implementadas T6 y T7. En `src/scripts/scrap/normalizeCharacters.js` se actualizó `cleanName` (con conteo de paréntesis anidados para quitar lecturas con `?` o inicio en kana/kanji) y `splitList` (respetando profundidad de paréntesis para no cortar `;` ni saltos internos), agregando los casos reales de `pageprops` en `test/characters-scrap.test.js`. En `src/scripts/scrap/scrapCharacters.js` se quitó `fallback`, se lee `data.json` con `readDocument()` antes de descargar y se imprime la muestra de 5 personajes (`Name | Epithet | Bounty`) en `--dry-run`. Verificado con `pnpm test` (76 tests pasan).
+- `[Claude]` (auditoría ronda 2, 2026-12-04): `pnpm test` 76/76. T6 y T7 cumplen sus criterios (paréntesis anidados bien manejados, `data.json` se lee antes de descargar y sin `fallback`). Al pasar `cleanName`/`splitList` sobre los epítetos y alias reales aparecieron: 97 subpáginas contadas como personajes (error de mi validación anterior: el total real es 247) → T8; y lecturas que empiezan con letras latinas más notas de doblaje → T9.

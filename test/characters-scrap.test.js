@@ -101,18 +101,48 @@ test("parseDebut extracts manga chapter and anime episode", () => {
     assert.deepEqual(parseDebut("Chapter 1100"), { chapter: 1100, episode: null });
 });
 
-test("splitList splits by newlines and semicolons, trims and drops empty items", () => {
+test("splitList splits by newlines and semicolons outside parentheses, trims and drops empty items", () => {
     assert.deepEqual(splitList("Straw Hat Pirates; Four Emperors\n ; Dadan Family (former); "), [
         "Straw Hat Pirates",
         "Four Emperors",
         "Dadan Family (former)",
     ]);
+    assert.deepEqual(splitList('Gin (鬼人のギン, 4Kids: "Diablo"; Funimation: "Demon"); Second'), [
+        'Gin (鬼人のギン, 4Kids: "Diablo"; Funimation: "Demon")',
+        "Second",
+    ]);
     assert.deepEqual(splitList(null), []);
 });
 
-test("cleanName strips quotes and Japanese reading parentheticals", () => {
+test("cleanName strips quotes and Japanese reading parentheticals (with ? or kana/kanji, including nested)", () => {
     assert.equal(cleanName('"Straw Hat Luffy" (麦わらのルフィ, Mugiwara no Rufi?)'), "Straw Hat Luffy");
+    assert.equal(cleanName("Straw Hat Luffy (麦わらのルフィ, Mugiwara no Rufi)"), "Straw Hat Luffy");
+    assert.equal(cleanName("Pirate King (海賊王, Kaizoku-Ō, King of the Pirates (English versions))"), "Pirate King");
     assert.equal(cleanName('"First Son of the Sea" (海侠, Kaikyō?) (former)'), "First Son of the Sea (former)");
+});
+
+test("normalizeCharacter handles real pageprops HTML for epithets and aliases", () => {
+    const luffyEpithet = 'Straw Hat Luffy<span style="font-weight: normal"> (<span class="t&#95;nihongo&#95;kanji" lang="ja">麦わらのルフィ</span><span class="t&#95;nihongo&#95;comma">,</span> <i><span class="t&#95;nihongo&#95;romaji">Mugiwara no Rufi</span></i><span class="t&#95;nihongo&#95;help"><sup><!--IWLINK\'" 30--></sup></span>)</span><sup id="cite&#95;ref-Epithet&#95;10-0" class="reference"><a href="#cite_note-Epithet-10"><span class="cite-bracket">&#91;</span>10<span class="cite-bracket">&#93;</span></a></sup>';
+    const luffyAlias = 'Lucy<span style="font-weight: normal"> (<span class="t&#95;nihongo&#95;kanji" lang="ja">ルーシー</span><span class="t&#95;nihongo&#95;comma">,</span> <i><span class="t&#95;nihongo&#95;romaji">Rūshī</span></i>)</span><br/><p>Luffy-tarou';
+    const ginEpithet = 'Gin the "Man-Demon"<span style="font-weight: normal"> (<span class="t&#95;nihongo&#95;kanji" lang="ja">鬼人のギン</span><span class="t&#95;nihongo&#95;comma">,</span> <i><span class="t&#95;nihongo&#95;romaji">Kijin no Gin</span></i><span class="t&#95;nihongo&#95;help"><sup><!--IWLINK\'" 7--></sup></span>, 4Kids: "Diablo"; Funimation: "Cold-Hearted Demon")</span>';
+
+    const luffy = normalizeCharacter("Monkey D. Luffy", {
+        bounty: "3,000,000,000",
+        status: "Alive",
+        epithet: luffyEpithet,
+        alias: luffyAlias,
+        first: "Chapter 1",
+    });
+    assert.equal(luffy.Epithet, "Straw Hat Luffy");
+    assert.deepEqual(luffy.Alias, ["Lucy", "Luffy-tarou"]);
+
+    const gin = normalizeCharacter("Gin", {
+        bounty: "12,000,000",
+        status: "Alive",
+        epithet: ginEpithet,
+        first: "Chapter 44",
+    });
+    assert.equal(gin.Epithet, "Gin the Man-Demon");
 });
 
 test("characterSlug builds a stable id without stripping suffixes", () => {
