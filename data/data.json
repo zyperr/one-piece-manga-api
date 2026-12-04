@@ -43575,5 +43575,3247 @@
       "DebutChapter": 533,
       "DebutEpisode": 434
     }
+  ],
+  "DevilFruits": [
+    {
+      "id": "akuma-no-mi",
+      "Name": "Akuma no Mi",
+      "JapaneseName": "アクマの実",
+      "EnglishName": "The Devil's Fruit",
+      "Meaning": null,
+      "Type": null,
+      "SubType": null,
+      "DebutChapter": 1085,
+      "DebutEpisode": 1119,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Nerona Imu",
+          "CharacterId": "nerona-imu",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "aro-aro-no-mi",
+      "Name": "Aro Aro no Mi",
+      "JapaneseName": "アロアロの実",
+      "EnglishName": "Arrow-Arrow Fruit",
+      "Meaning": "Arrow",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1135,
+      "DebutEpisode": 1165,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Manmayer Gunko",
+          "CharacterId": "manmayer-gunko",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "artificial-devil-fruit",
+      "Name": "Artificial Devil Fruit",
+      "JapaneseName": "人造悪魔の実",
+      "EnglishName": "Man-Made Devil Fruit",
+      "Meaning": "Man-Made Devil Fruit",
+      "Type": null,
+      "SubType": null,
+      "DebutChapter": 684,
+      "DebutEpisode": 610,
+      "FruitDebutChapter": 685,
+      "Users": [
+        {
+          "Name": "Kouzuki Momonosuke",
+          "CharacterId": "kouzuki-momonosuke",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Gifters",
+          "CharacterId": null,
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Seraphim",
+          "CharacterId": null,
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ato-ato-no-mi",
+      "Name": "Ato Ato no Mi",
+      "JapaneseName": "アトアトの実",
+      "EnglishName": "Art-Art Fruit",
+      "Meaning": "Art",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 714,
+      "DebutEpisode": 635,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Giolla",
+          "CharacterId": "giolla",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "awa-awa-no-mi",
+      "Name": "Awa Awa no Mi",
+      "JapaneseName": "アワアワの実",
+      "EnglishName": "Bubble-Bubble Fruit",
+      "Meaning": "Bubble",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 408,
+      "DebutEpisode": 293,
+      "FruitDebutChapter": 379,
+      "Users": [
+        {
+          "Name": "Kalifa",
+          "CharacterId": "kalifa",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "baku-baku-no-mi",
+      "Name": "Baku Baku no Mi",
+      "JapaneseName": "バクバクの実",
+      "EnglishName": "Munch-Munch Fruit",
+      "Meaning": "Sound of Chomping",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 131,
+      "DebutEpisode": 79,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Wapol",
+          "CharacterId": "wapol",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bane-bane-no-mi",
+      "Name": "Bane Bane no Mi",
+      "JapaneseName": "バネバネの実",
+      "EnglishName": "Spring-Spring Fruit",
+      "Meaning": "Spring",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 231,
+      "DebutEpisode": 150,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Bellamy",
+          "CharacterId": "bellamy",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bara-bara-no-mi",
+      "Name": "Bara Bara no Mi",
+      "JapaneseName": "バラバラの実",
+      "EnglishName": "Chop-Chop Fruit",
+      "Meaning": "Scattered; in pieces",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 9,
+      "DebutEpisode": 5,
+      "FruitDebutChapter": 19,
+      "Users": [
+        {
+          "Name": "Buggy",
+          "CharacterId": "buggy",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bari-bari-no-mi",
+      "Name": "Bari Bari no Mi",
+      "JapaneseName": "バリバリの実",
+      "EnglishName": "Barrier-Barrier Fruit",
+      "Meaning": "Barrier",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 708,
+      "DebutEpisode": 637,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Bartolomeo",
+          "CharacterId": "bartolomeo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Kurozumi Semimaru",
+          "CharacterId": "kurozumi-semimaru",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bata-bata-no-mi",
+      "Name": "Bata Bata no Mi",
+      "JapaneseName": "バタバタの実",
+      "EnglishName": "Butter-Butter Fruit",
+      "Meaning": "Butter",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 846,
+      "DebutEpisode": 811,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Galette",
+          "CharacterId": "charlotte-galette",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "batto-batto-no-mi",
+      "Name": "Batto Batto no Mi",
+      "JapaneseName": "バットバットの実",
+      "EnglishName": "Bat-Bat Fruit",
+      "Meaning": "Bat",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 1072,
+      "DebutEpisode": 1104,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Stussy",
+          "CharacterId": "stussy",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "beri-beri-no-mi",
+      "Name": "Beri Beri no Mi",
+      "JapaneseName": "ベリベリの実",
+      "EnglishName": "Berry-Berry Fruit",
+      "Meaning": "Berry",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 426,
+      "DebutEpisode": 309,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Very Good",
+          "CharacterId": "very-good",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "beta-beta-no-mi",
+      "Name": "Beta Beta no Mi",
+      "JapaneseName": "ベタベタの実",
+      "EnglishName": "Stick-Stick Fruit\nSticky-Sticky Fruit",
+      "Meaning": "Sticky",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 700,
+      "DebutEpisode": 629,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Trebol",
+          "CharacterId": "trebol",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bisu-bisu-no-mi",
+      "Name": "Bisu Bisu no Mi",
+      "JapaneseName": "ビスビスの実",
+      "EnglishName": "Bis-Bis Fruit",
+      "Meaning": "Biscuit",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 835,
+      "DebutEpisode": 796,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Cracker",
+          "CharacterId": "charlotte-cracker",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bomu-bomu-no-mi",
+      "Name": "Bomu Bomu no Mi",
+      "JapaneseName": "ボムボムの実",
+      "EnglishName": "Bomb-Bomb Fruit",
+      "Meaning": "Bomb",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 110,
+      "DebutEpisode": 65,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Gem",
+          "CharacterId": "gem",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Ganzui",
+          "CharacterId": "ganzui",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "buki-buki-no-mi",
+      "Name": "Buki Buki no Mi",
+      "JapaneseName": "ブキブキの実",
+      "EnglishName": "Arms-Arms Fruit",
+      "Meaning": "Weapon",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 682,
+      "DebutEpisode": 608,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Baby 5",
+          "CharacterId": "baby-5",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "buku-buku-no-mi",
+      "Name": "Buku Buku no Mi",
+      "JapaneseName": "ブクブクの実",
+      "EnglishName": "Book-Book Fruit",
+      "Meaning": "Book",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 846,
+      "DebutEpisode": 810,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Mont-d'Or",
+          "CharacterId": "charlotte-mont-d-or",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "chiyu-chiyu-no-mi",
+      "Name": "Chiyu Chiyu no Mi",
+      "JapaneseName": "チユチユの実",
+      "EnglishName": "Heal-Heal Fruit",
+      "Meaning": "Healing",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 774,
+      "DebutEpisode": 714,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Mansherry",
+          "CharacterId": "mansherry",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "choki-choki-no-mi",
+      "Name": "Choki Choki no Mi",
+      "JapaneseName": "チョキチョキの実",
+      "EnglishName": "Snip-Snip Fruit",
+      "Meaning": "Sound of scissors",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 540,
+      "DebutEpisode": 442,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Inazuma",
+          "CharacterId": "inazuma",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "deka-deka-no-mi",
+      "Name": "Deka Deka no Mi",
+      "JapaneseName": "デカデカの実",
+      "EnglishName": "Huge-Huge Fruit",
+      "Meaning": "Huge",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 575,
+      "DebutEpisode": 484,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Sanjuan Wolf",
+          "CharacterId": "sanjuan-wolf",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "dero-dero-no-mi",
+      "Name": "Dero Dero no Mi",
+      "JapaneseName": "デロデロの実",
+      "EnglishName": "Melt-Melt Fruit",
+      "Meaning": null,
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 3,
+      "DebutEpisode": null,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Artur Bacca",
+          "CharacterId": "artur-bacca",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "doa-doa-no-mi",
+      "Name": "Doa Doa no Mi",
+      "JapaneseName": "ドアドアの実",
+      "EnglishName": "Door-Door Fruit",
+      "Meaning": "Door",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 326,
+      "DebutEpisode": 231,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Blueno",
+          "CharacterId": "blueno",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "doku-doku-no-mi",
+      "Name": "Doku Doku no Mi",
+      "JapaneseName": "ドクドクの実",
+      "EnglishName": "Venom-Venom Fruit",
+      "Meaning": "Poison",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 528,
+      "DebutEpisode": 425,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Magellan",
+          "CharacterId": "magellan",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "doru-doru-no-mi",
+      "Name": "Doru Doru no Mi",
+      "JapaneseName": "ドルドルの実",
+      "EnglishName": "Wax-Wax Fruit",
+      "Meaning": "Candle",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 118,
+      "DebutEpisode": 71,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Galdino",
+          "CharacterId": "galdino",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "fude-fude-no-mi",
+      "Name": "Fude Fude no Mi",
+      "JapaneseName": "フデフデの実",
+      "EnglishName": "Brush-Brush Fruit",
+      "Meaning": "Brush",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 754,
+      "DebutEpisode": 691,
+      "FruitDebutChapter": 974,
+      "Users": [
+        {
+          "Name": "Kurozumi Kanjuro",
+          "CharacterId": "kurozumi-kanjuro",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "fuku-fuku-no-mi",
+      "Name": "Fuku Fuku no Mi",
+      "JapaneseName": "フクフクの実",
+      "EnglishName": "Garb-Garb Jutsu",
+      "Meaning": "Clothing",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 663,
+      "DebutEpisode": 588,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Kin'emon",
+          "CharacterId": "kin-emon",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "fuwa-fuwa-no-mi",
+      "Name": "Fuwa Fuwa no Mi",
+      "JapaneseName": "フワフワの実",
+      "EnglishName": "Float-Float Fruit",
+      "Meaning": "Float",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 0,
+      "DebutEpisode": 426,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Shiki",
+          "CharacterId": "shiki",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "gabu-gabu-no-mi",
+      "Name": "Gabu Gabu no Mi",
+      "JapaneseName": "ガブガブの実",
+      "EnglishName": "Glug-Glug Fruit",
+      "Meaning": "Gulping down a drink",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1087,
+      "DebutEpisode": 1121,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Vasco Shot",
+          "CharacterId": "vasco-shot",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "gasu-gasu-no-mi",
+      "Name": "Gasu Gasu no Mi",
+      "JapaneseName": "ガスガスの実",
+      "EnglishName": "Gas-Gas Fruit",
+      "Meaning": "Gas",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 658,
+      "DebutEpisode": 581,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Caesar Clown",
+          "CharacterId": "caesar-clown",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "gemu-gemu-no-mi",
+      "Name": "Gemu Gemu no Mi",
+      "JapaneseName": "ゲムゲムの実",
+      "EnglishName": null,
+      "Meaning": "Game",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 5,
+      "DebutEpisode": null,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Dama's tablet",
+          "CharacterId": null,
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "giro-giro-no-mi",
+      "Name": "Giro Giro no Mi",
+      "JapaneseName": "ギロギロの実",
+      "EnglishName": "Glare-Glare Fruit",
+      "Meaning": "Glare; Stare",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 712,
+      "DebutEpisode": 640,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Viola",
+          "CharacterId": "viola",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "gocha-gocha-no-mi",
+      "Name": "Gocha Gocha no Mi",
+      "JapaneseName": "ゴチャゴチャの実",
+      "EnglishName": "Pile-Pile Fruit",
+      "Meaning": "Mix",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 900,
+      "DebutEpisode": 875,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Newshi",
+          "CharacterId": "charlotte-newshi",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "gomu-gomu-no-mi",
+      "Name": "Gomu Gomu no Mi",
+      "JapaneseName": "ゴムゴムの実 ヒトヒトの実 モデル「ニカ」",
+      "EnglishName": "Gum-Gum Fruit",
+      "Meaning": "Rubber Human; Nika",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 1,
+      "DebutEpisode": 1,
+      "FruitDebutChapter": 1,
+      "Users": [
+        {
+          "Name": "Monkey D. Luffy",
+          "CharacterId": "monkey-d-luffy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Joy Boy",
+          "CharacterId": "joy-boy",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "goro-goro-no-mi",
+      "Name": "Goro Goro no Mi",
+      "JapaneseName": "ゴロゴロの実",
+      "EnglishName": "Rumble-Rumble Fruit",
+      "Meaning": "Sound of Thunder",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 241,
+      "DebutEpisode": 155,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Enel",
+          "CharacterId": "enel",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "gunyo-gunyo-no-mi",
+      "Name": "Gunyo Gunyo no Mi",
+      "JapaneseName": "グニョグニョの実",
+      "EnglishName": "Glorp-Glorp Fruit",
+      "Meaning": "Squish",
+      "Type": "Unknown",
+      "SubType": null,
+      "DebutChapter": 966,
+      "DebutEpisode": 1090,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Prince Grus",
+          "CharacterId": "prince-grus",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "gura-gura-no-mi",
+      "Name": "Gura Gura no Mi",
+      "JapaneseName": "グラグラの実",
+      "EnglishName": "Tremor-Tremor Fruit or Quake-Quake Fruit",
+      "Meaning": "Sound of shaking",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 552,
+      "DebutEpisode": 461,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Marshall D. Teach",
+          "CharacterId": "marshall-d-teach",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Edward Newgate",
+          "CharacterId": "edward-newgate",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "guru-guru-no-mi",
+      "Name": "Guru Guru no Mi",
+      "JapaneseName": "グルグルの実",
+      "EnglishName": "Spin-Spin Fruit",
+      "Meaning": "Sound of rotating",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 692,
+      "DebutEpisode": 618,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Buffalo",
+          "CharacterId": "buffalo",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hana-hana-no-mi",
+      "Name": "Hana Hana no Mi",
+      "JapaneseName": "ハナハナの実",
+      "EnglishName": "Hana-Hana Fruit",
+      "Meaning": "Flower; Bloom",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 114,
+      "DebutEpisode": 67,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Nico Robin",
+          "CharacterId": "nico-robin",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hebi-hebi-no-mi-model-anaconda",
+      "Name": "Hebi Hebi no Mi, Model: Anaconda",
+      "JapaneseName": "ヘビヘビの実 モデル アナコンダ",
+      "EnglishName": "Snake-Snake Fruit Anaconda Model",
+      "Meaning": "Snake",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 518,
+      "DebutEpisode": 412,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Boa Sandersonia",
+          "CharacterId": "boa-sandersonia",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hebi-hebi-no-mi-model-king-cobra",
+      "Name": "Hebi Hebi no Mi, Model: King Cobra",
+      "JapaneseName": "ヘビヘビの実 モデル キングコブラ",
+      "EnglishName": "Snake-Snake Fruit King Cobra Model",
+      "Meaning": "Snake",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 518,
+      "DebutEpisode": 412,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Boa Marigold",
+          "CharacterId": "boa-marigold",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hebi-hebi-no-mi-model-yamata-no-orochi",
+      "Name": "Hebi Hebi no Mi, Model: Yamata no Orochi",
+      "JapaneseName": "ヘビヘビの実 モデル 八岐大蛇",
+      "EnglishName": "Snake-Snake Fruit, Model: Yamata-no-Orochi",
+      "Meaning": "Snake; Eight-Headed Snake",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 927,
+      "DebutEpisode": 921,
+      "FruitDebutChapter": 965,
+      "Users": [
+        {
+          "Name": "Kurozumi Orochi",
+          "CharacterId": "kurozumi-orochi",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hie-hie-no-mi",
+      "Name": "Hie Hie no Mi",
+      "JapaneseName": "ヒエヒエの実",
+      "EnglishName": "Ice-Ice Fruit",
+      "Meaning": "Chilly",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 303,
+      "DebutEpisode": 225,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Kuzan",
+          "CharacterId": "kuzan",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hira-hira-no-mi",
+      "Name": "Hira Hira no Mi",
+      "JapaneseName": "ヒラヒラの実",
+      "EnglishName": "Ripple-Ripple Fruit",
+      "Meaning": "Flap; Flutter",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 736,
+      "DebutEpisode": 668,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Diamante",
+          "CharacterId": "diamante",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hito-hito-no-mi",
+      "Name": "Hito Hito no Mi",
+      "JapaneseName": "ヒトヒトの実",
+      "EnglishName": "Human-Human Fruit",
+      "Meaning": "Human",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 138,
+      "DebutEpisode": 83,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Tony Tony Chopper",
+          "CharacterId": "tony-tony-chopper",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hito-hito-no-mi-model-daibutsu",
+      "Name": "Hito Hito no Mi, Model: Daibutsu",
+      "JapaneseName": "ヒトヒトの実 モデル“大仏”",
+      "EnglishName": "Human-Human Fruit, Model: Buddha",
+      "Meaning": "Human, Great Buddha",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 571,
+      "DebutEpisode": 480,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Sengoku",
+          "CharacterId": "sengoku",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hito-hito-no-mi-model-onyudo",
+      "Name": "Hito Hito no Mi, Model: Onyudo",
+      "JapaneseName": "ヒトヒトの実 モデル“大入道”",
+      "EnglishName": "Human-Human Fruit Model Onyudo",
+      "Meaning": "Human, Big Monk",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 936,
+      "DebutEpisode": 932,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Onimaru",
+          "CharacterId": "onimaru",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hobi-hobi-no-mi",
+      "Name": "Hobi Hobi no Mi",
+      "JapaneseName": "ホビホビの実",
+      "EnglishName": "Hobby-Hobby Fruit",
+      "Meaning": "Hobby",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 701,
+      "DebutEpisode": 630,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Sugar",
+          "CharacterId": "sugar",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "horo-horo-no-mi",
+      "Name": "Horo Horo no Mi",
+      "JapaneseName": "ホロホロの実",
+      "EnglishName": "Hollow-Hollow Fruit",
+      "Meaning": "Hollow",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 442,
+      "DebutEpisode": 337,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Perona",
+          "CharacterId": "perona",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Gill Bastar",
+          "CharacterId": "gill-bastar",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "horu-horu-no-mi",
+      "Name": "Horu Horu no Mi",
+      "JapaneseName": "ホルホルの実",
+      "EnglishName": "Horm-Horm Fruit",
+      "Meaning": "Hormones",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 537,
+      "DebutEpisode": 439,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Emporio Ivankov",
+          "CharacterId": "emporio-ivankov",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hoya-hoya-no-mi",
+      "Name": "Hoya Hoya no Mi",
+      "JapaneseName": "ホヤホヤの実",
+      "EnglishName": "Puff-Puff Fruit",
+      "Meaning": "Lamp Chimney; Sound of smoke/steam",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 864,
+      "DebutEpisode": 826,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Daifuku",
+          "CharacterId": "charlotte-daifuku",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "iba-iba-no-mi",
+      "Name": "Iba Iba no Mi",
+      "JapaneseName": "イバイバの実",
+      "EnglishName": "Thorn-Thorn Fruit",
+      "Meaning": "Thorn",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1143,
+      "DebutEpisode": 1173,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Shepherd Sommers",
+          "CharacterId": "shepherd-sommers",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "iku-iku-no-mi",
+      "Name": "Iku Iku no Mi",
+      "JapaneseName": "イクイクの実",
+      "EnglishName": "Grow-Grow Fruit",
+      "Meaning": "Raise Up",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1134,
+      "DebutEpisode": 1164,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Biblo",
+          "CharacterId": "biblo",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "inu-inu-no-mi-model-dachshund",
+      "Name": "Inu Inu no Mi, Model: Dachshund",
+      "JapaneseName": "イヌイヌの実 モデル「ダックスフント」",
+      "EnglishName": "Mutt-Mutt Fruit, Dachshund Type",
+      "Meaning": "Dog",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 184,
+      "DebutEpisode": 113,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Lassoo",
+          "CharacterId": "lassoo",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "inu-inu-no-mi-model-jackal",
+      "Name": "Inu Inu no Mi, Model: Jackal",
+      "JapaneseName": "イヌイヌの実 モデル「ジャッカル」",
+      "EnglishName": "Dog-Dog Fruit, Model: Jackal",
+      "Meaning": "Dog",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 196,
+      "DebutEpisode": 120,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Chaka",
+          "CharacterId": "chaka",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "inu-inu-no-mi-model-kyubi-no-kitsune",
+      "Name": "Inu Inu no Mi, Model: Kyubi no Kitsune",
+      "JapaneseName": "イヌイヌの実 モデル九尾の狐",
+      "EnglishName": "Dog-Dog Fruit, Model: Nine Tailed Fox",
+      "Meaning": "Dog; Nine-tailed fox",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 925,
+      "DebutEpisode": 917,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Catarina Devon",
+          "CharacterId": "catarina-devon",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "inu-inu-no-mi-model-okuchi-no-makami",
+      "Name": "Inu Inu no Mi, Model: Okuchi no Makami",
+      "JapaneseName": "イヌイヌの実 モデル 大口真神（オオクチノマカミ）",
+      "EnglishName": "Dog-Dog Fruit, Model: Okuchi-no-Makami",
+      "Meaning": "Dog; Large-Mouthed True/Pure God",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 996,
+      "DebutEpisode": 1009,
+      "FruitDebutChapter": 1070,
+      "Users": [
+        {
+          "Name": "Yamato",
+          "CharacterId": "yamato",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "inu-inu-no-mi-model-tanuki",
+      "Name": "Inu Inu no Mi, Model: Tanuki",
+      "JapaneseName": "イヌイヌの実 モデル たぬき",
+      "EnglishName": "Dog-Dog Fruit, Model Tanuki",
+      "Meaning": "Dog, Tanuki",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 911,
+      "DebutEpisode": 894,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Bunbuku",
+          "CharacterId": "bunbuku",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "inu-inu-no-mi-model-wolf",
+      "Name": "Inu Inu no Mi, Model: Wolf",
+      "JapaneseName": "イヌイヌの実 モデル「狼（ウルフ）」",
+      "EnglishName": "Mutt-Mutt Fruit Wolf Model , Dog-Dog Fruit Model Wolf",
+      "Meaning": "Dog",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 379,
+      "DebutEpisode": 266,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Jabra",
+          "CharacterId": "jabra",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ishi-ishi-no-mi",
+      "Name": "Ishi Ishi no Mi",
+      "JapaneseName": "イシイシの実",
+      "EnglishName": "Stone-Stone Fruit",
+      "Meaning": "Stone",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 736,
+      "DebutEpisode": 669,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Pica",
+          "CharacterId": "pica",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ito-ito-no-mi",
+      "Name": "Ito Ito no Mi",
+      "JapaneseName": "イトイトの実",
+      "EnglishName": "String-String Fruit",
+      "Meaning": "String; Thread",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 234,
+      "DebutEpisode": 151,
+      "FruitDebutChapter": 782,
+      "Users": [
+        {
+          "Name": "Donquixote Doflamingo",
+          "CharacterId": "donquixote-doflamingo",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "jake-jake-no-mi",
+      "Name": "Jake Jake no Mi",
+      "JapaneseName": "ジャケジャケの実",
+      "EnglishName": "Jacket-Jacket Fruit",
+      "Meaning": "Jacket",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 715,
+      "DebutEpisode": 645,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Kelly Funk",
+          "CharacterId": "kelly-funk",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "jiki-jiki-no-mi",
+      "Name": "Jiki Jiki no Mi",
+      "JapaneseName": "ジキジキの実",
+      "EnglishName": "Magnet-Magnet Fruit",
+      "Meaning": "Magnetism",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 504,
+      "DebutEpisode": 398,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Eustass Kid",
+          "CharacterId": "eustass-kid",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "John",
+          "CharacterId": "john",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "juku-juku-no-mi",
+      "Name": "Juku Juku no Mi",
+      "JapaneseName": "ジュクジュクの実",
+      "EnglishName": "Ripe-Ripe Enticement Jutsu",
+      "Meaning": "Mature",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 924,
+      "DebutEpisode": 916,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Shinobu",
+          "CharacterId": "shinobu",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kage-kage-no-mi",
+      "Name": "Kage Kage no Mi",
+      "JapaneseName": "カゲカゲの実",
+      "EnglishName": "Shadow-Shadow Fruit",
+      "Meaning": "Shadow",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 443,
+      "DebutEpisode": 338,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Gecko Moria",
+          "CharacterId": "gecko-moria",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kame-kame-no-mi",
+      "Name": "Kame Kame no Mi",
+      "JapaneseName": "カメカメの実",
+      "EnglishName": "Turtle-Turtle Fruit",
+      "Meaning": "Turtle",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 652,
+      "DebutEpisode": 572,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Pekoms",
+          "CharacterId": "pekoms",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kibi-kibi-no-mi",
+      "Name": "Kibi Kibi no Mi",
+      "JapaneseName": "キビキビの実",
+      "EnglishName": "Millet-Millet Fruit",
+      "Meaning": "Millet",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 911,
+      "DebutEpisode": 893,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Kurozumi Tama",
+          "CharacterId": "kurozumi-tama",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kira-kira-no-mi",
+      "Name": "Kira Kira no Mi",
+      "JapaneseName": "キラキラの実",
+      "EnglishName": "Twinkle-Twinkle Fruit",
+      "Meaning": "Sparkle",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 553,
+      "DebutEpisode": 463,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Jozu",
+          "CharacterId": "jozu",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kiro-kiro-no-mi",
+      "Name": "Kiro Kiro no Mi",
+      "JapaneseName": "キロキロの実",
+      "EnglishName": "Kilo-Kilo Fruit",
+      "Meaning": "Kilo from Kilogram",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 112,
+      "DebutEpisode": 66,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Mikita",
+          "CharacterId": "mikita",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kobu-kobu-no-mi",
+      "Name": "Kobu Kobu no Mi",
+      "JapaneseName": "コブコブの実",
+      "EnglishName": "Pump-Pump Fruit",
+      "Meaning": "Encouragement",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 904,
+      "DebutEpisode": 880,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Belo Betty",
+          "CharacterId": "belo-betty",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kuku-kuku-no-mi",
+      "Name": "Kuku Kuku no Mi",
+      "JapaneseName": "ククククの実",
+      "EnglishName": "Cook-Cook Fruit",
+      "Meaning": "Cook",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 868,
+      "DebutEpisode": 832,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Streusen",
+          "CharacterId": "streusen",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kumo-kumo-no-mi-model-rosamygale-grauvogeli",
+      "Name": "Kumo Kumo no Mi, Model: Rosamygale Grauvogeli",
+      "JapaneseName": "クモクモの実 モデル ロサミガレ・グラウボゲリィ",
+      "EnglishName": "Spider-Spider Fruit, Rosamygale Grauvogeli Model",
+      "Meaning": "Spider",
+      "Type": "Zoan",
+      "SubType": "Ancient",
+      "DebutChapter": 997,
+      "DebutEpisode": 1011,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Black Maria",
+          "CharacterId": "black-maria",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kuri-kuri-no-mi",
+      "Name": "Kuri Kuri no Mi",
+      "JapaneseName": "クリクリの実",
+      "EnglishName": "Cream-Cream Fruit",
+      "Meaning": "Cream",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 846,
+      "DebutEpisode": 810,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Opera",
+          "CharacterId": "charlotte-opera",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kyara-kyara-no-mi",
+      "Name": "Kyara Kyara no Mi",
+      "JapaneseName": "キャラキャラの実",
+      "EnglishName": null,
+      "Meaning": "Character",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 10,
+      "DebutEpisode": null,
+      "FruitDebutChapter": 9,
+      "Users": [
+        {
+          "Name": "Lip Shark",
+          "CharacterId": "lip-shark",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "magu-magu-no-mi",
+      "Name": "Magu Magu no Mi",
+      "JapaneseName": "マグマグの実",
+      "EnglishName": "Mag-Mag Fruit",
+      "Meaning": "Magma",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 554,
+      "DebutEpisode": 463,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Sakazuki",
+          "CharacterId": "sakazuki",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "maki-maki-no-mi",
+      "Name": "Maki Maki no Mi",
+      "JapaneseName": "マキマキの実",
+      "EnglishName": "Scrolling Jutsu",
+      "Meaning": "Scroll",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 817,
+      "DebutEpisode": 768,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Raizo",
+          "CharacterId": "raizo",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "mane-mane-no-mi",
+      "Name": "Mane Mane no Mi",
+      "JapaneseName": "マネマネの実",
+      "EnglishName": "Clone-Clone Fruit",
+      "Meaning": "Imitation",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 156,
+      "DebutEpisode": 92,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Bentham",
+          "CharacterId": "bentham",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Kurozumi Higurashi",
+          "CharacterId": "kurozumi-higurashi",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "mato-mato-no-mi",
+      "Name": "Mato Mato no Mi",
+      "JapaneseName": "マトマトの実",
+      "EnglishName": "Mark-Mark Fruit",
+      "Meaning": "Target",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 613,
+      "DebutEpisode": 532,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Vander Decken IX",
+          "CharacterId": "vander-decken-ix",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "memo-memo-no-mi",
+      "Name": "Memo Memo no Mi",
+      "JapaneseName": "メモメモの実",
+      "EnglishName": "Memo-Memo Fruit",
+      "Meaning": "Memory",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 851,
+      "DebutEpisode": 818,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Pudding",
+          "CharacterId": "charlotte-pudding",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "mera-mera-no-mi",
+      "Name": "Mera Mera no Mi",
+      "JapaneseName": "メラメラの実",
+      "EnglishName": "Flame-Flame Fruit",
+      "Meaning": "Sound of fire burning",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 158,
+      "DebutEpisode": 94,
+      "FruitDebutChapter": 700,
+      "Users": [
+        {
+          "Name": "Sabo",
+          "CharacterId": "sabo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Portgas D. Ace",
+          "CharacterId": "portgas-d-ace",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "mero-mero-no-mi",
+      "Name": "Mero Mero no Mi",
+      "JapaneseName": "メロメロの実",
+      "EnglishName": "Love-Love Fruit",
+      "Meaning": "Fall in Love",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 516,
+      "DebutEpisode": 410,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Boa Hancock",
+          "CharacterId": "boa-hancock",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "S-Snake",
+          "CharacterId": "s-snake",
+          "Current": true,
+          "Note": "Artificial"
+        }
+      ]
+    },
+    {
+      "id": "mira-mira-no-mi",
+      "Name": "Mira Mira no Mi",
+      "JapaneseName": "ミラミラの実",
+      "EnglishName": "Mirror-Mirror Fruit",
+      "Meaning": "Mirror",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 831,
+      "DebutEpisode": 790,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Brûlée",
+          "CharacterId": "charlotte-br-l-e",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "mochi-mochi-no-mi",
+      "Name": "Mochi Mochi no Mi",
+      "JapaneseName": "モチモチの実",
+      "EnglishName": "Mochi-Mochi Fruit",
+      "Meaning": "Mochi; Springy",
+      "Type": "Paramecia",
+      "SubType": "Special",
+      "DebutChapter": 863,
+      "DebutEpisode": 833,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Katakuri",
+          "CharacterId": "charlotte-katakuri",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "mogu-mogu-no-mi",
+      "Name": "Mogu Mogu no Mi",
+      "JapaneseName": "モグモグの実",
+      "EnglishName": "Mole-Mole Fruit",
+      "Meaning": "From Mogura (土竜), meaning Mole",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 184,
+      "DebutEpisode": 113,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Drophy",
+          "CharacterId": "drophy",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "moku-moku-no-mi",
+      "Name": "Moku Moku no Mi",
+      "JapaneseName": "モクモクの実",
+      "EnglishName": "Smoke-Smoke Fruit",
+      "Meaning": "Sound of billowing smoke",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 100,
+      "DebutEpisode": 48,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Smoker",
+          "CharacterId": "smoker",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "mori-mori-no-mi",
+      "Name": "Mori Mori no Mi",
+      "JapaneseName": "モリモリの実",
+      "EnglishName": "Woods-Woods Fruit",
+      "Meaning": "Forest",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 1052,
+      "DebutEpisode": 1079,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Aramaki",
+          "CharacterId": "aramaki",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "muchi-muchi-no-mi",
+      "Name": "Muchi Muchi no Mi",
+      "JapaneseName": "ムチムチの実",
+      "EnglishName": "Whip-Whip Fruit",
+      "Meaning": "Whip",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1080,
+      "DebutEpisode": 1113,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Kujaku",
+          "CharacterId": "kujaku",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "mushi-mushi-no-mi-model-kabutomushi",
+      "Name": "Mushi Mushi no Mi, Model: Kabutomushi",
+      "JapaneseName": "ムシムシの実 モデルカブトムシ",
+      "EnglishName": "Bug-Bug Fruit, Model: Rhinoceros beetle",
+      "Meaning": "Insect; Rhinoceros Beetle",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 718,
+      "DebutEpisode": 648,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Kabu",
+          "CharacterId": "kabu",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "mushi-mushi-no-mi-model-suzumebachi",
+      "Name": "Mushi Mushi no Mi, Model: Suzumebachi",
+      "JapaneseName": "ムシムシの実 モデルスズメバチ",
+      "EnglishName": "Bug-Bug Fruit, Model: Hornet",
+      "Meaning": "Insect; Hornet",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 718,
+      "DebutEpisode": 648,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Bian",
+          "CharacterId": "bian",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "nagi-nagi-no-mi",
+      "Name": "Nagi Nagi no Mi",
+      "JapaneseName": "ナギナギの実",
+      "EnglishName": "Calm-Calm Fruit",
+      "Meaning": "Calm",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 764,
+      "DebutEpisode": 703,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Donquixote Rosinante",
+          "CharacterId": "donquixote-rosinante",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "neko-neko-no-mi-model-leopard",
+      "Name": "Neko Neko no Mi, Model: Leopard",
+      "JapaneseName": "ネコネコの実 モデル“豹（レオパルド）”",
+      "EnglishName": "Cat-Cat Fruit Leopard Model",
+      "Meaning": "Cat",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 348,
+      "DebutEpisode": 245,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Rob Lucci",
+          "CharacterId": "rob-lucci",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "neko-neko-no-mi-model-saber-tiger",
+      "Name": "Neko Neko no Mi, Model: Saber Tiger",
+      "JapaneseName": "ネコネコの実 モデル サーベルタイガー",
+      "EnglishName": "Cat-Cat Fruit, Saber-Toothed Tiger Model",
+      "Meaning": "Cat",
+      "Type": "Zoan",
+      "SubType": "Ancient",
+      "DebutChapter": 998,
+      "DebutEpisode": 1012,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Who's-Who",
+          "CharacterId": "who-s-who",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "netsu-netsu-no-mi",
+      "Name": "Netsu Netsu no Mi",
+      "JapaneseName": "ネツネツの実",
+      "EnglishName": "Heat-Heat Fruit",
+      "Meaning": "Heat",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 864,
+      "DebutEpisode": 827,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Oven",
+          "CharacterId": "charlotte-oven",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "nikyu-nikyu-no-mi",
+      "Name": "Nikyu Nikyu no Mi",
+      "JapaneseName": "ニキュニキュの実",
+      "EnglishName": "Paw-Paw Fruit",
+      "Meaning": "Paw",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 473,
+      "DebutEpisode": 368,
+      "FruitDebutChapter": 1096,
+      "Users": [
+        {
+          "Name": "Bartholomew Kuma",
+          "CharacterId": "bartholomew-kuma",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "S-Bear",
+          "CharacterId": "s-bear",
+          "Current": true,
+          "Note": "Artificial"
+        }
+      ]
+    },
+    {
+      "id": "nomi-nomi-no-mi",
+      "Name": "Nomi Nomi no Mi",
+      "JapaneseName": "ノミノミの実",
+      "EnglishName": "Brain-Brain Fruit",
+      "Meaning": "Brains",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1066,
+      "DebutEpisode": 1096,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Vegapunk",
+          "CharacterId": "vegapunk",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "nori-nori-no-mi",
+      "Name": "Nori Nori no Mi",
+      "JapaneseName": "ノリノリの実",
+      "EnglishName": "Ride-Ride Fruit",
+      "Meaning": "Ride",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1094,
+      "DebutEpisode": 1128,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Bluegrass",
+          "CharacterId": "bluegrass",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "noro-noro-no-mi",
+      "Name": "Noro Noro no Mi",
+      "JapaneseName": "ノロノロの実",
+      "EnglishName": "Slow-Slow Fruit",
+      "Meaning": "Slowly; Sluggishly",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 308,
+      "DebutEpisode": 210,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Foxy",
+          "CharacterId": "foxy",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "nui-nui-no-mi",
+      "Name": "Nui Nui no Mi",
+      "JapaneseName": "ヌイヌイの実",
+      "EnglishName": "Stitch-Stitch Power",
+      "Meaning": "Sewing",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 711,
+      "DebutEpisode": 641,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Leo",
+          "CharacterId": "leo",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "numa-numa-no-mi",
+      "Name": "Numa Numa no Mi",
+      "JapaneseName": "ヌマヌマの実",
+      "EnglishName": "Swamp-Swamp Fruit",
+      "Meaning": "Swamp",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 603,
+      "DebutEpisode": 521,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Caribou",
+          "CharacterId": "caribou",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ope-ope-no-mi",
+      "Name": "Ope Ope no Mi",
+      "JapaneseName": "オペオペの実",
+      "EnglishName": "Op-Op Fruit",
+      "Meaning": "Operation",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 504,
+      "DebutEpisode": 398,
+      "FruitDebutChapter": 765,
+      "Users": [
+        {
+          "Name": "Trafalgar D. Water Law",
+          "CharacterId": "trafalgar-d-water-law",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "A certain doctor",
+          "CharacterId": null,
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ori-ori-no-mi",
+      "Name": "Ori Ori no Mi",
+      "JapaneseName": "オリオリの実",
+      "EnglishName": "Bind-Bind Fruit",
+      "Meaning": "Cage",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 217,
+      "DebutEpisode": 130,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Hina",
+          "CharacterId": "hina",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "oshi-oshi-no-mi",
+      "Name": "Oshi Oshi no Mi",
+      "JapaneseName": "オシオシの実",
+      "EnglishName": "Push-Push Fruit",
+      "Meaning": "Push",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 904,
+      "DebutEpisode": 880,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Morley",
+          "CharacterId": "morley",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "oto-oto-no-mi",
+      "Name": "Oto Oto no Mi",
+      "JapaneseName": "オトオトの実",
+      "EnglishName": "Tone-Tone Fruit",
+      "Meaning": "Sound",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 509,
+      "DebutEpisode": 402,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Scratchmen Apoo",
+          "CharacterId": "scratchmen-apoo",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "pamu-pamu-no-mi",
+      "Name": "Pamu Pamu no Mi",
+      "JapaneseName": "パムパムの実",
+      "EnglishName": "Pop-Pop Fruit",
+      "Meaning": "Rupture",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 723,
+      "DebutEpisode": 653,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Gladius",
+          "CharacterId": "gladius",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "peke-peke-no-mi",
+      "Name": "Peke Peke no Mi",
+      "JapaneseName": "ぺケぺケの実",
+      "EnglishName": null,
+      "Meaning": "Peketan",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 2,
+      "DebutEpisode": null,
+      "FruitDebutChapter": 2,
+      "Users": [
+        {
+          "Name": "Peketan",
+          "CharacterId": null,
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "pero-pero-no-mi",
+      "Name": "Pero Pero no Mi",
+      "JapaneseName": "ペロペロの実",
+      "EnglishName": "Lick-Lick Fruit",
+      "Meaning": "Sound of licking",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 834,
+      "DebutEpisode": 795,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Perospero",
+          "CharacterId": "charlotte-perospero",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "pika-pika-no-mi",
+      "Name": "Pika Pika no Mi",
+      "JapaneseName": "ピカピカの実",
+      "EnglishName": "Glint-Glint Fruit",
+      "Meaning": "Glimmer or Light",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 506,
+      "DebutEpisode": 400,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Borsalino",
+          "CharacterId": "borsalino",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "poke-poke-no-mi",
+      "Name": "Poke Poke no Mi",
+      "JapaneseName": "ポケポケの実",
+      "EnglishName": "Pocket-Pocket Fruit",
+      "Meaning": "Pocket",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 553,
+      "DebutEpisode": 461,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Blamenco",
+          "CharacterId": "blamenco",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "rako-rako-no-mi",
+      "Name": "Rako Rako no Mi",
+      "JapaneseName": "ラコラコの実",
+      "EnglishName": "Ott-Ott Fruit",
+      "Meaning": "Sea Otter",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 1094,
+      "DebutEpisode": 1128,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Pomsky",
+          "CharacterId": "pomsky",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "riki-riki-no-mi",
+      "Name": "Riki Riki no Mi",
+      "JapaneseName": "リキリキの実",
+      "EnglishName": "Strong-Strong Fruit",
+      "Meaning": "Strength",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1063,
+      "DebutEpisode": 1093,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Jesus Burgess",
+          "CharacterId": "jesus-burgess",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "risu-risu-no-mi-model-ratatoskr",
+      "Name": "Risu Risu no Mi, Model: Ratatoskr",
+      "JapaneseName": "リスリスの実 モデル氷リス（ラタトスク）",
+      "EnglishName": "Squirrel-Squirrel Fruit, Model: Ice Squirrel Ratatoskr",
+      "Meaning": "Squirrel, Ratatoskr",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 1170,
+      "DebutEpisode": null,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Ragnir",
+          "CharacterId": "ragnir",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-no-mi-model-allosaurus",
+      "Name": "Ryu Ryu no Mi, Model: Allosaurus",
+      "JapaneseName": "リュウリュウの実 モデル アロサウルス",
+      "EnglishName": "Dragon-Dragon Fruit, Allosaurus Model",
+      "Meaning": "Dragon, Dinosaur",
+      "Type": "Zoan",
+      "SubType": "Ancient",
+      "DebutChapter": 509,
+      "DebutEpisode": 402,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "X Drake",
+          "CharacterId": "x-drake",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-no-mi-model-brachiosaurus",
+      "Name": "Ryu Ryu no Mi, Model: Brachiosaurus",
+      "JapaneseName": "リュウリュウの実 モデル ブラキオサウルス",
+      "EnglishName": "Dragon-Dragon Fruit, Model: Brachiosaurus",
+      "Meaning": "Dragon, Brachiosaurus",
+      "Type": "Zoan",
+      "SubType": "Ancient",
+      "DebutChapter": 945,
+      "DebutEpisode": 944,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Queen",
+          "CharacterId": "queen",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-no-mi-model-kirin",
+      "Name": "Ryu Ryu no Mi, Model: Kirin",
+      "JapaneseName": "リュウリュウの実 モデル麒麟",
+      "EnglishName": "Dragon-Dragon Fruit, Model: Kirin",
+      "Meaning": "Dragon, Kirin/Qilin",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 1140,
+      "DebutEpisode": 1170,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Rimoshifu Killingham",
+          "CharacterId": "rimoshifu-killingham",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-no-mi-model-nidh-ggr",
+      "Name": "Ryu Ryu no Mi, Model: Nidhöggr",
+      "JapaneseName": "リュウリュウの実 モデル ニーズホッグ",
+      "EnglishName": "Dragon-Dragon Fruit, Model: Nidhoggr",
+      "Meaning": "Dragon, Nidhöggr",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 1170,
+      "DebutEpisode": null,
+      "FruitDebutChapter": 1170,
+      "Users": [
+        {
+          "Name": "Loki",
+          "CharacterId": "loki",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Warrior God",
+          "CharacterId": "warrior-god",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-no-mi-model-pachycephalosaurus",
+      "Name": "Ryu Ryu no Mi, Model: Pachycephalosaurus",
+      "JapaneseName": "リュウリュウの実 モデル パキケファロサウルス",
+      "EnglishName": "Dragon-Dragon Fruit, Pachycephalosaurus Model",
+      "Meaning": "Dragon, Dinosaur",
+      "Type": "Zoan",
+      "SubType": "Ancient",
+      "DebutChapter": 983,
+      "DebutEpisode": 990,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Ulti",
+          "CharacterId": "ulti",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-no-mi-model-pteranodon",
+      "Name": "Ryu Ryu no Mi, Model: Pteranodon",
+      "JapaneseName": "リュウリュウの実 モデル プテラノドン",
+      "EnglishName": "Dragon-Dragon Fruit, Pteranodon Model",
+      "Meaning": "Dragon, Pteranodon",
+      "Type": "Zoan",
+      "SubType": "Ancient",
+      "DebutChapter": 930,
+      "DebutEpisode": 924,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "King",
+          "CharacterId": "king",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-no-mi-model-spinosaurus",
+      "Name": "Ryu Ryu no Mi, Model: Spinosaurus",
+      "JapaneseName": "リュウリュウの実 モデル スピノサウルス",
+      "EnglishName": "Dragon-Dragon Fruit, Model: Spinosaurus",
+      "Meaning": "Dragon, Dinosaur",
+      "Type": "Zoan",
+      "SubType": "Ancient",
+      "DebutChapter": 929,
+      "DebutEpisode": 923,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Page One",
+          "CharacterId": "page-one",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-no-mi-model-triceratops",
+      "Name": "Ryu Ryu no Mi, Model: Triceratops",
+      "JapaneseName": "リュウリュウの実 モデル トリケラトプス",
+      "EnglishName": "Dragon-Dragon Fruit, Triceratops Model",
+      "Meaning": "Dragon, Dinosaur",
+      "Type": "Zoan",
+      "SubType": "Ancient",
+      "DebutChapter": 998,
+      "DebutEpisode": 1012,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Sasaki",
+          "CharacterId": "sasaki",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "sabi-sabi-no-mi",
+      "Name": "Sabi Sabi no Mi",
+      "JapaneseName": "サビサビの実",
+      "EnglishName": "Rust-Rust Fruit",
+      "Meaning": "Rust",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 426,
+      "DebutEpisode": 309,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Shu",
+          "CharacterId": "shu",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "sara-sara-no-mi-model-axolotl",
+      "Name": "Sara Sara no Mi, Model: Axolotl",
+      "JapaneseName": "サラサラの実 モデル\"アホロートル\"",
+      "EnglishName": "Sala-Sala Fruit, Model: Axolotl",
+      "Meaning": "Salamander",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 668,
+      "DebutEpisode": 594,
+      "FruitDebutChapter": 676,
+      "Users": [
+        {
+          "Name": "Smiley",
+          "CharacterId": "smiley",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "shari-shari-no-mi",
+      "Name": "Shari Shari no Mi",
+      "JapaneseName": "シャリシャリの実",
+      "EnglishName": "Wheel-Wheel Fruit",
+      "Meaning": "Wheel",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 428,
+      "DebutEpisode": null,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Sharinguru",
+          "CharacterId": "sharinguru",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "shibo-shibo-no-mi",
+      "Name": "Shibo Shibo no Mi",
+      "JapaneseName": "シボシボの実",
+      "EnglishName": "Wring-Wring Fruit",
+      "Meaning": "Squeeze",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 846,
+      "DebutEpisode": 812,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Smoothie",
+          "CharacterId": "charlotte-smoothie",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "shiku-shiku-no-mi",
+      "Name": "Shiku Shiku no Mi",
+      "JapaneseName": "シクシクの実",
+      "EnglishName": "Sick-Sick Fruit",
+      "Meaning": "Sick",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1063,
+      "DebutEpisode": 1093,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Doc Q",
+          "CharacterId": "doc-q",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "shima-shima-no-mi",
+      "Name": "Shima Shima no Mi",
+      "JapaneseName": "シマシマの実",
+      "EnglishName": "Isle-Isle Fruit",
+      "Meaning": "Island",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1080,
+      "DebutEpisode": 1113,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Avalo Pizarro",
+          "CharacterId": "avalo-pizarro",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "shiro-shiro-no-mi",
+      "Name": "Shiro Shiro no Mi",
+      "JapaneseName": "シロシロの実",
+      "EnglishName": "Castle-Castle Fruit",
+      "Meaning": "Castle",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 508,
+      "DebutEpisode": 401,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Capone Bege",
+          "CharacterId": "capone-bege",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "smile",
+      "Name": "SMILE",
+      "JapaneseName": "SMILE（スマイル）; 人造悪魔の実（スマイル）",
+      "EnglishName": "SMILE",
+      "Meaning": null,
+      "Type": "Zoan",
+      "SubType": "Artificial",
+      "DebutChapter": 689,
+      "DebutEpisode": 615,
+      "FruitDebutChapter": 689,
+      "Users": [
+        {
+          "Name": "Gifters",
+          "CharacterId": null,
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Various people",
+          "CharacterId": null,
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "soru-soru-no-mi",
+      "Name": "Soru Soru no Mi",
+      "JapaneseName": "ソルソルの実",
+      "EnglishName": "Soul-Soul Fruit",
+      "Meaning": "Soul",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 651,
+      "DebutEpisode": 571,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Charlotte Linlin",
+          "CharacterId": "charlotte-linlin",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Carmel",
+          "CharacterId": "carmel",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "sube-sube-no-mi",
+      "Name": "Sube Sube no Mi",
+      "JapaneseName": "スベスベの実",
+      "EnglishName": "Slip-Slip Fruit",
+      "Meaning": "Smooth",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 51,
+      "DebutEpisode": 46,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Alvida",
+          "CharacterId": "alvida",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "sui-sui-no-mi",
+      "Name": "Sui Sui no Mi",
+      "JapaneseName": "スイスイの実",
+      "EnglishName": "Swim-Swim Fruit",
+      "Meaning": "Smooth Swim",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 732,
+      "DebutEpisode": 664,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Senor Pink",
+          "CharacterId": "senor-pink",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "S-Shark",
+          "CharacterId": "s-shark",
+          "Current": true,
+          "Note": "Artificial"
+        }
+      ]
+    },
+    {
+      "id": "suke-suke-no-mi",
+      "Name": "Suke Suke no Mi",
+      "JapaneseName": "スケスケの実",
+      "EnglishName": "Clear-Clear Fruit",
+      "Meaning": "See-through; Sheer",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 444,
+      "DebutEpisode": 339,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Shiryu",
+          "CharacterId": "shiryu",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "Absalom",
+          "CharacterId": "absalom",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "suna-suna-no-mi",
+      "Name": "Suna Suna no Mi",
+      "JapaneseName": "スナスナの実",
+      "EnglishName": "Sand-Sand Fruit",
+      "Meaning": "Sand",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 127,
+      "DebutEpisode": 77,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Crocodile",
+          "CharacterId": "crocodile",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "supa-supa-no-mi",
+      "Name": "Supa Supa no Mi",
+      "JapaneseName": "スパスパの実",
+      "EnglishName": "Dice-Dice Fruit",
+      "Meaning": "Sound of cutting",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 160,
+      "DebutEpisode": 103,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Daz Bonez",
+          "CharacterId": "daz-bonez",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "Name": "S-Hawk",
+          "CharacterId": "s-hawk",
+          "Current": true,
+          "Note": "Artificial"
+        }
+      ]
+    },
+    {
+      "id": "susu-susu-no-mi",
+      "Name": "Susu Susu no Mi",
+      "JapaneseName": "ススススの実",
+      "EnglishName": "Soot-Soot Fruit",
+      "Meaning": "Soot",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 593,
+      "DebutEpisode": 510,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Karasu",
+          "CharacterId": "karasu",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "tama-tama-no-mi",
+      "Name": "Tama Tama no Mi",
+      "JapaneseName": "タマタマの実",
+      "EnglishName": "Egg-Egg Fruit",
+      "Meaning": "Egg",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 651,
+      "DebutEpisode": 570,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Tamago",
+          "CharacterId": "tamago",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "toge-toge-no-mi",
+      "Name": "Toge Toge no Mi",
+      "JapaneseName": "トゲトゲの実",
+      "EnglishName": "Spike-Spike Fruit",
+      "Meaning": "Spike; Thorn",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 190,
+      "DebutEpisode": 117,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Zala",
+          "CharacterId": "zala",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "toki-toki-no-mi",
+      "Name": "Toki Toki no Mi",
+      "JapaneseName": "トキトキの実",
+      "EnglishName": "Time-Time Ability",
+      "Meaning": "Time",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 920,
+      "DebutEpisode": 910,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Kouzuki Toki",
+          "CharacterId": "kouzuki-toki",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ton-ton-no-mi",
+      "Name": "Ton Ton no Mi",
+      "JapaneseName": "トントンの実",
+      "EnglishName": "Ton-Ton Fruit",
+      "Meaning": "Ton",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 735,
+      "DebutEpisode": 667,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Machvise",
+          "CharacterId": "machvise",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "tori-tori-no-mi-model-albatross",
+      "Name": "Tori Tori no Mi, Model: Albatross",
+      "JapaneseName": "トリトリの実 モデル“アルバトロス”",
+      "EnglishName": "Bird-Bird Fruit, Model: Albatross",
+      "Meaning": "Bird, Albatross",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 860,
+      "DebutEpisode": 830,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Morgans",
+          "CharacterId": "morgans",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "tori-tori-no-mi-model-falcon",
+      "Name": "Tori Tori no Mi, Model: Falcon",
+      "JapaneseName": "トリトリの実 モデル “隼（ファルコン）”",
+      "EnglishName": "Tweet-Tweet Fruit",
+      "Meaning": "Bird",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 169,
+      "DebutEpisode": 106,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Pell",
+          "CharacterId": "pell",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "tori-tori-no-mi-model-phoenix",
+      "Name": "Tori Tori no Mi, Model: Phoenix",
+      "JapaneseName": "トリトリの実 モデル 不死鳥（フェニックス）",
+      "EnglishName": "Tweet-Tweet Fruit, Phoenix Model",
+      "Meaning": "Bird; Phoenix (Immortal Bird)",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 553,
+      "DebutEpisode": 463,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Polo Marco",
+          "CharacterId": "polo-marco",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "toshi-toshi-no-mi",
+      "Name": "Toshi Toshi no Mi",
+      "JapaneseName": "トシトシの実",
+      "EnglishName": "Age-Age Fruit",
+      "Meaning": "Age; Year",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 499,
+      "DebutEpisode": 393,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Jewelry Bonney",
+          "CharacterId": "jewelry-bonney",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "tsutsu-tsutsu-no-mi",
+      "Name": "Tsutsu Tsutsu no Mi",
+      "JapaneseName": "ツツツツの実",
+      "EnglishName": "Barrel-Barrel Fruit",
+      "Meaning": "Gun barrel",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1095,
+      "DebutEpisode": 1129,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Urban",
+          "CharacterId": "urban",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "uma-uma-no-mi",
+      "Name": "Uma Uma no Mi",
+      "JapaneseName": "ウマウマの実",
+      "EnglishName": "Horse-Horse Fruit",
+      "Meaning": "Horse",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 238,
+      "DebutEpisode": 153,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Pierre",
+          "CharacterId": "pierre",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "uma-uma-no-mi-model-pegasus",
+      "Name": "Uma Uma no Mi, Model: Pegasus",
+      "JapaneseName": "ウマウマの実 モデル ペガサス",
+      "EnglishName": "Horse-Horse Fruit, Model Pegasus",
+      "Meaning": "Horse; Pegasus",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 1063,
+      "DebutEpisode": 1092,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Stronger",
+          "CharacterId": "stronger",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "uo-uo-no-mi-model-seiryu",
+      "Name": "Uo Uo no Mi, Model: Seiryu",
+      "JapaneseName": "ウオウオの実 モデル \"青龍\"",
+      "EnglishName": "Fish-Fish Fruit, Model: Azure Dragon",
+      "Meaning": "Fish, Azure Dragon",
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "DebutChapter": 921,
+      "DebutEpisode": 912,
+      "FruitDebutChapter": 1070,
+      "Users": [
+        {
+          "Name": "Kaidou",
+          "CharacterId": "kaidou",
+          "Current": true,
+          "Note": "Natural"
+        },
+        {
+          "Name": "Kouzuki Momonosuke",
+          "CharacterId": "kouzuki-momonosuke",
+          "Current": true,
+          "Note": "Artificial"
+        }
+      ]
+    },
+    {
+      "id": "ushi-ushi-no-mi-model-bison",
+      "Name": "Ushi Ushi no Mi, Model: Bison",
+      "JapaneseName": "ウシウシの実 モデル 野牛（バイソン）",
+      "EnglishName": "Ox-Ox Fruit",
+      "Meaning": "Cow",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 135,
+      "DebutEpisode": 81,
+      "FruitDebutChapter": 1070,
+      "Users": [
+        {
+          "Name": "Dalton",
+          "CharacterId": "dalton",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ushi-ushi-no-mi-model-giraffe",
+      "Name": "Ushi Ushi no Mi, Model: Giraffe",
+      "JapaneseName": "ウシウシの実 モデル“麒麟（ジラフ）”",
+      "EnglishName": "Ox-Ox Fruit, Model: Giraffe",
+      "Meaning": "Cow, Giraffe",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 401,
+      "DebutEpisode": 286,
+      "FruitDebutChapter": 379,
+      "Users": [
+        {
+          "Name": "Kaku",
+          "CharacterId": "kaku",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "wapu-wapu-no-mi",
+      "Name": "Wapu Wapu no Mi",
+      "JapaneseName": "ワプワプの実",
+      "EnglishName": "Warp-Warp Fruit",
+      "Meaning": "Warp",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 1063,
+      "DebutEpisode": 1093,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Van Augur",
+          "CharacterId": "van-augur",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "wara-wara-no-mi",
+      "Name": "Wara Wara no Mi",
+      "JapaneseName": "ワラワラの実",
+      "EnglishName": "Straw-Straw Fruit",
+      "Meaning": "Straw",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 508,
+      "DebutEpisode": 401,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Basil Hawkins",
+          "CharacterId": "basil-hawkins",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "woshu-woshu-no-mi",
+      "Name": "Woshu Woshu no Mi",
+      "JapaneseName": "ウォシュウォシュの実",
+      "EnglishName": "Wash-Wash Fruit",
+      "Meaning": "Wash",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 556,
+      "DebutEpisode": 465,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Tsuru",
+          "CharacterId": "tsuru",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "yami-yami-no-mi",
+      "Name": "Yami Yami no Mi",
+      "JapaneseName": "ヤミヤミの実",
+      "EnglishName": "Dark-Dark Fruit",
+      "Meaning": "Darkness",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 440,
+      "DebutEpisode": 325,
+      "FruitDebutChapter": 440,
+      "Users": [
+        {
+          "Name": "Marshall D. Teach",
+          "CharacterId": "marshall-d-teach",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "yomi-yomi-no-mi",
+      "Name": "Yomi Yomi no Mi",
+      "JapaneseName": "ヨミヨミの実",
+      "EnglishName": "Revive-Revive Fruit",
+      "Meaning": "Resurrection",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 442,
+      "DebutEpisode": 337,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Brook",
+          "CharacterId": "brook",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "yuki-yuki-no-mi",
+      "Name": "Yuki Yuki no Mi",
+      "JapaneseName": "ユキユキの実",
+      "EnglishName": "Snow-Snow Fruit",
+      "Meaning": "Snow",
+      "Type": "Logia",
+      "SubType": null,
+      "DebutChapter": 681,
+      "DebutEpisode": 607,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Monet",
+          "CharacterId": "monet",
+          "Current": false,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "zou-zou-no-mi",
+      "Name": "Zou Zou no Mi",
+      "JapaneseName": "ゾウゾウの実",
+      "EnglishName": "Eleph-Eleph Fruit",
+      "Meaning": "Elephant",
+      "Type": "Zoan",
+      "SubType": null,
+      "DebutChapter": 400,
+      "DebutEpisode": 285,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Funkfreed",
+          "CharacterId": "funkfreed",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "zou-zou-no-mi-model-mammoth",
+      "Name": "Zou Zou no Mi, Model: Mammoth",
+      "JapaneseName": "ゾウゾウの実 モデル \"マンモス\"",
+      "EnglishName": "Eleph-Eleph Fruit Ancient Zoan Model Mammoth",
+      "Meaning": "Elephant",
+      "Type": "Zoan",
+      "SubType": "Ancient",
+      "DebutChapter": 807,
+      "DebutEpisode": 757,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Jack",
+          "CharacterId": "jack",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "zushi-zushi-no-mi",
+      "Name": "Zushi Zushi no Mi",
+      "JapaneseName": "ズシズシの実",
+      "EnglishName": "Press-Press Fruit",
+      "Meaning": "Sound of heavy stomps",
+      "Type": "Paramecia",
+      "SubType": null,
+      "DebutChapter": 701,
+      "DebutEpisode": 631,
+      "FruitDebutChapter": null,
+      "Users": [
+        {
+          "Name": "Issho",
+          "CharacterId": "issho",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    }
   ]
 }
