@@ -33151,12 +33151,50 @@
   ],
   "Characters": [
     {
+      "id": "absalom",
+      "Name": "Absalom",
+      "JapaneseName": "アブサロム",
+      "RomanizedName": "Abusaromu",
+      "Epithet": "Absalom of the Graveyard",
+      "Alias": [
+        "Absa"
+      ],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 36,
+      "Birthday": "December 30th",
+      "HeightCm": 195,
+      "Origin": "West Blue",
+      "Affiliations": [
+        "Thriller Bark Pirates (Mysterious Four)"
+      ],
+      "Occupations": [
+        "Reporter",
+        "Pirate",
+        "Soldier Zombies and General Zombies Commander (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Suke Suke no Mi",
+          "EnglishName": "Clear-Clear Fruit",
+          "Meaning": "See-through; Sheer",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 444,
+      "DebutEpisode": 339
+    },
+    {
       "id": "adio-suerte",
       "Name": "Adio Suerte",
       "JapaneseName": "アディオ゠スエルテ",
       "RomanizedName": "Adio Suerute",
       "Epithet": "Master of the Gun",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 2009430000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33183,12 +33221,48 @@
       "DebutEpisode": null
     },
     {
+      "id": "ain",
+      "Name": "Ain",
+      "JapaneseName": "アイン",
+      "RomanizedName": "Ain",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": 174,
+      "Origin": null,
+      "Affiliations": [
+        "Neo Marines",
+        "Marines (resigned)"
+      ],
+      "Occupations": [
+        "Second-in-command of the Neo Marines",
+        "Marine Officer (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Modo Modo no Mi",
+          "EnglishName": "Return-Return Fruit (Funimation) Back-Back Fruit (Treasure Cruise)",
+          "Meaning": "Return",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 691,
+      "DebutEpisode": 575
+    },
+    {
       "id": "akehende",
       "Name": "Akehende",
       "JapaneseName": "アケヘンデ",
       "RomanizedName": "Akehende",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 200000000,
       "BountyAtLeast": true,
       "BountyStars": 2,
@@ -33212,6 +33286,7 @@
       "RomanizedName": "Aradin",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33242,6 +33317,7 @@
       "RomanizedName": "Arubion",
       "Epithet": "Gashed Albion",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 92000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33269,6 +33345,7 @@
       "RomanizedName": "Arubida",
       "Epithet": "Iron Mace",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 5000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33306,6 +33383,7 @@
       "RomanizedName": "An Zengaīna",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 15000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33329,6 +33407,7 @@
       "Alias": [
         "Ryokugyu"
       ],
+      "HasBounty": true,
       "Bounty": 3000000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33362,6 +33441,7 @@
       "RomanizedName": "Āron",
       "Epithet": "Arlong the Saw",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 20000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33384,12 +33464,44 @@
       "DebutEpisode": 31
     },
     {
+      "id": "artur-bacca",
+      "Name": "Artur Bacca",
+      "JapaneseName": "アルトゥール・バッカ",
+      "RomanizedName": "Arutūru Bakka",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Unknown",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": "Swallow Island (North Blue)",
+      "Affiliations": [],
+      "Occupations": [
+        "Pirate Captain"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Dero Dero no Mi",
+          "EnglishName": "Melt-Melt Fruit",
+          "Meaning": null,
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 3,
+      "DebutEpisode": null
+    },
+    {
       "id": "asahija",
       "Name": "Asahija",
       "JapaneseName": "アサヒジャー",
       "RomanizedName": "Asahijā",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -33415,6 +33527,7 @@
       "RomanizedName": "Abaro Pisaro",
       "Epithet": "Corrupt King",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33452,6 +33565,7 @@
       "Alias": [
         "Mr. 4"
       ],
+      "HasBounty": true,
       "Bounty": 3200000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33473,6 +33587,78 @@
       "DebutEpisode": 103
     },
     {
+      "id": "baby-5",
+      "Name": "Baby 5",
+      "JapaneseName": "ベビー5（ファイブ）",
+      "RomanizedName": "Bebī Faibu",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 24,
+      "Birthday": "May 15th",
+      "HeightCm": 181,
+      "Origin": "North Blue",
+      "Affiliations": [
+        "Happo Navy",
+        "Chinjao Family",
+        "Straw Hat Grand Fleet",
+        "Donquixote Pirates (defected)"
+      ],
+      "Occupations": [
+        "Pirate",
+        "Pirate Officer (former)",
+        "Servant (former)",
+        "Assassin (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Buki Buki no Mi",
+          "EnglishName": "Arms-Arms Fruit",
+          "Meaning": "Weapon",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 682,
+      "DebutEpisode": 608
+    },
+    {
+      "id": "baccarat",
+      "Name": "Baccarat",
+      "JapaneseName": "バカラ",
+      "RomanizedName": "Bakara",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Gran Tesoro"
+      ],
+      "Occupations": [
+        "Concierge"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Raki Raki no Mi",
+          "EnglishName": "Luck-Luck Fruit (Funimation) Lucky-Lucky Fruit (BStation)",
+          "Meaning": "Lucky",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 829,
+      "DebutEpisode": null
+    },
+    {
       "id": "bartholomew-kuma",
       "Name": "Bartholomew Kuma",
       "JapaneseName": "バーソロミュー・くま",
@@ -33482,6 +33668,7 @@
         "PX-0 (PX-0, Pīekkusu Zero)",
         "Kumachi"
       ],
+      "HasBounty": true,
       "Bounty": 296000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33522,6 +33709,7 @@
       "RomanizedName": "Barutoromeo",
       "Epithet": "Bartolomeo the Cannibal",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 200000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33558,6 +33746,7 @@
       "RomanizedName": "Bajiru Hōkinsu",
       "Epithet": "Magician",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 320000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33593,6 +33782,7 @@
       "RomanizedName": "Basutīyu",
       "Epithet": "Shark Cutter",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -33618,6 +33808,7 @@
       "RomanizedName": "Beramī",
       "Epithet": "Bellamy the Hyena",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 195000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33653,6 +33844,7 @@
       "RomanizedName": "Bero Beti",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 457000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33685,6 +33877,7 @@
       "RomanizedName": "Ben Bekkuman",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33713,6 +33906,7 @@
       "Alias": [
         "Mr. 2 Bon Kurei"
       ],
+      "HasBounty": true,
       "Bounty": 32000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33748,6 +33942,7 @@
       "RomanizedName": "Bepo",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1500,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33770,12 +33965,116 @@
       "DebutEpisode": 392
     },
     {
+      "id": "bian",
+      "Name": "Bian",
+      "JapaneseName": "ビアン",
+      "RomanizedName": "Bian",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Tontatta Kingdom",
+        "Tontatta Pirates",
+        "Straw Hat Grand Fleet"
+      ],
+      "Occupations": [
+        "Leader of Pink Bee Squad",
+        "Pirate"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Mushi Mushi no Mi, Model: Suzumebachi",
+          "EnglishName": "Bug-Bug Fruit, Model: Hornet",
+          "Meaning": "Insect; Hornet",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 717,
+      "DebutEpisode": 647
+    },
+    {
+      "id": "biblo",
+      "Name": "Biblo",
+      "JapaneseName": "ビブロ",
+      "RomanizedName": "Biburo",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Owl Library"
+      ],
+      "Occupations": [
+        "Chief Librarian"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Iku Iku no Mi",
+          "EnglishName": "Grow-Grow Fruit",
+          "Meaning": "Raise Up",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 1134,
+      "DebutEpisode": 1164
+    },
+    {
+      "id": "binz",
+      "Name": "Binz",
+      "JapaneseName": "ビンズ",
+      "RomanizedName": "Binzu",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": 435,
+      "Origin": null,
+      "Affiliations": [
+        "Neo Marines",
+        "Marines (former)"
+      ],
+      "Occupations": [
+        "Marine Officer (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Mosa Mosa no Mi",
+          "EnglishName": "Grow-Grow Fruit",
+          "Meaning": "Plants growing at a rapid pace",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 691,
+      "DebutEpisode": 575
+    },
+    {
       "id": "black-maria",
       "Name": "Black Maria",
       "JapaneseName": "ブラックマリア",
       "RomanizedName": "Burakkumaria",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 480000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33803,12 +34102,47 @@
       "DebutEpisode": 982
     },
     {
+      "id": "blamenco",
+      "Name": "Blamenco",
+      "JapaneseName": "ブラメンコ",
+      "RomanizedName": "Buramenko",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": "February 5th",
+      "HeightCm": null,
+      "Origin": "South Blue",
+      "Affiliations": [
+        "Whitebeard Pirates"
+      ],
+      "Occupations": [
+        "6th Division Commander",
+        "Pirate"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Poke Poke no Mi",
+          "EnglishName": "Pocket-Pocket Fruit",
+          "Meaning": "Pocket",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 553,
+      "DebutEpisode": 461
+    },
+    {
       "id": "bluegrass",
       "Name": "Bluegrass",
       "JapaneseName": "ブルーグラス",
       "RomanizedName": "Burūgurasu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -33841,6 +34175,7 @@
       "RomanizedName": "Burūjamu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 14300000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33860,12 +34195,48 @@
       "DebutEpisode": 494
     },
     {
+      "id": "blueno",
+      "Name": "Blueno",
+      "JapaneseName": "ブルーノ",
+      "RomanizedName": "Burūno",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 32,
+      "Birthday": "April 20th",
+      "HeightCm": 258,
+      "Origin": "North Blue",
+      "Affiliations": [
+        "CP0",
+        "CP9 (former)"
+      ],
+      "Occupations": [
+        "Cipher Pol Agent",
+        "Bartender (undercover)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Doa Doa no Mi",
+          "EnglishName": "Door-Door Fruit",
+          "Meaning": "Door",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 325,
+      "DebutEpisode": 230
+    },
+    {
       "id": "boa-hancock",
       "Name": "Boa Hancock",
       "JapaneseName": "ボア・ハンコック",
       "RomanizedName": "Boa Hankokku",
       "Epithet": "Snake Princess",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1659000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33902,6 +34273,7 @@
       "RomanizedName": "Boa Marīgōrudo",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 40000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33935,6 +34307,7 @@
       "RomanizedName": "Boa Sandāsonia",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 40000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33968,6 +34341,7 @@
       "RomanizedName": "Bobin",
       "Epithet": "Sweeper",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 105500000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -33993,6 +34367,7 @@
       "RomanizedName": "Bobī Fanku",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 36000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34020,6 +34395,7 @@
       "Alias": [
         "Kizaru"
       ],
+      "HasBounty": true,
       "Bounty": 3000000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34053,6 +34429,7 @@
       "RomanizedName": "Buran'nyū",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -34079,6 +34456,7 @@
       "RomanizedName": "Burogī",
       "Epithet": "Brogy the Red Ogre",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1800000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34108,11 +34486,12 @@
         "Hone-kichi",
         "The Starving Skeleton"
       ],
+      "HasBounty": true,
       "Bounty": 383000000,
       "BountyAtLeast": false,
       "BountyStars": null,
       "Status": "Alive",
-      "Age": 38,
+      "Age": 90,
       "Birthday": "April 3rd",
       "HeightCm": 277,
       "Origin": "West Blue (Esperia Kingdom)",
@@ -34150,6 +34529,7 @@
       "RomanizedName": "Buchi",
       "Epithet": "Nyaban Brothers",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 7000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34170,13 +34550,49 @@
       "DebutEpisode": 13
     },
     {
+      "id": "buffalo",
+      "Name": "Buffalo",
+      "JapaneseName": "バッファロー",
+      "RomanizedName": "Baffarō",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 30,
+      "Birthday": "April 8th",
+      "HeightCm": 696,
+      "Origin": "North Blue",
+      "Affiliations": [
+        "Donquixote Pirates"
+      ],
+      "Occupations": [
+        "Pirate Officer",
+        "Combatant",
+        "Assassin"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Guru Guru no Mi",
+          "EnglishName": "Spin-Spin Fruit",
+          "Meaning": "Sound of rotating",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 692,
+      "DebutEpisode": 618
+    },
+    {
       "id": "buggy",
       "Name": "Buggy",
       "JapaneseName": "バギー",
       "RomanizedName": "Bagī",
       "Epithet": "Buggy the Clown",
       "Alias": [],
-      "Bounty": 318900000015000000,
+      "HasBounty": true,
+      "Bounty": 3189000000,
       "BountyAtLeast": false,
       "BountyStars": null,
       "Status": "Alive",
@@ -34215,6 +34631,37 @@
       "DebutEpisode": 4
     },
     {
+      "id": "bunbuku",
+      "Name": "Bunbuku",
+      "JapaneseName": "ぶんぶく君",
+      "RomanizedName": "Bunbuku-kun",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Tenguyama Hitetsu"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Inu Inu no Mi, Model: Tanuki",
+          "EnglishName": "Dog-Dog Fruit, Model Tanuki",
+          "Meaning": "Raccoon Dog",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 911,
+      "DebutEpisode": 894
+    },
+    {
       "id": "caesar-clown",
       "Name": "Caesar Clown",
       "JapaneseName": "シーザー・クラウン",
@@ -34224,6 +34671,7 @@
         "Cedar",
         "'Gangster' Gastino"
       ],
+      "HasBounty": true,
       "Bounty": 300000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34259,6 +34707,7 @@
       "RomanizedName": "Kyansā",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -34284,6 +34733,7 @@
       "RomanizedName": "Kapone Bejji",
       "Epithet": "Gang",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 350000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34319,6 +34769,7 @@
       "RomanizedName": "Karibū",
       "Epithet": "Wet-Haired Caribou",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 210000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34348,12 +34799,52 @@
       "DebutEpisode": 519
     },
     {
+      "id": "carmel",
+      "Name": "Carmel",
+      "JapaneseName": "カルメル",
+      "RomanizedName": "Karumeru",
+      "Epithet": "Holy Mother",
+      "Alias": [
+        "Mother Carmel",
+        "Sister Carmel",
+        "Mountain Witch"
+      ],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 80,
+      "Birthday": "December 21st",
+      "HeightCm": 185,
+      "Origin": "West Blue",
+      "Affiliations": [
+        "Underworld",
+        "Sheep's House"
+      ],
+      "Occupations": [
+        "Child Trafficker",
+        "Caretaker of Sheep's House"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Soru Soru no Mi",
+          "EnglishName": "Soul-Soul Fruit",
+          "Meaning": "Soul",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 861,
+      "DebutEpisode": 831
+    },
+    {
       "id": "catacombo",
       "Name": "Catacombo",
       "JapaneseName": "カタコンボ",
       "RomanizedName": "Katakonbo",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 200000000,
       "BountyAtLeast": true,
       "BountyStars": 2,
@@ -34379,6 +34870,7 @@
       "RomanizedName": "Katarīna Debon",
       "Epithet": "Crescent Moon Hunter",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34415,6 +34907,7 @@
       "Alias": [
         "Hakuba"
       ],
+      "HasBounty": true,
       "Bounty": 330000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34444,6 +34937,7 @@
       "RomanizedName": "Chadorosu Higerigesu",
       "Epithet": "Brownbeard",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 80060000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34465,12 +34959,46 @@
       "DebutEpisode": 490
     },
     {
+      "id": "chaka",
+      "Name": "Chaka",
+      "JapaneseName": "チャカ",
+      "RomanizedName": "Chaka",
+      "Epithet": "Chaka the Jackal",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 41,
+      "Birthday": "April 26th",
+      "HeightCm": 213,
+      "Origin": "Grand Line (Arabasta Kingdom)",
+      "Affiliations": [
+        "Arabasta Kingdom"
+      ],
+      "Occupations": [
+        "Commander of Royal Guards"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Inu Inu no Mi, Model: Jackal",
+          "EnglishName": "Dog-Dog Fruit, Model: Jackal (Funimation); Mutt Mutt Fruit: Jackal Mode (Viz); Mutt-Mutt Fruit: Jackal Strike (4Kids)",
+          "Meaning": "Dog",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 155,
+      "DebutEpisode": 91
+    },
+    {
       "id": "charlotte-amande",
       "Name": "Charlotte Amande",
       "JapaneseName": "シャーロット・アマンド",
       "RomanizedName": "Shārotto Amando",
       "Epithet": "Demon Lady",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34492,12 +35020,47 @@
       "DebutEpisode": 786
     },
     {
+      "id": "charlotte-br-l-e",
+      "Name": "Charlotte Brûlée",
+      "JapaneseName": "シャーロット・ブリュレ",
+      "RomanizedName": "Shārotto Buryure",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 43,
+      "Birthday": "March 6th",
+      "HeightCm": 350,
+      "Origin": "Grand Line (At a random port)",
+      "Affiliations": [
+        "Charlotte Family",
+        "Big Mom Pirates"
+      ],
+      "Occupations": [
+        "Pirate Officer"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Mira Mira no Mi",
+          "EnglishName": "Mirror-Mirror Fruit",
+          "Meaning": "Mirror",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 831,
+      "DebutEpisode": 791
+    },
+    {
       "id": "charlotte-cracker",
       "Name": "Charlotte Cracker",
       "JapaneseName": "シャーロット・クラッカー",
       "RomanizedName": "Shārotto Kurakkā",
       "Epithet": "Thousand Arms Cracker",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 860000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34532,6 +35095,7 @@
       "RomanizedName": "Shārotto Daifuku",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 300000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34560,12 +35124,48 @@
       "DebutEpisode": 826
     },
     {
+      "id": "charlotte-galette",
+      "Name": "Charlotte Galette",
+      "JapaneseName": "シャーロット・ガレット",
+      "RomanizedName": "Shārotto Garetto",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 31,
+      "Birthday": "October 19th",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Charlotte Family",
+        "Big Mom Pirates"
+      ],
+      "Occupations": [
+        "Pirate Officer",
+        "Minister of Butter"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Bata Bata no Mi",
+          "EnglishName": "Butter-Butter Fruit",
+          "Meaning": "Butter",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 829,
+      "DebutEpisode": 789
+    },
+    {
       "id": "charlotte-katakuri",
       "Name": "Charlotte Katakuri",
       "JapaneseName": "シャーロット・カタクリ",
       "RomanizedName": "Shārotto Katakuri",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1057000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34602,6 +35202,7 @@
       "Alias": [
         "O-Lin"
       ],
+      "HasBounty": true,
       "Bounty": 4388000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34639,6 +35240,7 @@
       "RomanizedName": "Shārotto Rōra",
       "Epithet": "Marriage Proposal Lola",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 24000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34667,6 +35269,7 @@
       "RomanizedName": "Shārotto Mondōru",
       "Epithet": "Scribe",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 120000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34695,12 +35298,83 @@
       "DebutEpisode": 789
     },
     {
+      "id": "charlotte-newshi",
+      "Name": "Charlotte Newshi",
+      "JapaneseName": "シャーロット・ニューシ",
+      "RomanizedName": "Shārotto Nyūshi",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 18,
+      "Birthday": "December 2nd",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Charlotte Family (Charlotte Decuplets)",
+        "Big Mom Pirates"
+      ],
+      "Occupations": [
+        "Pirate",
+        "Officer"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Gocha Gocha no Mi",
+          "EnglishName": "Pile-Pile Fruit",
+          "Meaning": "Mix",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 854,
+      "DebutEpisode": 822
+    },
+    {
+      "id": "charlotte-opera",
+      "Name": "Charlotte Opera",
+      "JapaneseName": "シャーロット・オペラ",
+      "RomanizedName": "Shārotto Opera",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Unknown",
+      "Age": 46,
+      "Birthday": "September 29th",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Charlotte Family",
+        "Big Mom Pirates"
+      ],
+      "Occupations": [
+        "Pirate Officer",
+        "Minister of Whipped Cream"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Kuri Kuri no Mi",
+          "EnglishName": "Cream-Cream Fruit",
+          "Meaning": "Cream",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 829,
+      "DebutEpisode": 789
+    },
+    {
       "id": "charlotte-oven",
       "Name": "Charlotte Oven",
       "JapaneseName": "シャーロット・オーブン",
       "RomanizedName": "Shārotto Ōbun",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 300000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34735,6 +35409,7 @@
       "RomanizedName": "Shārotto Perosuperō",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 700000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34763,12 +35438,49 @@
       "DebutEpisode": 795
     },
     {
+      "id": "charlotte-pudding",
+      "Name": "Charlotte Pudding",
+      "JapaneseName": "シャーロット・プリン",
+      "RomanizedName": "Shārotto Purin",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 16,
+      "Birthday": "June 25th",
+      "HeightCm": 166,
+      "Origin": "Grand Line (Totto Land)",
+      "Affiliations": [
+        "Charlotte Family",
+        "Big Mom Pirates"
+      ],
+      "Occupations": [
+        "Pirate Officer",
+        "Chocolatier",
+        "Cafe Owner"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Memo Memo no Mi",
+          "EnglishName": "Memo-Memo Fruit",
+          "Meaning": "Memory",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 651,
+      "DebutEpisode": 571
+    },
+    {
       "id": "charlotte-smoothie",
       "Name": "Charlotte Smoothie",
       "JapaneseName": "シャーロット・スムージー",
       "RomanizedName": "Shārotto Sumūjī",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 932000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34803,6 +35515,7 @@
       "RomanizedName": "Shārotto Sunakku",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 600000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34831,6 +35544,7 @@
       "RomanizedName": "Chesukippa",
       "Epithet": "Chesskippa the Hanger-on",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34855,6 +35569,7 @@
       "RomanizedName": "Chū",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 5500000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34882,6 +35597,7 @@
       "RomanizedName": "Chinjao",
       "Epithet": "Don Chinjao",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 542000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34910,6 +35626,7 @@
       "RomanizedName": "Kōmiru",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -34937,6 +35654,7 @@
       "RomanizedName": "Koribū",
       "Epithet": "Blood-Splatterer Coribou",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 190000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -34966,6 +35684,7 @@
       "Alias": [
         "Mr. 0"
       ],
+      "HasBounty": true,
       "Bounty": 1965000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35005,6 +35724,7 @@
       "RomanizedName": "Kurokkasu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35032,6 +35752,7 @@
       "RomanizedName": "Kārī Dadan",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 7800000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35058,6 +35779,7 @@
       "RomanizedName": "Daigin",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -35083,6 +35805,7 @@
       "RomanizedName": "Darumeshian",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -35102,6 +35825,41 @@
       "DebutEpisode": 462
     },
     {
+      "id": "dalton",
+      "Name": "Dalton",
+      "JapaneseName": "ドルトン",
+      "RomanizedName": "Doruton",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 35,
+      "Birthday": "June 10th",
+      "HeightCm": 218,
+      "Origin": "Grand Line (Drum Kingdom)",
+      "Affiliations": [
+        "Sakura Kingdom"
+      ],
+      "Occupations": [
+        "King of the Sakura Kingdom",
+        "Captain of the Civilian Guard (former)",
+        "Captain of Security of the Drum Kingdom (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Ushi Ushi no Mi, Model: Bison",
+          "EnglishName": "Ox-Ox Fruit, Bison Model (VIZ); Ox-Ox Fruit (4Kids); Ox-Ox Fruit, Bison Form (Funimation)",
+          "Meaning": "Bison",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 132,
+      "DebutEpisode": 79
+    },
+    {
       "id": "daz-bonez",
       "Name": "Daz Bonez",
       "JapaneseName": "ダズ・ボーネス",
@@ -35110,6 +35868,7 @@
       "Alias": [
         "Mr. 1"
       ],
+      "HasBounty": true,
       "Bounty": 75000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35146,6 +35905,7 @@
       "RomanizedName": "Derinjā",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 15000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35171,6 +35931,7 @@
       "RomanizedName": "Demaro Burakku",
       "Epithet": "Three-Tongued Demalo Black",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 26000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35196,6 +35957,7 @@
       "RomanizedName": "Debiru Diasu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 60000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35223,6 +35985,7 @@
       "RomanizedName": "Diamante",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 99000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35257,6 +36020,7 @@
       "RomanizedName": "Dōberuman",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -35282,6 +36046,7 @@
       "RomanizedName": "Doku Kyū",
       "Epithet": "Death God",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 72000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -35315,6 +36080,7 @@
       "RomanizedName": "Dōru",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -35343,6 +36109,7 @@
       "Alias": [
         "Joker"
       ],
+      "HasBounty": true,
       "Bounty": 340000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35378,12 +36145,52 @@
       "DebutEpisode": 151
     },
     {
+      "id": "donquixote-rosinante",
+      "Name": "Donquixote Rosinante",
+      "JapaneseName": "ドンキホーテ・ロシナンテ",
+      "RomanizedName": "Donkihōte Roshinante",
+      "Epithet": null,
+      "Alias": [
+        "Corazon"
+      ],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 26,
+      "Birthday": "July 15th",
+      "HeightCm": 293,
+      "Origin": "Red Line (Mary Geoise)",
+      "Affiliations": [
+        "Marines",
+        "Donquixote Pirates (undercover)",
+        "World Government (former)"
+      ],
+      "Occupations": [
+        "Marine Commander",
+        "Pirate Elite Officer (undercover)",
+        "World Noble (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Nagi Nagi no Mi",
+          "EnglishName": "Calm-Calm Fruit",
+          "Meaning": "Calm",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 761,
+      "DebutEpisode": 686
+    },
+    {
       "id": "dorry",
       "Name": "Dorry",
       "JapaneseName": "ドリー",
       "RomanizedName": "Dorī",
       "Epithet": "Dorry the Blue Ogre",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1800000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35409,6 +36216,7 @@
       "RomanizedName": "Jurakyūru Mihōku",
       "Epithet": "Hawk Eyes Mihawk",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 3590000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35439,6 +36247,7 @@
       "Alias": [
         "Miss Merry Christmas"
       ],
+      "HasBounty": true,
       "Bounty": 14000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35473,6 +36282,7 @@
       "RomanizedName": "Edowādo Nyūgēto",
       "Epithet": "Whitebeard",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 5046000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35510,6 +36320,7 @@
       "Alias": [
         "Whitebeard Jr. (self-proclaimed)"
       ],
+      "HasBounty": true,
       "Bounty": 480000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35535,6 +36346,7 @@
       "RomanizedName": "Enporio Iwankofu",
       "Epithet": "Okama King",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -35567,12 +36379,47 @@
       "DebutEpisode": 438
     },
     {
+      "id": "enel",
+      "Name": "Enel",
+      "JapaneseName": "エネル",
+      "RomanizedName": "Eneru",
+      "Epithet": "God Enel",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 39,
+      "Birthday": "May 6th",
+      "HeightCm": 266,
+      "Origin": "Sky Islands (Birka)",
+      "Affiliations": [
+        "God's Army (former)",
+        "Automata"
+      ],
+      "Occupations": [
+        "God of Skypiea (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Goro Goro no Mi",
+          "EnglishName": "Rumble-Rumble Fruit",
+          "Meaning": "Sound of Thunder",
+          "Type": "Logia"
+        }
+      ],
+      "DebutChapter": 254,
+      "DebutEpisode": 167
+    },
+    {
       "id": "eustass-kid",
       "Name": "Eustass Kid",
       "JapaneseName": "ユースタス・キッド",
       "RomanizedName": "Yūsutasu Kiddo",
       "Epithet": "Captain",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 3000000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35606,6 +36453,7 @@
       "RomanizedName": "Fisshā Taigā",
       "Epithet": "The Adventurer",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 230000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35636,6 +36484,7 @@
       "RomanizedName": "Fokushī",
       "Epithet": "Silver Fox",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 24000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35670,6 +36519,7 @@
       "Alias": [
         "Fra-nosuke"
       ],
+      "HasBounty": true,
       "Bounty": 394000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35703,6 +36553,7 @@
       "RomanizedName": "Furubodi",
       "Epithet": "Double Ironfist Fullbody",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -35723,6 +36574,40 @@
       "DebutEpisode": 20
     },
     {
+      "id": "funkfreed",
+      "Name": "Funkfreed",
+      "JapaneseName": "ファンクフリード",
+      "RomanizedName": "Fankufurīdo",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": "April 28th (Elephant Day)",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "CP0, CP9 (former)"
+      ],
+      "Occupations": [
+        "Spandam's sword",
+        "Pet"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Zou Zou no Mi",
+          "EnglishName": "Elephant-Elephant Fruit (Funimation dub, VIZ) Eleph-Eleph Fruit (VIZ)",
+          "Meaning": "Elephant",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 365,
+      "DebutEpisode": 254
+    },
+    {
       "id": "galdino",
       "Name": "Galdino",
       "JapaneseName": "ギャルディーノ",
@@ -35731,6 +36616,7 @@
       "Alias": [
         "Mr. 3"
       ],
+      "HasBounty": true,
       "Bounty": 24000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35769,6 +36655,7 @@
       "RomanizedName": "Gyarī",
       "Epithet": "Crescent-Moon Gally",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 3450000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35794,6 +36681,7 @@
       "RomanizedName": "Ganbia",
       "Epithet": "The Missionary",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 67000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35814,6 +36702,41 @@
       "DebutEpisode": 634
     },
     {
+      "id": "ganzui",
+      "Name": "Ganzui",
+      "JapaneseName": "ガンズイ",
+      "RomanizedName": "Ganzui",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Thriller Bark Pirates (post mortem)",
+        "Rocks Pirates (former)"
+      ],
+      "Occupations": [
+        "General Zombie",
+        "Pirate Smuggler (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Bomu Bomu no Mi",
+          "EnglishName": "Bomb-Bomb Fruit (4Kids, Funimation, Odex); Boom-Boom Fruit (Viz)",
+          "Meaning": "Japanese pronunciation of bomb",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 450,
+      "DebutEpisode": 344
+    },
+    {
       "id": "gecko-moria",
       "Name": "Gecko Moria",
       "JapaneseName": "ゲッコー・モリア",
@@ -35822,6 +36745,7 @@
       "Alias": [
         "Kouzuki Moria"
       ],
+      "HasBounty": true,
       "Bounty": 320000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35859,6 +36783,7 @@
       "Alias": [
         "Mr. 5"
       ],
+      "HasBounty": true,
       "Bounty": 10000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35888,12 +36813,48 @@
       "DebutEpisode": 65
     },
     {
+      "id": "gild-tesoro",
+      "Name": "Gild Tesoro",
+      "JapaneseName": "ギルド・テゾーロ",
+      "RomanizedName": "Girudo Tezōro",
+      "Epithet": "Golden Emperor",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 41,
+      "Birthday": "January 24th",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Gran Tesoro"
+      ],
+      "Occupations": [
+        "Proprietor (former)",
+        "Pirate (former)",
+        "Slave (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Goru Goru no Mi",
+          "EnglishName": "Gol-Gol Fruit",
+          "Meaning": "Gold",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 817,
+      "DebutEpisode": 750
+    },
+    {
       "id": "gill-bastar",
       "Name": "Gill Bastar",
       "JapaneseName": "ギル・バスター",
       "RomanizedName": "Giru Basutā",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 970000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35929,6 +36890,7 @@
       "RomanizedName": "Gin",
       "Epithet": "Gin the Man-Demon",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 12000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35955,6 +36917,7 @@
       "RomanizedName": "Jinī",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 190000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -35975,6 +36938,39 @@
       "DebutEpisode": 1129
     },
     {
+      "id": "giolla",
+      "Name": "Giolla",
+      "JapaneseName": "ジョーラ",
+      "RomanizedName": "Jōra",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 61,
+      "Birthday": "January 25th",
+      "HeightCm": 221,
+      "Origin": "North Blue",
+      "Affiliations": [
+        "Donquixote Pirates"
+      ],
+      "Occupations": [
+        "Pirate Officer"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Ato Ato no Mi",
+          "EnglishName": "Art-Art Fruit",
+          "Meaning": "Art",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 682,
+      "DebutEpisode": 608
+    },
+    {
       "id": "gion",
       "Name": "Gion",
       "JapaneseName": "ギオン",
@@ -35983,6 +36979,7 @@
       "Alias": [
         "Momousagi"
       ],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -36008,6 +37005,7 @@
       "RomanizedName": "Guradiusu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 31000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36042,6 +37040,7 @@
       "Alias": [
         "Gold Roger"
       ],
+      "HasBounty": true,
       "Bounty": 5564800000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36068,6 +37067,7 @@
       "RomanizedName": "Gorira",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -36093,6 +37093,7 @@
       "RomanizedName": "Gotti",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 90000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36118,6 +37119,7 @@
       "RomanizedName": "Girochin",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -36143,6 +37145,7 @@
       "RomanizedName": "Jairo",
       "Epithet": "Crab-Hand Gyro",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 73000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36169,6 +37172,7 @@
       "RomanizedName": "Heirī",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36192,6 +37196,7 @@
       "RomanizedName": "Hatchan",
       "Epithet": "Six Sword Style Hachi",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 8000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36220,6 +37225,7 @@
       "RomanizedName": "Herumeppo",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": false,
       "BountyStars": 1,
@@ -36247,6 +37253,7 @@
       "RomanizedName": "Hibari",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 200000000,
       "BountyAtLeast": false,
       "BountyStars": 2,
@@ -36273,6 +37280,7 @@
       "RomanizedName": "Higuma",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 8000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36298,6 +37306,7 @@
       "RomanizedName": "Hina",
       "Epithet": "Black Cage Hina",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 200000000,
       "BountyAtLeast": true,
       "BountyStars": 2,
@@ -36331,6 +37340,7 @@
       "RomanizedName": "Hototogisu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -36356,6 +37366,7 @@
       "RomanizedName": "Haundo",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -36388,6 +37399,7 @@
       "RomanizedName": "Inazuma",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -36426,6 +37438,7 @@
       "Alias": [
         "Fujitora"
       ],
+      "HasBounty": true,
       "Bounty": 3000000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36460,6 +37473,7 @@
       "RomanizedName": "Izō",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 510000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36483,12 +37497,47 @@
       "DebutEpisode": 461
     },
     {
+      "id": "jabra",
+      "Name": "Jabra",
+      "JapaneseName": "ジャブラ",
+      "RomanizedName": "Jabura",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 37,
+      "Birthday": "June 5th",
+      "HeightCm": 212,
+      "Origin": "North Blue",
+      "Affiliations": [
+        "CP0",
+        "CP9 (former)"
+      ],
+      "Occupations": [
+        "Cipher Pol Agent"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Inu Inu no Mi, Model: Wolf",
+          "EnglishName": "Mutt-Mutt Fruit Wolf Model",
+          "Meaning": "Dog",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 375,
+      "DebutEpisode": 264
+    },
+    {
       "id": "jack",
       "Name": "Jack",
       "JapaneseName": "ジャック",
       "RomanizedName": "Jakku",
       "Epithet": "Jack the Drought",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1000000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36523,6 +37572,7 @@
       "RomanizedName": "Jango",
       "Epithet": "One-Two Jango (as a pirate)",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -36552,6 +37602,7 @@
       "RomanizedName": "Jan Goen",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 15000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36577,6 +37628,7 @@
       "Alias": [
         "Mr. Store"
       ],
+      "HasBounty": true,
       "Bounty": 20000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -36612,6 +37664,7 @@
       "Alias": [
         "Conney"
       ],
+      "HasBounty": true,
       "Bounty": 320000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36645,6 +37698,7 @@
       "RomanizedName": "Jinbē",
       "Epithet": "Knight of the Sea Jinbe",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1100000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36677,12 +37731,48 @@
       "DebutEpisode": 430
     },
     {
+      "id": "john",
+      "Name": "John",
+      "JapaneseName": "ジョン",
+      "RomanizedName": "Jon",
+      "Epithet": "Captain John",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Thriller Bark Pirates (post mortem)",
+        "Rocks Pirates (former)"
+      ],
+      "Occupations": [
+        "General Zombie",
+        "Pirate Captain (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Jiki Jiki no Mi",
+          "EnglishName": "Magnet-Magnet Fruit",
+          "Meaning": "Magnetism",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 450,
+      "DebutEpisode": 344
+    },
+    {
       "id": "john-giant",
       "Name": "John Giant",
       "JapaneseName": "ジョン・ジャイアント 25 meter high",
       "RomanizedName": "Jon Jaianto",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -36702,12 +37792,44 @@
       "DebutEpisode": 45
     },
     {
+      "id": "joy-boy",
+      "Name": "Joy Boy",
+      "JapaneseName": "ジョイボーイ",
+      "RomanizedName": "Joi Bōi",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 100,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": "Great Kingdom",
+      "Affiliations": [],
+      "Occupations": [
+        "Pirate"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Hito Hito no Mi, Model: Nika",
+          "EnglishName": "Human-Human Fruit, Model: Nika",
+          "Meaning": "Human; Nika",
+          "Type": "Mythical Zoan"
+        }
+      ],
+      "DebutChapter": 628,
+      "DebutEpisode": 548
+    },
+    {
       "id": "jozu",
       "Name": "Jozu",
       "JapaneseName": "ジョズ",
       "RomanizedName": "Jozu",
       "Epithet": "Diamond Jozu",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36735,12 +37857,49 @@
       "DebutEpisode": 151
     },
     {
+      "id": "kabu",
+      "Name": "Kabu",
+      "JapaneseName": "カブ",
+      "RomanizedName": "Kabu",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": "July 1st",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Tontatta Kingdom",
+        "Tontatta Pirates",
+        "Straw Hat Grand Fleet"
+      ],
+      "Occupations": [
+        "Leader of Yellow Kabu Squad",
+        "Pirate"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Mushi Mushi no Mi, Model: Kabutomushi",
+          "EnglishName": "Bug-Bug Fruit, Model: Rhinoceros beetle",
+          "Meaning": "Insect; Rhinoceros Beetle",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 710,
+      "DebutEpisode": 640
+    },
+    {
       "id": "kaidou",
       "Name": "Kaidou",
       "JapaneseName": "カイドウ",
       "RomanizedName": "Kaidō",
       "Epithet": "Kaidou of the Beasts",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 4611100000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36778,6 +37937,7 @@
       "RomanizedName": "Kairo Kureyo",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -36793,12 +37953,85 @@
       "DebutEpisode": 437
     },
     {
+      "id": "kaku",
+      "Name": "Kaku",
+      "JapaneseName": "カク",
+      "RomanizedName": "Kaku",
+      "Epithet": "Mountain Wind",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 25,
+      "Birthday": "August 7th",
+      "HeightCm": 193,
+      "Origin": "East Blue",
+      "Affiliations": [
+        "CP0",
+        "CP9 (former)",
+        "Galley-La Company (former)"
+      ],
+      "Occupations": [
+        "Cipher Pol Agent",
+        "Shipwright (cover)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Ushi Ushi no Mi, Model: Giraffe",
+          "EnglishName": "Ox-Ox Fruit Giraffe Model",
+          "Meaning": "Giraffe",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 323,
+      "DebutEpisode": 230
+    },
+    {
+      "id": "kalifa",
+      "Name": "Kalifa",
+      "JapaneseName": "カリファ",
+      "RomanizedName": "Karifa",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 27,
+      "Birthday": "April 23rd",
+      "HeightCm": 185,
+      "Origin": "Grand Line",
+      "Affiliations": [
+        "CP0",
+        "CP9 (former)",
+        "Galley-La Company (former)"
+      ],
+      "Occupations": [
+        "Cipher Pol Agent",
+        "Secretary (cover, former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Awa Awa no Mi",
+          "EnglishName": "Bubble-Bubble Fruit",
+          "Meaning": "Bubble",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 323,
+      "DebutEpisode": 230
+    },
+    {
       "id": "kalik-meidara",
       "Name": "Kalik Meidara",
       "JapaneseName": "カリク・メイダラ",
       "RomanizedName": "Kariku Meidara",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 50000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36824,6 +38057,7 @@
       "RomanizedName": "Karasu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 400000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36856,6 +38090,7 @@
       "RomanizedName": "Kerī Fanku",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 57000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36888,6 +38123,7 @@
       "RomanizedName": "Kibin",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -36915,6 +38151,7 @@
       "Alias": [
         "Kamazo the Manslayer"
       ],
+      "HasBounty": true,
       "Bounty": 200000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36938,12 +38175,52 @@
       "DebutEpisode": 392
     },
     {
+      "id": "kin-emon",
+      "Name": "Kin'emon",
+      "JapaneseName": "錦えもん",
+      "RomanizedName": "Kin'emon",
+      "Epithet": "Foxfire Kin'emon",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 36,
+      "Birthday": "January 29th",
+      "HeightCm": 295,
+      "Origin": "Grand Line (Wano Country)",
+      "Affiliations": [
+        "Kouzuki Family",
+        "Ninja-Pirate-Mink-Samurai Alliance (Dissolved)",
+        "Nine Red Scabbards"
+      ],
+      "Occupations": [
+        "Samurai",
+        "of the Shogunate",
+        "Retainer of the Kouzuki Family",
+        "Leader of the Nine Red Scabbards",
+        "Thief (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Fuku Fuku no Mi",
+          "EnglishName": "Garb-Garb Jutsu (VIZ and Funimation); Garb-Garb Fruit (One Piece Official YouTube Channel)",
+          "Meaning": "Clothing",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 656,
+      "DebutEpisode": 580
+    },
+    {
       "id": "king",
       "Name": "King",
       "JapaneseName": "キング",
       "RomanizedName": "Kingu",
       "Epithet": "King the Conflagration",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1390000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -36976,6 +38253,7 @@
       "RomanizedName": "Kinoko",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -37001,6 +38279,7 @@
       "RomanizedName": "Koara",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37030,6 +38309,7 @@
       "RomanizedName": "Kobī",
       "Epithet": "Hero",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": false,
       "BountyStars": 5,
@@ -37052,12 +38332,47 @@
       "DebutEpisode": 1
     },
     {
+      "id": "kouzuki-momonosuke",
+      "Name": "Kouzuki Momonosuke",
+      "JapaneseName": "光月モモの助",
+      "RomanizedName": "Kōzuki Momonosuke",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 28,
+      "Birthday": "October 7th",
+      "HeightCm": 322,
+      "Origin": "Grand Line (Moby Dick)",
+      "Affiliations": [
+        "Kouzuki Family",
+        "Ninja-Pirate-Mink-Samurai Alliance (disbanded)"
+      ],
+      "Occupations": [
+        "Shogun"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Uo Uo no Mi, Model: Seiryu (Artificial)",
+          "EnglishName": "Fish-Fish Fruit, Model: Azure Dragon Fish-Fish Fruit, Azure Dragon Model",
+          "Meaning": "Fish, Azure Dragon",
+          "Type": "Mythical Zoan (Artificial)"
+        }
+      ],
+      "DebutChapter": 684,
+      "DebutEpisode": 609
+    },
+    {
       "id": "kouzuki-oden",
       "Name": "Kouzuki Oden",
       "JapaneseName": "光月おでん",
       "RomanizedName": "Kōzuki Oden",
       "Epithet": "Idiot Lord",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37082,12 +38397,47 @@
       "DebutEpisode": 910
     },
     {
+      "id": "kouzuki-toki",
+      "Name": "Kouzuki Toki",
+      "JapaneseName": "光月トキ",
+      "RomanizedName": "Kōzuki Toki",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 36,
+      "Birthday": "January 19th",
+      "HeightCm": 190,
+      "Origin": null,
+      "Affiliations": [
+        "Kouzuki Family",
+        "Amatsuki Family",
+        "Whitebeard Pirates (former)",
+        "Roger Pirates (former)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Toki Toki no Mi",
+          "EnglishName": "Time-Time Ability (VIZ); Time-Time Fruit (Funimation)",
+          "Meaning": "Time",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 919,
+      "DebutEpisode": 893
+    },
+    {
       "id": "krieg",
       "Name": "Krieg",
       "JapaneseName": "クリーク",
       "RomanizedName": "Kurīku",
       "Epithet": "Don Krieg",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 17000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37113,6 +38463,7 @@
       "RomanizedName": "Kujaku",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": false,
       "BountyStars": 5,
@@ -37148,6 +38499,7 @@
       "Alias": [
         "Klahadore"
       ],
+      "HasBounty": true,
       "Bounty": 16000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37174,6 +38526,7 @@
       "RomanizedName": "Kuro'obi",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 9000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37194,6 +38547,215 @@
       "DebutEpisode": 31
     },
     {
+      "id": "kurozumi-higurashi",
+      "Name": "Kurozumi Higurashi",
+      "JapaneseName": "黒炭ひぐらし",
+      "RomanizedName": "Kurozumi Higurashi",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 85,
+      "Birthday": "August 19th",
+      "HeightCm": 193,
+      "Origin": "Grand Line (Wano Country)",
+      "Affiliations": [
+        "Wano Country (Kurozumi Family)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Mane Mane no Mi",
+          "EnglishName": "Clone-Clone Fruit",
+          "Meaning": "Imitation",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 965,
+      "DebutEpisode": 965
+    },
+    {
+      "id": "kurozumi-kanjuro",
+      "Name": "Kurozumi Kanjuro",
+      "JapaneseName": "黒炭カン十郎",
+      "RomanizedName": "Kurozumi Kanjūrō",
+      "Epithet": "Evening Shower",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 34,
+      "Birthday": "July 21st",
+      "HeightCm": 347,
+      "Origin": "Grand Line (Wano Country)",
+      "Affiliations": [
+        "Kurozumi Family",
+        "Kouzuki Family (undercover)",
+        "Nine Red Scabbards (undercover)",
+        "Ninja-Pirate-Mink-Samurai Alliance (undercover)",
+        "Beasts Pirates (former)"
+      ],
+      "Occupations": [
+        "Theatre Performer (former)",
+        "Spy of the Kurozumi Family",
+        "Samurai",
+        "Retainer of the Kouzuki Family (undercover)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Fude Fude no Mi",
+          "EnglishName": "Brush-Brush Fruit",
+          "Meaning": "Brush",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 700,
+      "DebutEpisode": 629
+    },
+    {
+      "id": "kurozumi-orochi",
+      "Name": "Kurozumi Orochi",
+      "JapaneseName": "黒炭オロチ",
+      "RomanizedName": "Kurozumi Orochi",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 54,
+      "Birthday": "September 23rd",
+      "HeightCm": 350,
+      "Origin": "Grand Line (Wano Country)",
+      "Affiliations": [
+        "Wano Country (Kurozumi Family)",
+        "Beasts Pirates (former)"
+      ],
+      "Occupations": [
+        "Shogun of Wano Country (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Hebi Hebi no Mi, Model: Yamata no Orochi",
+          "EnglishName": "Snake-Snake Fruit, Model: Eight Headed Serpent",
+          "Meaning": "Snake; Eight-Headed Snake",
+          "Type": "Mythical Zoan"
+        }
+      ],
+      "DebutChapter": 927,
+      "DebutEpisode": 921
+    },
+    {
+      "id": "kurozumi-semimaru",
+      "Name": "Kurozumi Semimaru",
+      "JapaneseName": "黒炭せみ丸",
+      "RomanizedName": "Kurozumi Semimaru",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 83,
+      "Birthday": "August 23rd",
+      "HeightCm": 227,
+      "Origin": "Grand Line (Wano Country)",
+      "Affiliations": [
+        "Wano Country (Kurozumi Family)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Bari Bari no Mi",
+          "EnglishName": "Barrier-Barrier Fruit",
+          "Meaning": "Barrier",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 965,
+      "DebutEpisode": 965
+    },
+    {
+      "id": "kurozumi-tama",
+      "Name": "Kurozumi Tama",
+      "JapaneseName": "黒炭玉",
+      "RomanizedName": "Kurozumi Tama",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 8,
+      "Birthday": "March 3rd",
+      "HeightCm": 108,
+      "Origin": "Grand Line (Wano Country)",
+      "Affiliations": [
+        "Kurozumi Family",
+        "Ninja-Pirate-Mink-Samurai Alliance (disbanded)"
+      ],
+      "Occupations": [
+        "Kunoichi in training",
+        "Kasa weaver"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Kibi Kibi no Mi",
+          "EnglishName": "Millet-Millet Fruit",
+          "Meaning": "Millet",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 911,
+      "DebutEpisode": 893
+    },
+    {
+      "id": "kuzan",
+      "Name": "Kuzan",
+      "JapaneseName": "クザン",
+      "RomanizedName": "Kuzan",
+      "Epithet": null,
+      "Alias": [
+        "Aokiji"
+      ],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 49,
+      "Birthday": "September 21st",
+      "HeightCm": 298,
+      "Origin": "South Blue (Vespa Kingdom territory)",
+      "Affiliations": [
+        "Blackbeard Pirates",
+        "Marines (resigned)"
+      ],
+      "Occupations": [
+        "Titanic Captain (Captain of the Tenth Ship)",
+        "Admiral (former)",
+        "Vice Admiral (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Hie Hie no Mi",
+          "EnglishName": "Ice-Ice Fruit (Funimation); Chilly-Chilly Fruit (VIZ)",
+          "Meaning": "Chilly",
+          "Type": "Logia"
+        }
+      ],
+      "DebutChapter": 303,
+      "DebutEpisode": 225
+    },
+    {
       "id": "kyros",
       "Name": "Kyros",
       "JapaneseName": "キュロス",
@@ -37203,6 +38765,7 @@
         "Thunder Soldier of Rage",
         "The Invincible Gladiator"
       ],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37230,6 +38793,7 @@
       "RomanizedName": "Rakurowa",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -37255,6 +38819,7 @@
       "RomanizedName": "Rakyūba",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 17000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37280,6 +38845,7 @@
       "RomanizedName": "Rafitto",
       "Epithet": "Demon Sheriff",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 42200000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -37307,6 +38873,7 @@
       "RomanizedName": "Rao Jī",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 61000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37326,12 +38893,83 @@
       "DebutEpisode": 608
     },
     {
+      "id": "lassoo",
+      "Name": "Lassoo",
+      "JapaneseName": "ラッスー",
+      "RomanizedName": "Rassū",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": "January 4th",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "New Spiders Cafe",
+        "Baroque Works (former)"
+      ],
+      "Occupations": [
+        "Cafe Mascot",
+        "Pet"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Inu Inu no Mi, Model: Dachshund",
+          "EnglishName": "Mutt-Mutt Fruit, Dachshund Type (Viz); Mutt-Mutt Fruit (4Kids); Mutt-Mutt Fruit Fruit, Dachshund Variety (Funimation)",
+          "Meaning": "Dog",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 160,
+      "DebutEpisode": 103
+    },
+    {
+      "id": "leo",
+      "Name": "Leo",
+      "JapaneseName": "レオ",
+      "RomanizedName": "Reo",
+      "Epithet": "Warrior",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 25,
+      "Birthday": "July 24th",
+      "HeightCm": 23,
+      "Origin": "Grand Line (Green Bit)",
+      "Affiliations": [
+        "Tontatta Kingdom",
+        "Straw Hat Grand Fleet (Tontatta Pirates)"
+      ],
+      "Occupations": [
+        "Captain of the Fifth Ship of the Straw Hat Grand Fleet",
+        "Captain of the Tontatta Pirates"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Nui Nui no Mi",
+          "EnglishName": "Stitch-Stitch Power (VIZ and Funimation); Sew-Sew Fruit (One Piece Official YouTube Channel)",
+          "Meaning": "Sewing",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 710,
+      "DebutEpisode": 640
+    },
+    {
       "id": "lindbergh",
       "Name": "Lindbergh",
       "JapaneseName": "リンドバーグ",
       "RomanizedName": "Rindobāgu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 316000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37357,6 +38995,7 @@
       "RomanizedName": "Rainzu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -37380,6 +39019,7 @@
       "RomanizedName": "Rippu Douti",
       "Epithet": "Lip Service Doughty",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 88000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37401,12 +39041,46 @@
       "DebutEpisode": 519
     },
     {
+      "id": "lip-shark",
+      "Name": "Lip Shark",
+      "JapaneseName": "リップシャーク",
+      "RomanizedName": "Rippushāku",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Fischer's Pirates"
+      ],
+      "Occupations": [
+        "Navigator"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Kyara Kyara no Mi",
+          "EnglishName": null,
+          "Meaning": "Character",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 10,
+      "DebutEpisode": null
+    },
+    {
       "id": "little-oars-jr",
       "Name": "Little Oars Jr.",
       "JapaneseName": "リトルオーズJr.",
       "RomanizedName": "Ritoru Ōzu Junia",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 550000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37433,6 +39107,7 @@
       "RomanizedName": "Roki",
       "Epithet": "Accursed Prince",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 2600000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37465,6 +39140,7 @@
       "RomanizedName": "Ronzu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -37490,6 +39166,7 @@
       "RomanizedName": "Rakkī Rū",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37517,6 +39194,7 @@
       "RomanizedName": "Mahhabaisu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 11000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37543,12 +39221,47 @@
       "DebutEpisode": 608
     },
     {
+      "id": "magellan",
+      "Name": "Magellan",
+      "JapaneseName": "マゼラン",
+      "RomanizedName": "Mazeran",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 47,
+      "Birthday": "October 9th",
+      "HeightCm": 491,
+      "Origin": "Grand Line",
+      "Affiliations": [
+        "Impel Down"
+      ],
+      "Occupations": [
+        "Vice Warden",
+        "Chief Warden (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Doku Doku no Mi",
+          "EnglishName": "Venom-Venom Fruit",
+          "Meaning": "Poison",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 528,
+      "DebutEpisode": 425
+    },
+    {
       "id": "makko",
       "Name": "Makko",
       "JapaneseName": "マッコー",
       "RomanizedName": "Makkō",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -37569,6 +39282,75 @@
       "DebutEpisode": null
     },
     {
+      "id": "manmayer-gunko",
+      "Name": "Manmayer Gunko",
+      "JapaneseName": "マンマイヤー・軍子（グンコ）宮",
+      "RomanizedName": "Manmaiyā Gunko Gū",
+      "Epithet": "Father-Killing Princess",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 77,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": "West Blue (Esperia Kingdom)",
+      "Affiliations": [
+        "Knights of God",
+        "World Nobles (Manmayer Family)"
+      ],
+      "Occupations": [
+        "Knight of God",
+        "Devoted Blade of God (former)",
+        "Princess (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Aro Aro no Mi",
+          "EnglishName": "Arrow-Arrow Fruit",
+          "Meaning": "Arrow",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 1134,
+      "DebutEpisode": 1164
+    },
+    {
+      "id": "mansherry",
+      "Name": "Mansherry",
+      "JapaneseName": "マンシェリー",
+      "RomanizedName": "Mansherī",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 25,
+      "Birthday": "January 28th",
+      "HeightCm": 20,
+      "Origin": "Grand Line (Green Bit)",
+      "Affiliations": [
+        "Tontatta Kingdom"
+      ],
+      "Occupations": [
+        "Princess"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Chiyu Chiyu no Mi",
+          "EnglishName": "Heal-Heal Fruit",
+          "Meaning": "Healing",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 717,
+      "DebutEpisode": 647
+    },
+    {
       "id": "marianne",
       "Name": "Marianne",
       "JapaneseName": "マリアンヌ",
@@ -37577,6 +39359,7 @@
       "Alias": [
         "Miss Goldenweek"
       ],
+      "HasBounty": true,
       "Bounty": 29000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37604,6 +39387,7 @@
       "RomanizedName": "Māsharu Dī Tīchi",
       "Epithet": "Blackbeard",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 3996000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37650,6 +39434,7 @@
       "RomanizedName": "Mashikaku",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -37676,6 +39461,7 @@
       "RomanizedName": "Mashira",
       "Epithet": "Salvage King Masira",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 23000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37704,6 +39490,7 @@
       "Alias": [
         "Capman"
       ],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -37729,6 +39516,7 @@
       "RomanizedName": "Mikazuki",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 36000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37754,6 +39542,7 @@
       "RomanizedName": "Mikio Itū",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37779,6 +39568,7 @@
       "Alias": [
         "Miss Valentine"
       ],
+      "HasBounty": true,
       "Bounty": 7500000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37813,6 +39603,7 @@
       "RomanizedName": "Momonga",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -37833,12 +39624,49 @@
       "DebutEpisode": 302
     },
     {
+      "id": "monet",
+      "Name": "Monet",
+      "JapaneseName": "モネ",
+      "RomanizedName": "Mone",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 30,
+      "Birthday": "August 27th",
+      "HeightCm": 227,
+      "Origin": "North Blue",
+      "Affiliations": [
+        "Caesar Clown (espionage)",
+        "Donquixote Pirates"
+      ],
+      "Occupations": [
+        "Caesar's secretary (Undercover)",
+        "Doflamingo's spy",
+        "Pirate Officer"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Yuki Yuki no Mi",
+          "EnglishName": "Snow-Snow Fruit",
+          "Meaning": "Snow",
+          "Type": "Logia"
+        }
+      ],
+      "DebutChapter": 657,
+      "DebutEpisode": 581
+    },
+    {
       "id": "monkey-d-dragon",
       "Name": "Monkey D. Dragon",
       "JapaneseName": "モンキー・D（ディー）・ドラゴン",
       "RomanizedName": "Monkī Dī Doragon",
       "Epithet": "Rebellious Dragon",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37868,6 +39696,7 @@
       "RomanizedName": "Monkī Dī Gāpu",
       "Epithet": "Garp the Fist",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 3000000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37900,6 +39729,7 @@
         "Luffy-no-Umi",
         "Joy Boy"
       ],
+      "HasBounty": true,
       "Bounty": 3000000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37944,6 +39774,7 @@
       "RomanizedName": "Monburan Kuriketto",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 25000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -37966,12 +39797,48 @@
       "DebutEpisode": 148
     },
     {
+      "id": "morgans",
+      "Name": "Morgans",
+      "JapaneseName": "モルガンズ",
+      "RomanizedName": "Moruganzu",
+      "Epithet": "Big News",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 53,
+      "Birthday": "July 14th",
+      "HeightCm": 305,
+      "Origin": "Grand Line",
+      "Affiliations": [
+        "World Economy News Paper",
+        "Underworld"
+      ],
+      "Occupations": [
+        "World Economy News Paper President",
+        "Emperor of the Underworld"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Tori Tori no Mi, Model: Albatross",
+          "EnglishName": "Tweet-Tweet Fruit, Albatross Model (Crunchy subs) Bird-Bird Fruit, Model: Albatross (One Piece Official YouTube Channel)",
+          "Meaning": "Bird, Albatross",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 860,
+      "DebutEpisode": 828
+    },
+    {
       "id": "morley",
       "Name": "Morley",
       "JapaneseName": "モーリー",
       "RomanizedName": "Mōrī",
       "Epithet": "Morley of Fur",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 293000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38006,6 +39873,7 @@
       "RomanizedName": "Mozanbia",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -38031,6 +39899,7 @@
       "RomanizedName": "Nāgerusu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 60000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38060,6 +39929,7 @@
         "Namizo",
         "O-Nami"
       ],
+      "HasBounty": true,
       "Bounty": 366000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38088,12 +39958,47 @@
       "DebutEpisode": 1
     },
     {
+      "id": "nerona-imu",
+      "Name": "Nerona Imu",
+      "JapaneseName": "ネロナ・イム聖",
+      "RomanizedName": "Nerona Imu Sei",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 800,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "World Government (Nerona Family)",
+        "First Twenty"
+      ],
+      "Occupations": [
+        "King of the World (clandestine)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Akuma no Mi",
+          "EnglishName": "The Devil's Fruit",
+          "Meaning": "Devil",
+          "Type": null
+        }
+      ],
+      "DebutChapter": 906,
+      "DebutEpisode": 885
+    },
+    {
       "id": "nezumi",
       "Name": "Nezumi",
       "JapaneseName": "ネズミ",
       "RomanizedName": "Nezumi",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -38121,6 +40026,7 @@
       "RomanizedName": "Niko Orubia",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 79000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38149,6 +40055,7 @@
         "Miss All Sunday (former)",
         "O-Robi"
       ],
+      "HasBounty": true,
       "Bounty": 930000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38194,6 +40101,7 @@
       "RomanizedName": "Onigumo",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -38213,12 +40121,51 @@
       "DebutEpisode": 302
     },
     {
+      "id": "onimaru",
+      "Name": "Onimaru",
+      "JapaneseName": "オニ丸",
+      "RomanizedName": "Onimaru",
+      "Epithet": "Gyukimaru on Oihagi Bridge",
+      "Alias": [
+        "Gyukimaru"
+      ],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 69,
+      "Birthday": "November 19th",
+      "HeightCm": 428,
+      "Origin": "Grand Line (Wano Country)",
+      "Affiliations": [
+        "Shimotsuki Family (Shimotsuki Ushimaru)",
+        "Kouzuki Family (Kawamatsu)"
+      ],
+      "Occupations": [
+        "Warrior Monk",
+        "Highway Robber",
+        "Pet (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Hito Hito no Mi, Model: Onyudo",
+          "EnglishName": null,
+          "Meaning": "Human, Big Monk",
+          "Type": "Mythical Zoan"
+        }
+      ],
+      "DebutChapter": 936,
+      "DebutEpisode": 932
+    },
+    {
       "id": "orlumbus",
       "Name": "Orlumbus",
       "JapaneseName": "オオロンブス",
       "RomanizedName": "Ōronbusu",
       "Epithet": "Massacre Ruler",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 148000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38249,6 +40196,7 @@
       "RomanizedName": "Pējiwan",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 290000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38282,6 +40230,7 @@
       "RomanizedName": "Pandaman",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 3333333,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38305,6 +40254,7 @@
       "RomanizedName": "Momohige",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 52000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38335,6 +40285,7 @@
       "Alias": [
         "Nazoms"
       ],
+      "HasBounty": true,
       "Bounty": 330000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38364,12 +40315,81 @@
       "DebutEpisode": 570
     },
     {
+      "id": "pell",
+      "Name": "Pell",
+      "JapaneseName": "ペル",
+      "RomanizedName": "Peru",
+      "Epithet": "Pell the Falcon",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 35,
+      "Birthday": "August 23rd",
+      "HeightCm": 189,
+      "Origin": "Grand Line (Arabasta Kingdom)",
+      "Affiliations": [
+        "Arabasta Kingdom"
+      ],
+      "Occupations": [
+        "Commander of Royal Guards"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Tori Tori no Mi, Model: Falcon",
+          "EnglishName": "Tweet-Tweet Fruit Falcon Type (VIZ); Tweet-Tweet Fruit (4Kids); Bird-Bird Fruit, Model: Falcon (Funimation)",
+          "Meaning": "Bird",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 155,
+      "DebutEpisode": 91
+    },
+    {
+      "id": "perona",
+      "Name": "Perona",
+      "JapaneseName": "ペローナ",
+      "RomanizedName": "Perōna",
+      "Epithet": "Ghost Princess",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 25,
+      "Birthday": "June 7th",
+      "HeightCm": 160,
+      "Origin": "West Blue",
+      "Affiliations": [
+        "Thriller Bark Pirates (Mysterious Four)",
+        "Dracule Mihawk (former)"
+      ],
+      "Occupations": [
+        "Pirate",
+        "Wild Zombies and Surprise Zombies Commander (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Horo Horo no Mi",
+          "EnglishName": "Hollow-Hollow Fruit",
+          "Meaning": "Hollow",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 442,
+      "DebutEpisode": 337
+    },
+    {
       "id": "pica",
       "Name": "Pica",
       "JapaneseName": "ピーカ",
       "RomanizedName": "Pīka",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 99000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38396,12 +40416,46 @@
       "DebutEpisode": 629
     },
     {
+      "id": "pierre",
+      "Name": "Pierre",
+      "JapaneseName": "ピエール",
+      "RomanizedName": "Piēru",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": "October 8th",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Gan Fall"
+      ],
+      "Occupations": [
+        "Gan Fall's Pet"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Uma Uma no Mi",
+          "EnglishName": "Horse-Horse Fruit",
+          "Meaning": "Horse",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 237,
+      "DebutEpisode": 153
+    },
+    {
       "id": "polo-marco",
       "Name": "Polo Marco",
       "JapaneseName": "ポーロ・マルコ",
       "RomanizedName": "Pōro Maruko",
       "Epithet": "Marco the Phoenix",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1374000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38437,6 +40491,7 @@
       "RomanizedName": "Ponsukī",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -38469,6 +40524,7 @@
       "RomanizedName": "Porushēmi",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 3400000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38494,6 +40550,7 @@
       "RomanizedName": "Pōtogasu Dī Ēsu",
       "Epithet": "Fire Fist Ace",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 550000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38535,6 +40592,7 @@
       "RomanizedName": "Purinsu Gurusu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": false,
       "BountyStars": 5,
@@ -38568,6 +40626,7 @@
       "RomanizedName": "Pagī",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 200000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38594,6 +40653,7 @@
       "RomanizedName": "Kuīn",
       "Epithet": "Queen the Plague",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1320000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38623,12 +40683,88 @@
       "DebutEpisode": 910
     },
     {
+      "id": "ragnir",
+      "Name": "Ragnir",
+      "JapaneseName": "鉄雷（ラグニル）",
+      "RomanizedName": "Raguniru",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Loki",
+        "Elbaph Royal Family"
+      ],
+      "Occupations": [
+        "Loki's warhammer",
+        "guardian of the Ryu Ryu no Mi, Model: Nidhöggr (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Risu Risu no Mi, Model: Ratatoskr",
+          "EnglishName": "Squirrel-Squirrel Fruit, Model: Ratatoskr",
+          "Meaning": "Squirrel, Ratatoskr",
+          "Type": "Mythical Zoan"
+        }
+      ],
+      "DebutChapter": 1130,
+      "DebutEpisode": 1160
+    },
+    {
+      "id": "raizo",
+      "Name": "Raizo",
+      "JapaneseName": "雷ぞう",
+      "RomanizedName": "Raizō",
+      "Epithet": "Raizo of the Mist",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 35,
+      "Birthday": "February 26th",
+      "HeightCm": 311,
+      "Origin": "Grand Line (Wano Country)",
+      "Affiliations": [
+        "Kouzuki Family",
+        "Nine Red Scabbards",
+        "Ninja-Pirate-Mink-Samurai Alliance"
+      ],
+      "Occupations": [
+        "Daimyo",
+        "Ninja",
+        "Retainer of the Kouzuki Family",
+        "Samurai",
+        "Member of the Kouzuki Family Oniwabanshu (Former)",
+        "Bandit (Former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Maki Maki no Mi",
+          "EnglishName": "Scrolling Jutsu (VIZ); Scroll-Scroll Fruit (One Piece Official YouTube Channel)",
+          "Meaning": "Scroll",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 817,
+      "DebutEpisode": 768
+    },
+    {
       "id": "ratel",
       "Name": "Ratel",
       "JapaneseName": "ラーテル",
       "RomanizedName": "Rāteru",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -38654,6 +40790,7 @@
       "RomanizedName": "Reddokingu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -38673,12 +40810,45 @@
       "DebutEpisode": 1111
     },
     {
+      "id": "rimoshifu-killingham",
+      "Name": "Rimoshifu Killingham",
+      "JapaneseName": "リモシフ・キリンガム聖",
+      "RomanizedName": "Rimoshifu Kiringamu Sei",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Knights of God",
+        "World Nobles (Rimoshifu Family)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Ryu Ryu no Mi, Model: Kirin",
+          "EnglishName": "Dragon-Dragon Fruit, Model: Kirin",
+          "Meaning": "Dragon, Kirin/Qilin",
+          "Type": "Mythical Zoan"
+        }
+      ],
+      "DebutChapter": 1140,
+      "DebutEpisode": 1170
+    },
+    {
       "id": "ripper",
       "Name": "Ripper",
       "JapaneseName": "リッパー",
       "RomanizedName": "Rippā",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -38699,12 +40869,49 @@
       "DebutEpisode": 3
     },
     {
+      "id": "rob-lucci",
+      "Name": "Rob Lucci",
+      "JapaneseName": "ロブ・ルッチ",
+      "RomanizedName": "Robu Rutchi",
+      "Epithet": "Massacre Weapon",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 30,
+      "Birthday": "June 2nd",
+      "HeightCm": 212,
+      "Origin": "Grand Line (Guanhao)",
+      "Affiliations": [
+        "CP0",
+        "CP9 (former)",
+        "Galley-La Company (former)"
+      ],
+      "Occupations": [
+        "Cipher Pol Agent",
+        "Shipwright (undercover)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Neko Neko no Mi, Model: Leopard",
+          "EnglishName": "Cat-Cat Fruit Leopard Model (VIZ); Cat-Cat Fruit, Model: Leopard (VIZ, Funimation)",
+          "Meaning": "Cat",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 323,
+      "DebutEpisode": 230
+    },
+    {
       "id": "rocks-d-xebec",
       "Name": "Rocks D. Xebec",
       "JapaneseName": "ロックス・D（ディー）・ジーベック",
       "RomanizedName": "Rokkusu Dī Jībekku",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38731,6 +40938,7 @@
       "RomanizedName": "Rokkusutā",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 94000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38756,6 +40964,7 @@
       "RomanizedName": "Rokkaku",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -38783,6 +40992,7 @@
       "Alias": [
         "Zoro-juurou"
       ],
+      "HasBounty": true,
       "Bounty": 1111000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38816,6 +41026,7 @@
       "RomanizedName": "Roshio",
       "Epithet": "Executioner Roshio",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 42000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38835,6 +41046,130 @@
       "DebutEpisode": 146
     },
     {
+      "id": "s-bear",
+      "Name": "S-Bear",
+      "JapaneseName": "S（エス）-ベア",
+      "RomanizedName": "Esu-Bea",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 2,
+      "Birthday": null,
+      "HeightCm": 660,
+      "Origin": "Grand Line (Egghead)",
+      "Affiliations": [
+        "Seraphim (Pacifista)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Nikyu Nikyu no Mi (Artificial)",
+          "EnglishName": "Paw-Paw Fruit",
+          "Meaning": "Paw",
+          "Type": "Artificial Paramecia"
+        }
+      ],
+      "DebutChapter": 1062,
+      "DebutEpisode": 1092
+    },
+    {
+      "id": "s-hawk",
+      "Name": "S-Hawk",
+      "JapaneseName": "S（エス）-ホーク",
+      "RomanizedName": "Esu-Hōku",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 2,
+      "Birthday": null,
+      "HeightCm": 212,
+      "Origin": "Grand Line (Egghead)",
+      "Affiliations": [
+        "Seraphim (Pacifista)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Supa Supa no Mi (Artifical)",
+          "EnglishName": "Dice-Dice Fruit",
+          "Meaning": "Sound of slicing",
+          "Type": "Artificial Paramecia"
+        }
+      ],
+      "DebutChapter": 1059,
+      "DebutEpisode": 1087
+    },
+    {
+      "id": "s-shark",
+      "Name": "S-Shark",
+      "JapaneseName": "S（エス）-シャーク",
+      "RomanizedName": "Esu-Shāku",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 2,
+      "Birthday": null,
+      "HeightCm": 320,
+      "Origin": "Grand Line (Egghead)",
+      "Affiliations": [
+        "Seraphim (Pacifista)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Sui Sui no Mi (Artificial)",
+          "EnglishName": "Swim-Swim Fruit",
+          "Meaning": "Smooth Swim",
+          "Type": "Artificial Paramecia"
+        }
+      ],
+      "DebutChapter": 1065,
+      "DebutEpisode": 1094
+    },
+    {
+      "id": "s-snake",
+      "Name": "S-Snake",
+      "JapaneseName": "S（エス）-スネーク",
+      "RomanizedName": "Esu-Sunēku",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 2,
+      "Birthday": null,
+      "HeightCm": 208,
+      "Origin": "Grand Line (Egghead)",
+      "Affiliations": [
+        "Seraphim (Pacifista)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Mero Mero no Mi (Artificial)",
+          "EnglishName": "Love-Love Fruit",
+          "Meaning": "Fall in Love",
+          "Type": "Artificial Paramecia"
+        }
+      ],
+      "DebutChapter": 1059,
+      "DebutEpisode": 1087
+    },
+    {
       "id": "sabo",
       "Name": "Sabo",
       "JapaneseName": "サボ",
@@ -38843,6 +41178,7 @@
       "Alias": [
         "Lucy"
       ],
+      "HasBounty": true,
       "Bounty": 602000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38881,6 +41217,7 @@
       "RomanizedName": "Sai",
       "Epithet": "Don Sai",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 210000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38912,6 +41249,7 @@
       "Alias": [
         "Akainu"
       ],
+      "HasBounty": true,
       "Bounty": 5000000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38950,6 +41288,7 @@
         "San-gorou",
         "Osoba-mask"
       ],
+      "HasBounty": true,
       "Bounty": 1032000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -38984,6 +41323,7 @@
       "RomanizedName": "Sanfan Urufu",
       "Epithet": "Colossal Battleship",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39012,12 +41352,47 @@
       "DebutEpisode": 484
     },
     {
+      "id": "sarahebi",
+      "Name": "Sarahebi",
+      "JapaneseName": "さらへび",
+      "RomanizedName": "Sarahebi",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Beasts Pirates"
+      ],
+      "Occupations": [
+        "Gifter",
+        "Teacher (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Snake SMILE",
+          "EnglishName": null,
+          "Meaning": null,
+          "Type": "Artificial Zoan"
+        }
+      ],
+      "DebutChapter": 919,
+      "DebutEpisode": 909
+    },
+    {
       "id": "sarquiss",
       "Name": "Sarquiss",
       "JapaneseName": "サーキース",
       "RomanizedName": "Sākīsu",
       "Epithet": "Big Knife Sarquiss",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 38000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39043,6 +41418,7 @@
       "RomanizedName": "Sasaki",
       "Epithet": "Overflowing Sasaki",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 472000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39077,6 +41453,7 @@
       "RomanizedName": "Sukuratchimen Apū",
       "Epithet": "Roar of the Sea",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 350000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39106,12 +41483,50 @@
       "DebutEpisode": 392
     },
     {
+      "id": "sengoku",
+      "Name": "Sengoku",
+      "JapaneseName": "センゴク",
+      "RomanizedName": "Sengoku",
+      "Epithet": "Sengoku the Buddha",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 79,
+      "Birthday": "May 9th",
+      "HeightCm": 278,
+      "Origin": "South Blue",
+      "Affiliations": [
+        "Marines (semi-retired)"
+      ],
+      "Occupations": [
+        "Inspector General",
+        "Fleet Admiral (former)",
+        "Admiral (former)",
+        "Admiral (former)",
+        "Vice Admiral (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Hito Hito no Mi, Model: Daibutsu",
+          "EnglishName": "Human-Human Fruit, Model: Buddha",
+          "Meaning": "Human, Great Buddha",
+          "Type": "Mythical Zoan"
+        }
+      ],
+      "DebutChapter": 234,
+      "DebutEpisode": 151
+    },
+    {
       "id": "senor-pink",
       "Name": "Senor Pink",
       "JapaneseName": "セニョール・ピンク",
       "RomanizedName": "Senyōru Pinku",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 58000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39145,6 +41560,7 @@
       "RomanizedName": "Sentōmaru",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": false,
       "BountyStars": 5,
@@ -39172,6 +41588,7 @@
       "RomanizedName": "Shamu",
       "Epithet": "Nyaban Brothers",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 7000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39198,6 +41615,7 @@
       "RomanizedName": "Shankusu",
       "Epithet": "Red-Haired Shanks",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 4048900000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39230,6 +41648,7 @@
       "RomanizedName": "Sharinguru",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -39256,12 +41675,45 @@
       "DebutEpisode": 310
     },
     {
+      "id": "shepherd-sommers",
+      "Name": "Shepherd Sommers",
+      "JapaneseName": "シェパード・ソマーズ聖",
+      "RomanizedName": "Shepādo Somāzu Sei",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Knights of God",
+        "World Nobles (Shepherd Family)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Iba Iba no Mi",
+          "EnglishName": "Thorn-Thorn Fruit",
+          "Meaning": "Thorn",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 1140,
+      "DebutEpisode": 1170
+    },
+    {
       "id": "sheronia",
       "Name": "Sheronia",
       "JapaneseName": "シェロニア",
       "RomanizedName": "Sheronia",
       "Epithet": "Dark Sword",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 2000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39281,12 +41733,50 @@
       "DebutEpisode": null
     },
     {
+      "id": "shiki",
+      "Name": "Shiki",
+      "JapaneseName": "シキ",
+      "RomanizedName": "Shiki",
+      "Epithet": "Shiki the Golden Lion",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 73,
+      "Birthday": "March 20th",
+      "HeightCm": null,
+      "Origin": "Yano Country",
+      "Affiliations": [
+        "Golden Lion Pirates",
+        "Rocks Pirates (former)",
+        "Impel Down (former)"
+      ],
+      "Occupations": [
+        "Pirate Captain/Admiral",
+        "Prisoner of the Great Prison (former)",
+        "Mobster (極道, Gokudō)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Fuwa Fuwa no Mi",
+          "EnglishName": "Float-Float Fruit",
+          "Meaning": "Float",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 0,
+      "DebutEpisode": 425
+    },
+    {
       "id": "shine",
       "Name": "Shine",
       "JapaneseName": "シャイン",
       "RomanizedName": "Shain",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -39306,12 +41796,49 @@
       "DebutEpisode": 128
     },
     {
+      "id": "shinobu",
+      "Name": "Shinobu",
+      "JapaneseName": "しのぶ",
+      "RomanizedName": "Shinobu",
+      "Epithet": "Bewitching Kunoichi",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 49,
+      "Birthday": "October 23rd",
+      "HeightCm": 180,
+      "Origin": "Grand Line (Wano Country)",
+      "Affiliations": [
+        "Kouzuki Family",
+        "Ninja-Pirate-Mink-Samurai Alliance (disbanded)"
+      ],
+      "Occupations": [
+        "Kunoichi",
+        "Retainer of the Kouzuki Family",
+        "Member of the Kouzuki Family Oniwabanshu (Former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Juku Juku no Mi",
+          "EnglishName": "Ripe-Ripe Enticement Jutsu (VIZ and Funimation); Ripe-Ripe Fruit (One Piece Official YouTube Channel)",
+          "Meaning": "Mature",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 921,
+      "DebutEpisode": 911
+    },
+    {
       "id": "shiryu",
       "Name": "Shiryu",
       "JapaneseName": "シリュウ",
       "RomanizedName": "Shiryū",
       "Epithet": "Shiryu of the Rain",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39347,6 +41874,7 @@
       "RomanizedName": "Shōjō",
       "Epithet": "Sonar King Shoujou",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 36000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39373,6 +41901,7 @@
       "RomanizedName": "Shū",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -39405,6 +41934,7 @@
       "RomanizedName": "Shishirī",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 200000000,
       "BountyAtLeast": true,
       "BountyStars": 2,
@@ -39430,6 +41960,7 @@
       "RomanizedName": "Shirubāzu Reirī",
       "Epithet": "Dark King",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39451,12 +41982,46 @@
       "DebutEpisode": 8
     },
     {
+      "id": "smiley",
+      "Name": "Smiley",
+      "JapaneseName": "スマイリー",
+      "RomanizedName": "Sumairī",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 4,
+      "Birthday": "July 18th",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Caesar Clown"
+      ],
+      "Occupations": [
+        "Pet, Bio-Chemical weapon of mass destruction"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Sara Sara no Mi, Model: Axolotl",
+          "EnglishName": "Sala-Sala Fruit, Model: Axolotl",
+          "Meaning": "Salamander",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 668,
+      "DebutEpisode": 594
+    },
+    {
       "id": "smoker",
       "Name": "Smoker",
       "JapaneseName": "スモーカー",
       "RomanizedName": "Sumōkā",
       "Epithet": "Smoker the White Hunter",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -39495,6 +42060,7 @@
       "RomanizedName": "Sukuādo",
       "Epithet": "Maelstrom Spider",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 210000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39521,6 +42087,7 @@
       "RomanizedName": "Sutenresu",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -39546,6 +42113,7 @@
       "RomanizedName": "Sutōkā",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -39571,6 +42139,7 @@
       "RomanizedName": "Sutoroberī",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -39591,12 +42160,153 @@
       "DebutEpisode": 302
     },
     {
+      "id": "streusen",
+      "Name": "Streusen",
+      "JapaneseName": "シュトロイゼン",
+      "RomanizedName": "Shutoroizen",
+      "Epithet": "Gourmet Knight",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 92,
+      "Birthday": "April 27th",
+      "HeightCm": 140,
+      "Origin": "Grand Line",
+      "Affiliations": [
+        "Big Mom Pirates",
+        "Rocks Pirates (former)"
+      ],
+      "Occupations": [
+        "Executive Chef",
+        "Pirate"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Kuku Kuku no Mi",
+          "EnglishName": "Cook-Cook Fruit",
+          "Meaning": "Cook",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 858,
+      "DebutEpisode": 827
+    },
+    {
+      "id": "stronger",
+      "Name": "Stronger",
+      "JapaneseName": "ストロンガー",
+      "RomanizedName": "Sutorongā",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": "April 16th",
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Blackbeard Pirates"
+      ],
+      "Occupations": [
+        "Doc Q's horse",
+        "Pet"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Uma Uma no Mi, Model: Pegasus",
+          "EnglishName": "Horse-Horse Fruit, Pegasus Model",
+          "Meaning": "Horse",
+          "Type": "Mythical Zoan"
+        }
+      ],
+      "DebutChapter": 223,
+      "DebutEpisode": 146
+    },
+    {
+      "id": "stussy",
+      "Name": "Stussy",
+      "JapaneseName": "ステューシー",
+      "RomanizedName": "Sutyūshī",
+      "Epithet": "Queen of the Pleasure District",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Unknown",
+      "Age": 36,
+      "Birthday": "April 24th",
+      "HeightCm": 179,
+      "Origin": "MADS Research Ship",
+      "Affiliations": [
+        "Vegapunk",
+        "CP0 (undercover, former)",
+        "Underworld (undercover)",
+        "MADS (former)"
+      ],
+      "Occupations": [
+        "Spy",
+        "Cipher Pol Agent (undercover, former)",
+        "Empress of the Underworld"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Batto Batto no Mi",
+          "EnglishName": "Bat-Bat Fruit",
+          "Meaning": "Bat",
+          "Type": "Zoan"
+        }
+      ],
+      "DebutChapter": 860,
+      "DebutEpisode": 828
+    },
+    {
+      "id": "sugar",
+      "Name": "Sugar",
+      "JapaneseName": "シュガー",
+      "RomanizedName": "Shugā",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 22,
+      "Birthday": "October 22nd",
+      "HeightCm": 110,
+      "Origin": "North Blue",
+      "Affiliations": [
+        "Donquixote Pirates"
+      ],
+      "Occupations": [
+        "Pirate Special Officer"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Hobi Hobi no Mi",
+          "EnglishName": "Hobby-Hobby Fruit",
+          "Meaning": "Hobby",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 682,
+      "DebutEpisode": 608
+    },
+    {
       "id": "suleiman",
       "Name": "Suleiman",
       "JapaneseName": "スレイマン",
       "RomanizedName": "Sureiman",
       "Epithet": "Suleiman the Beheader",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 67000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39626,6 +42336,7 @@
       "RomanizedName": "Tī Bōn",
       "Epithet": "Ship Cutter",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -39654,6 +42365,7 @@
       "RomanizedName": "Tamago",
       "Epithet": "Baron Tamago",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 429000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39681,12 +42393,46 @@
       "DebutEpisode": 570
     },
     {
+      "id": "tanaka",
+      "Name": "Tanaka",
+      "JapaneseName": "タナカさん",
+      "RomanizedName": "Tanaka-san",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [
+        "Gran Tesoro"
+      ],
+      "Occupations": [
+        "Security Guard"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Nuke Nuke no Mi",
+          "EnglishName": "Through-Through Fruit (Funimation) Phase-Phase Fruit (Treasure Cruise, BStation)",
+          "Meaning": "Escape",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 829,
+      "DebutEpisode": 747
+    },
+    {
       "id": "tashigi",
       "Name": "Tashigi",
       "JapaneseName": "たしぎ",
       "RomanizedName": "Tashigi",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -39718,6 +42464,7 @@
       "Alias": [
         "Chaton"
       ],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -39745,6 +42492,7 @@
       "Alias": [
         "Chopa-emon"
       ],
+      "HasBounty": true,
       "Bounty": 1000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39781,6 +42529,7 @@
       "RomanizedName": "Tosa",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -39806,6 +42555,7 @@
       "RomanizedName": "Torafarugā Dī Wāteru Rō",
       "Epithet": "Surgeon of Death",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 3000000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39844,6 +42594,7 @@
       "RomanizedName": "Torēboru",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 99000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39878,6 +42629,7 @@
       "RomanizedName": "Tsuru",
       "Epithet": "Great Staff Officer",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -39910,6 +42662,7 @@
       "RomanizedName": "Ukkarī",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -39935,6 +42688,7 @@
       "RomanizedName": "Uruti",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 400000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -39968,6 +42722,7 @@
       "RomanizedName": "Uruban",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -40000,6 +42755,7 @@
       "RomanizedName": "Urūji",
       "Epithet": "Mad Monk",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 108000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40030,6 +42786,7 @@
         "Usoland",
         "Uso-hachi"
       ],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40054,12 +42811,48 @@
       "DebutEpisode": 8
     },
     {
+      "id": "uta",
+      "Name": "Uta",
+      "JapaneseName": "ウタ",
+      "RomanizedName": "Uta",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Unknown",
+      "Age": 21,
+      "Birthday": "October 1st",
+      "HeightCm": 169,
+      "Origin": null,
+      "Affiliations": [
+        "Red Hair Pirates (former)"
+      ],
+      "Occupations": [
+        "Singer",
+        "Musician (former)",
+        "Pirate (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Uta Uta no Mi",
+          "EnglishName": "Sing-Sing Fruit",
+          "Meaning": "Song",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 1055,
+      "DebutEpisode": 1029
+    },
+    {
       "id": "van-augur",
       "Name": "Van Augur",
       "JapaneseName": "ヴァン・オーガー",
       "RomanizedName": "Van Ōgā",
       "Epithet": "The Supersonic",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 64000000,
       "BountyAtLeast": true,
       "BountyStars": null,
@@ -40093,6 +42886,7 @@
       "RomanizedName": "Bandā Dekken Kyūsei",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40126,6 +42920,7 @@
       "RomanizedName": "Basuko Shotto",
       "Epithet": "Heavy Drinker Vasco Shot",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40154,12 +42949,51 @@
       "DebutEpisode": 484
     },
     {
+      "id": "vegapunk",
+      "Name": "Vegapunk",
+      "JapaneseName": "Dr.（ドクター）ベガパンク",
+      "RomanizedName": "Dokutā Begapanku",
+      "Epithet": "The Man With the Best Brain in the World",
+      "Alias": [
+        "Stella"
+      ],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": 65,
+      "Birthday": "August 9th",
+      "HeightCm": 314,
+      "Origin": "Grand Line (Karakuri Island)",
+      "Affiliations": [
+        "Marines (SSG) (former)",
+        "MADS (former)"
+      ],
+      "Occupations": [
+        "Leader of SSG",
+        "Head Scientist of the Marines (former)",
+        "Director of MADS (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Nomi Nomi no Mi",
+          "EnglishName": "Brain-Brain Fruit",
+          "Meaning": "Brain",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 684,
+      "DebutEpisode": 610
+    },
+    {
       "id": "very-good",
       "Name": "Very Good",
       "JapaneseName": "ベリーグッド",
       "RomanizedName": "Berīguddo",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -40186,12 +43020,52 @@
       "DebutEpisode": 309
     },
     {
+      "id": "viola",
+      "Name": "Viola",
+      "JapaneseName": "ヴィオラ",
+      "RomanizedName": "Viora",
+      "Epithet": null,
+      "Alias": [
+        "Violet"
+      ],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 29,
+      "Birthday": "April 30th",
+      "HeightCm": 178,
+      "Origin": "Grand Line (Dressrosa)",
+      "Affiliations": [
+        "Riku Family",
+        "Donquixote Pirates (defected)"
+      ],
+      "Occupations": [
+        "Princess of Dressrosa",
+        "Pirate Officer (former)",
+        "Assassin (former)",
+        "Dancer"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Giro Giro no Mi",
+          "EnglishName": "Glare-Glare Fruit",
+          "Meaning": "Glare; Stare",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 703,
+      "DebutEpisode": 632
+    },
+    {
       "id": "vista",
       "Name": "Vista",
       "JapaneseName": "ビスタ",
       "RomanizedName": "Bisuta",
       "Epithet": "Vista of the Flower Swords",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40218,6 +43092,7 @@
       "RomanizedName": "Vito",
       "Epithet": "Monster Gun",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 95000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40238,12 +43113,81 @@
       "DebutEpisode": 763
     },
     {
+      "id": "wapol",
+      "Name": "Wapol",
+      "JapaneseName": "ワポル",
+      "RomanizedName": "Waporu",
+      "Epithet": "Tin-Plate Wapol",
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 29,
+      "Birthday": "August 9th",
+      "HeightCm": 207,
+      "Origin": "Grand Line (Drum Kingdom)",
+      "Affiliations": [
+        "Evil Black Drum Kingdom",
+        "Wapol Konzern",
+        "Drum Kingdom (former)",
+        "Bliking Pirates (disbanded)"
+      ],
+      "Occupations": [
+        "King of the Evil Black Drum Kingdom",
+        "President of Wapol Konzern",
+        "King of Drum Kingdom (former)",
+        "Pirate Captain (former)"
+      ],
+      "DevilFruits": [
+        {
+          "Name": "Baku Baku no Mi",
+          "EnglishName": "Munch-Munch Fruit",
+          "Meaning": "Sound of Chomping",
+          "Type": "Paramecia"
+        }
+      ],
+      "DebutChapter": 131,
+      "DebutEpisode": 79
+    },
+    {
+      "id": "warrior-god",
+      "Name": "Warrior God",
+      "JapaneseName": "戦神",
+      "RomanizedName": "Ikusagami",
+      "Epithet": null,
+      "Alias": [],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Deceased",
+      "Age": null,
+      "Birthday": null,
+      "HeightCm": null,
+      "Origin": null,
+      "Affiliations": [],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Ryu Ryu no Mi, Model: Nidhöggr",
+          "EnglishName": "Dragon-Dragon Fruit, Nidhöggr Model",
+          "Meaning": "Dragon, Dinosaur",
+          "Type": "Mythical Zoan"
+        }
+      ],
+      "DebutChapter": 1175,
+      "DebutEpisode": null
+    },
+    {
       "id": "wellington",
       "Name": "Wellington",
       "JapaneseName": "ウェリントン",
       "RomanizedName": "Werinton",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 10000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40267,6 +43211,7 @@
       "RomanizedName": "Howaiti Bei",
       "Epithet": "Ice Witch",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40293,6 +43238,7 @@
       "RomanizedName": "Fūzu Fū",
       "Epithet": "Who of the Droplets",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 546000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40333,6 +43279,7 @@
       "Alias": [
         "Dory"
       ],
+      "HasBounty": true,
       "Bounty": 222000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40373,6 +43320,7 @@
       "RomanizedName": "Yamakaji",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 500000000,
       "BountyAtLeast": true,
       "BountyStars": 5,
@@ -40392,12 +43340,47 @@
       "DebutEpisode": 302
     },
     {
+      "id": "yamato",
+      "Name": "Yamato",
+      "JapaneseName": "ヤマト",
+      "RomanizedName": "Yamato",
+      "Epithet": "Oni Princess",
+      "Alias": [
+        "Kouzuki Oden"
+      ],
+      "HasBounty": false,
+      "Bounty": null,
+      "BountyAtLeast": false,
+      "BountyStars": null,
+      "Status": "Alive",
+      "Age": 28,
+      "Birthday": "November 3rd",
+      "HeightCm": 263,
+      "Origin": null,
+      "Affiliations": [
+        "Ninja-Pirate-Mink-Samurai Alliance (disbanded)",
+        "Beasts Pirates (defected)"
+      ],
+      "Occupations": [],
+      "DevilFruits": [
+        {
+          "Name": "Inu Inu no Mi, Model: Okuchi no Makami",
+          "EnglishName": "Dog-Dog Fruit, Model: Okuchi-no-Makami",
+          "Meaning": "Dog; Large-Mouthed True/Pure God",
+          "Type": "Mythical Zoan"
+        }
+      ],
+      "DebutChapter": 971,
+      "DebutEpisode": 972
+    },
+    {
       "id": "yarisugi",
       "Name": "Yarisugi",
       "JapaneseName": "ヤリスギ",
       "RomanizedName": "Yarisugi",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 100000000,
       "BountyAtLeast": true,
       "BountyStars": 1,
@@ -40424,6 +43407,7 @@
       "RomanizedName": "Yasoppu",
       "Epithet": "Chaser",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40451,6 +43435,7 @@
       "RomanizedName": "Ieti Kūru Burazāzu",
       "Epithet": "Killers of the Snowy Mountain",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 20000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40478,6 +43463,7 @@
       "RomanizedName": "Yōki",
       "Epithet": "Calico Yorki",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40507,6 +43493,7 @@
         "Miss Doublefinger",
         "Paula"
       ],
+      "HasBounty": true,
       "Bounty": 35000000,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40542,6 +43529,7 @@
       "RomanizedName": "Zefu",
       "Epithet": "Red-Leg Zeff",
       "Alias": [],
+      "HasBounty": true,
       "Bounty": null,
       "BountyAtLeast": false,
       "BountyStars": null,
@@ -40568,6 +43556,7 @@
       "RomanizedName": "Zotto",
       "Epithet": null,
       "Alias": [],
+      "HasBounty": true,
       "Bounty": 1000000,
       "BountyAtLeast": true,
       "BountyStars": null,
