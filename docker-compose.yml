@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: onepiece
+      POSTGRES_PASSWORD: onepiece
+      POSTGRES_DB: onepiece
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Creates the limited user onepiece_app (runs only the first time the volume is created)
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  pgdata:

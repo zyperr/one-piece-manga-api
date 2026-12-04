@@ -30,13 +30,18 @@
     "covers:missing": "node src/scripts/fetchMissingCovers.js",
     "scrap:chapters": "node src/scripts/scrap/scrapChapters.js",
     "scrap:arcs": "node src/scripts/scrap/scrapArcs.js",
-    "scrap:characters": "node src/scripts/scrap/scrapCharacters.js"
+    "scrap:characters": "node src/scripts/scrap/scrapCharacters.js",
+    "scrap:fruits": "node src/scripts/scrap/scrapDevilFruits.js",
+    "db:migrate": "node src/db/migrate.js",
+    "db:seed": "node src/db/seed.js"
   },
   "dependencies": {
     "cloudinary": "^2.5.0",
     "express": "^4.19.2",
     "joi": "^17.13.3",
+    "kysely": "^0.29.9",
     "multer": "^1.4.5-lts.1",
+    "pg": "^8.23.1",
     "puppeteer": "^23.1.1",
     "uuid": "^10.0.0"
   },

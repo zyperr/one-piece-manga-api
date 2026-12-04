@@ -1,4 +1,4 @@
-// Updates characters with bounties (data/data.json -> Characters) from the wiki API.
+// Updates characters with a bounty or a Devil Fruit (data/data.json -> Characters) from the wiki API.
 //
 //   pnpm scrap:characters             downloads and saves
 //   pnpm scrap:characters --dry-run   shows summary without saving
@@ -6,10 +6,12 @@ import { fetchCharacterPages } from "./fetchCharacters.js";
 import { normalizeCharacters } from "./normalizeCharacters.js";
 import { readDocument, writeDocument, assertNotEmpty, runMain } from "../lib/dataDocument.js";
 
+const SAMPLE_IDS = ["monkey-d-luffy", "rob-lucci"];
+
 function sampleCharacters(characters) {
-    const luffy = characters.find((c) => c.id === "monkey-d-luffy");
-    const rest = characters.filter((c) => c.id !== "monkey-d-luffy").slice(0, luffy ? 4 : 5);
-    return luffy ? [luffy, ...rest] : rest;
+    const featured = SAMPLE_IDS.map((id) => characters.find((c) => c.id === id)).filter(Boolean);
+    const rest = characters.filter((c) => !SAMPLE_IDS.includes(c.id)).slice(0, 5 - featured.length);
+    return [...featured, ...rest];
 }
 
 async function main() {
@@ -20,10 +22,10 @@ async function main() {
     const { characters, skipped } = normalizeCharacters(pages);
     assertNotEmpty(characters, "characters");
 
-    console.log(`Found ${characters.length} manga characters with bounties (skipped ${skipped.length} of ${pages.length} pages)`);
+    console.log(`Found ${characters.length} manga characters with a bounty or a Devil Fruit (skipped ${skipped.length} of ${pages.length} pages)`);
     if (dryRun) {
         for (const c of sampleCharacters(characters)) {
-            console.log(`  ${c.Name} | ${c.Epithet ?? "-"} | ${c.Bounty ?? "Unknown"}`);
+            console.log(`  ${c.Name} | ${c.Epithet ?? "-"} | ${c.Bounty ?? (c.HasBounty ? "Unknown" : "No bounty")}`);
         }
         return console.log("Dry run: nothing was saved");
     }

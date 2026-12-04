@@ -5,10 +5,11 @@ API REST (Express, JavaScript ESM) con capítulos, volúmenes y arcos del manga 
 ## Comandos
 - `pnpm dev` / `pnpm start`: servidor.
 - `pnpm test`: todos los tests (`node --test`). Es la única verificación del proyecto: no hay linter, typecheck ni build.
-- `pnpm scrap`, `pnpm scrap:chapters`, `pnpm scrap:arcs`, `pnpm covers:missing`, `pnpm migrate:images`: scripts de datos (el usuario los corre; todos tienen `--dry-run`).
+- `pnpm scrap`, `pnpm scrap:chapters`, `pnpm scrap:arcs`, `pnpm scrap:characters`, `pnpm scrap:fruits`, `pnpm covers:missing`, `pnpm migrate:images`: scripts de datos (el usuario los corre; todos tienen `--dry-run`). `scrap:fruits` exige haber corrido antes `scrap:characters`.
+- Base de datos (opcional, el usuario la levanta): `docker compose up -d`, `pnpm db:migrate` (`--down` revierte la última), `pnpm db:seed` (carga `data/data.json`). Sin `DATABASE_URL` el servidor usa `data/data.json`. Migración y semilla usan `DATABASE_MIGRATION_URL`. Integración: `TEST_DATABASE_URL=... pnpm test` (sin ella se saltea). Reglas obligatorias: `.agent/rules/04-base-de-datos.md`.
 
 ## Reglas
-Las reglas completas están en `.agent/rules/` (proyecto y capas, estilo y tests, seguridad y datos). Resumen:
+Las reglas completas están en `.agent/rules/` (proyecto y capas, estilo y tests, seguridad y datos, base de datos en `04-base-de-datos.md`). Resumen:
 - Capas `routes -> controllers -> services -> repositories`, dependencias inyectadas desde `src/server.js` y `src/app.js`.
 - Validación con Joi y middleware `validate`; errores con `httpError`.
 - Guard clauses, sin `if-else` anidados.

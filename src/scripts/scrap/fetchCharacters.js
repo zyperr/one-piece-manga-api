@@ -4,7 +4,6 @@ import { sleep } from "../lib/dataDocument.js";
 const BASE_PARAMS = {
     action: "query",
     generator: "embeddedin",
-    geititle: "Template:Char Box",
     geinamespace: "0",
     geilimit: "50",
     prop: "pageprops",
@@ -13,8 +12,9 @@ const BASE_PARAMS = {
     formatversion: "2",
 };
 
-// Downloads every page transcluding Template:Char Box in batches of 50 through the official MediaWiki API.
-export async function fetchCharacterPages({ fetchImpl = fetch, pauseMs = 300 } = {}) {
+// Downloads every page transcluding `template` in batches of 50 through the official MediaWiki API.
+export async function fetchInfoboxPages({ template, fetchImpl = fetch, pauseMs = 300 } = {}) {
+    if (!template) throw new Error("template is required");
     const pages = [];
     let continuation = null;
     let batch = 0;
@@ -22,7 +22,7 @@ export async function fetchCharacterPages({ fetchImpl = fetch, pauseMs = 300 } =
     do {
         batch += 1;
         const url = new URL(API_URL);
-        url.search = new URLSearchParams({ ...BASE_PARAMS, ...(continuation ?? {}) });
+        url.search = new URLSearchParams({ ...BASE_PARAMS, geititle: template, ...(continuation ?? {}) });
 
         const response = await fetchImpl(url, { headers: { "user-agent": USER_AGENT, accept: "application/json" } });
         const contentType = response.headers.get("content-type") ?? "";
@@ -53,3 +53,6 @@ export async function fetchCharacterPages({ fetchImpl = fetch, pauseMs = 300 } =
 
     return pages;
 }
+
+export const fetchCharacterPages = (options = {}) =>
+    fetchInfoboxPages({ ...options, template: "Template:Char Box" });

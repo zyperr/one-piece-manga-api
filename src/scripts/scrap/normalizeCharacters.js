@@ -23,7 +23,7 @@ function decodeEntities(text) {
 export function htmlToText(html) {
     if (!html) return "";
     const plain = String(html)
-        .replace(/<br\b[^>]*>/gi, "\n")
+        .replace(/<(?:br|hr|li)\b[^>]*>|<\/?(?:p|div)\b[^>]*>/gi, "\n")
         .replace(/<sup\b[^>]*class=["'][^"']*\breference\b[^"']*["'][^>]*>[\s\S]*?<\/sup>/gi, "")
         .replace(/<[^>]*>/g, "");
     return decodeEntities(plain)
@@ -221,11 +221,12 @@ function parseDevilFruits(fields) {
     return fruits;
 }
 
-// Normalizes one wiki character page; returns null if it has no bounty or no manga chapter debut.
+// Normalizes one wiki character page; returns null if it has neither a bounty nor a Devil Fruit, or no manga chapter debut.
 export function normalizeCharacter(title, fields) {
     if (!title || !fields) return null;
     const bountyText = htmlToText(fields.bounty);
-    if (!bountyText) return null;
+    const devilFruits = parseDevilFruits(fields);
+    if (!bountyText && devilFruits.length === 0) return null;
 
     const debut = parseDebut(htmlToText(fields.first));
     if (debut.chapter === null) return null;
@@ -238,6 +239,8 @@ export function normalizeCharacter(title, fields) {
         RomanizedName: oneLine(fields.rname),
         Epithet: epithets[0] ?? null,
         Alias: splitList(htmlToText(fields.alias)).map(cleanName).filter(Boolean),
+        // HasBounty separates "bounty unknown" (true, Bounty null) from "no bounty at all" (false)
+        HasBounty: Boolean(bountyText),
         ...parseBounty(bountyText),
         Status: oneLine(fields.status) ?? "Unknown",
         Age: currentAge(htmlToText(fields.age) || htmlToText(fields.age2)),
@@ -246,7 +249,7 @@ export function normalizeCharacter(title, fields) {
         Origin: oneLine(fields.origin),
         Affiliations: splitList(htmlToText(fields.affiliation)),
         Occupations: splitList(htmlToText(fields.occupation)),
-        DevilFruits: parseDevilFruits(fields),
+        DevilFruits: devilFruits,
         DebutChapter: debut.chapter,
         DebutEpisode: debut.episode,
     };

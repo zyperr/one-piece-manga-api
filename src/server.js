@@ -1,20 +1,41 @@
 import { config } from "./config/env.js";
 import { createApp } from "./app.js";
+import { createDb } from "./db/connection.js";
 import { createJsonStore } from "./repositories/jsonStore.js";
 import { createChaptersRepository } from "./repositories/chapters.repository.js";
 import { createVolumesRepository } from "./repositories/volumes.repository.js";
 import { createArcsRepository } from "./repositories/arcs.repository.js";
 import { createCharactersRepository } from "./repositories/characters.repository.js";
+import { createChaptersRepository as createPgChaptersRepository } from "./repositories/postgres/chapters.repository.js";
+import { createVolumesRepository as createPgVolumesRepository } from "./repositories/postgres/volumes.repository.js";
+import { createArcsRepository as createPgArcsRepository } from "./repositories/postgres/arcs.repository.js";
+import { createCharactersRepository as createPgCharactersRepository } from "./repositories/postgres/characters.repository.js";
 import { uploadVolumeCover } from "./services/images.service.js";
 import { isCloudinaryConfigured } from "./config/cloudinary.js";
 
+function buildRepositories() {
+    if (config.databaseUrl) {
+        const db = createDb(config.databaseUrl);
+        return {
+            chaptersRepository: createPgChaptersRepository(db),
+            volumesRepository: createPgVolumesRepository(db),
+            arcsRepository: createPgArcsRepository(db),
+            charactersRepository: createPgCharactersRepository(db),
+        };
+    }
+    console.warn("DATABASE_URL is not set: using data/data.json");
+    const store = createJsonStore(config.dataFile);
+    return {
+        chaptersRepository: createChaptersRepository(store),
+        volumesRepository: createVolumesRepository(store),
+        arcsRepository: createArcsRepository(store),
+        charactersRepository: createCharactersRepository(store),
+    };
+}
+
 // Composition root: the only place where the real dependencies are wired together
-const store = createJsonStore(config.dataFile);
 const app = createApp({
-    chaptersRepository: createChaptersRepository(store),
-    volumesRepository: createVolumesRepository(store),
-    arcsRepository: createArcsRepository(store),
-    charactersRepository: createCharactersRepository(store),
+    ...buildRepositories(),
     imageService: { uploadVolumeCover },
     apiKey: config.apiKey,
     uploadMaxBytes: config.uploadMaxBytes,

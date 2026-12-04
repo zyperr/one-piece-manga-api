@@ -101,6 +101,13 @@ const characters = [
     char("jinbe", "Jinbe", { Epithet: "Knight of the Sea", Bounty: 1100000000, Affiliations: ["Straw Hat Pirates", "Sun Pirates (former)"], DebutChapter: 25 }),
     char("alvida", "Alvida", { Bounty: 5000000, DevilFruits: [{ Name: "Sube Sube no Mi", EnglishName: null, Meaning: null, Type: "Paramecia" }], Affiliations: ["Alvida Pirates", "Cross Guild"], DebutChapter: 2 }),
 ];
+const devilFruits = [
+    { id: "gomu-gomu-no-mi", Name: "Gomu Gomu no Mi", JapaneseName: null, EnglishName: "Gum-Gum Fruit", Meaning: "Rubber", Type: "Zoan", SubType: "Mythical", DebutChapter: 1, DebutEpisode: 4, FruitDebutChapter: 1, Users: [{ Name: "Monkey D. Luffy", CharacterId: "monkey-d-luffy", Current: true, Note: null }] },
+    { id: "mera-mera-no-mi", Name: "Mera Mera no Mi", JapaneseName: null, EnglishName: "Flame-Flame Fruit", Meaning: "Sound of fire burning", Type: "Logia", SubType: null, DebutChapter: 158, DebutEpisode: 94, FruitDebutChapter: 700, Users: [{ Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null }] },
+    { id: "bara-bara-no-mi", Name: "Bara Bara no Mi", JapaneseName: null, EnglishName: null, Meaning: null, Type: "Paramecia", SubType: null, DebutChapter: 9, DebutEpisode: 5, FruitDebutChapter: null, Users: [{ Name: "Buggy", CharacterId: "buggy", Current: true, Note: null }] },
+    { id: "suna-suna-no-mi", Name: "Suna Suna no Mi", JapaneseName: null, EnglishName: null, Meaning: null, Type: "Logia", SubType: null, DebutChapter: 170, DebutEpisode: 103, FruitDebutChapter: null, Users: [{ Name: "Crocodile", CharacterId: "crocodile", Current: true, Note: null }] },
+    { id: "sube-sube-no-mi", Name: "Sube Sube no Mi", JapaneseName: null, EnglishName: null, Meaning: null, Type: "Paramecia", SubType: null, DebutChapter: 98, DebutEpisode: 45, FruitDebutChapter: null, Users: [{ Name: "Alvida", CharacterId: "alvida", Current: true, Note: null }] },
+];
 
 let server, base, dataFile, uploads;
 
@@ -125,7 +132,7 @@ const post = (body, headers = { "x-api-key": API_KEY }) => fetch(`${base}/api/ch
 before(async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-api-"));
     dataFile = path.join(dir, "data.json");
-    await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes, Arcs: arcs, Characters: characters }));
+    await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes, Arcs: arcs, Characters: characters, DevilFruits: devilFruits }));
     uploads = [];
     const app = createApp({
         ...repositories(dataFile),
@@ -411,6 +418,9 @@ test("GET /api/characters/:id returns character with DebutArc, and DebutArc is n
     const ace = await res.json();
     assert.equal(res.status, 200);
     assert.deepEqual(ace.DebutArc, { id: "second", Arc: "Second Arc", Saga: "Second" });
+    assert.deepEqual(ace.DevilFruits, [
+        { id: "mera-mera-no-mi", Name: "Mera Mera no Mi", EnglishName: "Flame-Flame Fruit", Meaning: "Sound of fire burning", Type: "Logia", SubType: null, Current: false },
+    ]);
 
     assert.equal((await fetch(`${base}/api/characters/missing`)).status, 404);
     assert.equal((await fetch(`${base}/api/characters/Not_An_Id`)).status, 400);
@@ -423,6 +433,7 @@ test("GET /api/characters/:id returns character with DebutArc, and DebutArc is n
     const charNoArcs = await (await fetch(`http://localhost:${s.address().port}/api/characters/monkey-d-luffy`)).json();
     s.close();
     assert.equal(charNoArcs.DebutArc, null);
+    assert.deepEqual(charNoArcs.DevilFruits, []);
 });
 
 test("GET /api/characters validates query params (400) and 404s when no match", async () => {

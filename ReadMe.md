@@ -20,12 +20,15 @@ src/
   routes/            URL -> controller
   controllers/       read the request / write the response
   services/          business logic (chapters, volumes, arcs, characters, image upload)
-  repositories/      data access: one JSON store shared by the entity repositories
+  repositories/      data access: JSON store repositories, and repositories/postgres/ (PostgreSQL via Kysely)
+  db/                PostgreSQL: connection, migrations/, migrate.js, seed.js, rows.js (row <-> object mapping)
   middlewares/       auth (API key), upload, validation (Joi), error handling
   schemas/           Joi schemas (query and body validation)
   utils/             pagination, errors, atomic file writes
   scripts/           scraping and one-off scripts (not used by the server)
-data/data.json       chapters, volumes, arcs and characters
+data/data.json       chapters, volumes, arcs, characters and devil fruits (also the seed for PostgreSQL)
+docker/postgres/     init.sql: creates the limited user onepiece_app (dev only)
+docker-compose.yml   local PostgreSQL 17
 test/                node:test tests
 ```
 
@@ -64,6 +67,11 @@ Create your environment file and fill it in (see `.env.example`)
 | `PORT` | no | Default `8080`. |
 | `UPLOAD_MAX_BYTES` | no | Max size of an uploaded image. Default 5 MB. |
 | `COVER_WIDTH` | no | Width in px of the covers the API delivers. Default `600`. |
+| `DATABASE_URL` | no | PostgreSQL connection of the app (user without DDL permissions). Without it the server uses `data/data.json`. |
+| `DATABASE_MIGRATION_URL` | no | User with DDL permissions, used only by `pnpm db:migrate` and `pnpm db:seed`. Falls back to `DATABASE_URL`. |
+| `TEST_DATABASE_URL` | no | Throwaway database for the PostgreSQL integration tests. Without it they are skipped. |
+
+In production both URLs must end with `?sslmode=require` and `DATABASE_URL` must belong to a user that only has `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
 
 Start the server
 
@@ -71,6 +79,32 @@ Start the server
   pnpm dev
 ```
 and run the tests with `pnpm test`.
+
+### PostgreSQL (optional)
+
+Without `DATABASE_URL` the server reads and writes `data/data.json` and prints `DATABASE_URL is not set: using data/data.json`; `pnpm test` needs no database. With `DATABASE_URL` it uses PostgreSQL (the API answers the same).
+
+```bash
+  docker compose up -d      # PostgreSQL 17 on localhost:5432 (owner onepiece, limited user onepiece_app)
+  pnpm scrap:characters     # 1. characters into data/data.json
+  pnpm scrap:fruits         # 2. devil fruits into data/data.json
+  pnpm db:migrate           # 3. creates the tables (pnpm db:migrate --down reverts the last migration)
+  pnpm db:seed              # 4. loads data/data.json into PostgreSQL (idempotent, never deletes)
+  pnpm dev                  # 5. server (with DATABASE_URL set in .env)
+```
+Local values for `.env` (dev-only passwords, from `docker/postgres/init.sql`):
+
+```
+DATABASE_URL=postgres://onepiece_app:onepiece_app@localhost:5432/onepiece
+DATABASE_MIGRATION_URL=postgres://onepiece:onepiece@localhost:5432/onepiece
+```
+`data/data.json` stays the seed: the scrapers write there, not into the database. `pnpm db:seed` runs in one transaction, updates existing rows and never deletes chapters, volumes, arcs or characters (those created with POST survive).
+
+Integration tests (compare the PostgreSQL repositories with the JSON ones, duplicate chapter `409` and an SQL injection check). They truncate the tables, so use a throwaway database:
+
+```bash
+  TEST_DATABASE_URL=postgres://onepiece:onepiece@localhost:5432/onepiece pnpm test
+```
 
 ### Moving the covers to Cloudinary (one time)
 
@@ -124,12 +158,21 @@ Reads the arcs (saga, chapters, volumes, episodes, summary and key plot points) 
   pnpm scrap:characters             # downloads character infoboxes and saves
   pnpm scrap:characters --dry-run   # shows summary without saving
 ```
-Fetches every page using `Template:Char Box` from the wiki's official MediaWiki API (`pageprops.infoboxes`, no browser needed) and stores them in `data/data.json` (`Characters`). Only characters that have a `bounty` field (including `Unknown`, saved with `Bounty: null`) and a manga debut (`Chapter <n>`) are included; movie/game-only characters and characters without a bounty are skipped. It never saves an empty result.
+Fetches every page using `Template:Char Box` from the wiki's official MediaWiki API (`pageprops.infoboxes`, no browser needed) and stores them in `data/data.json` (`Characters`). Only characters that have a `bounty` field (including `Unknown`, saved with `Bounty: null`) or a Devil Fruit (`dfname`), and a manga debut (`Chapter <n>`), are included; movie/game-only characters and characters with neither a bounty nor a Devil Fruit are skipped. It never saves an empty result.
+
+### Devil Fruits
+
+```bash
+  pnpm scrap:fruits             # downloads devil fruit infoboxes and saves
+  pnpm scrap:fruits --dry-run   # shows summary (Mera Mera no Mi and Gura Gura no Mi) without saving
+```
+Run `pnpm scrap:characters` first (it fails otherwise). Fetches every page using `Template:Devil Fruit Box` and stores the manga fruits in `data/data.json` (`DevilFruits`): `id`, `Name`, `JapaneseName`, `EnglishName`, `Meaning`, `Type` (`Paramecia`, `Zoan`, `Logia` or `Unknown`), `SubType` (e.g. `Ancient`, `Mythical`, `Special`, or `null`), `DebutChapter`, `DebutEpisode`, `FruitDebutChapter` and `Users`. Each user is `{ Name, CharacterId, Current, Note }`: `Current` is `true` for the present user and `false` for previous ones (a fruit can pass from one user to another), and `CharacterId` is `null` when the user is not in our characters (the name is kept anyway). Fruits without a manga debut are skipped. It never saves an empty result.
 
 What it stores in `data/data.json`:
 - `Chapters`: every chapter, now also with `TextJapanese` and `TextRomaji`.
 - `Arcs`: one entry per story arc (see [Arcs](#arcs)).
 - `Characters`: manga characters with bounties (see [Characters](#characters)).
+- `DevilFruits`: manga devil fruits with their users (see [Devil Fruits](#devil-fruits)).
 - `Volumes`: one entry per volume with `Japan` and `US` editions (`Title`, `ReleaseDate` as `YYYY-MM-DD`, `Pages`, `Isbn`), `CoverCharacters` and the numbers of its `Chapters`.
 
 ## API Reference
@@ -328,7 +371,7 @@ Same answer and same `page` / `perPage` parameters as `GET /api/chapters`. `volu
 
 ## Characters
 
-Data that `pnpm scrap:characters` stores in `data/data.json` (`Characters`), sorted alphabetically by `Name`. Only manga characters with a bounty field (including `Unknown`) are included.
+Data that `pnpm scrap:characters` stores in `data/data.json` (`Characters`), sorted alphabetically by `Name`. Only manga characters with a bounty field (including `Unknown`) or a Devil Fruit are included.
 
 #### Get all characters
 
@@ -357,6 +400,8 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
 }
 ```
 
+`DevilFruits` of each character lists the fruits whose users include that character, current ones first. `Current` is `false` when the character used the fruit in the past (e.g. Portgas D. Ace and the Mera Mera no Mi). It comes from the `Users` of the `DevilFruits` key; without that key it is `[]`.
+
 #### Get a character
 
 ```http
@@ -372,6 +417,7 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
   "RomanizedName": "Monkī Dī Rufi",
   "Epithet": "Straw Hat Luffy",
   "Alias": ["Lucy", "Luffy-tarou"],
+  "HasBounty": true,
   "Bounty": 3000000000,
   "BountyAtLeast": false,
   "BountyStars": null,
@@ -384,10 +430,13 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
   "Occupations": ["Pirate Captain", "Emperor"],
   "DevilFruits": [
     {
+      "id": "gomu-gomu-no-mi",
       "Name": "Gomu Gomu no Mi",
       "EnglishName": "Gum-Gum Fruit",
       "Meaning": "Rubber; Human; Nika",
-      "Type": "Paramecia (Mythical Zoan)"
+      "Type": "Zoan",
+      "SubType": "Mythical",
+      "Current": true
     }
   ],
   "DebutChapter": 1,
@@ -400,7 +449,8 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
 }
 ```
 
-- `Bounty: null`: characters whose current bounty on the wiki is `Unknown` (such as Monkey D. Dragon or Silvers Rayleigh).
+- `HasBounty`: `true` when the wiki infobox has a bounty field (even `Unknown`), `false` for characters included only because they have a Devil Fruit (such as Rob Lucci).
+- `Bounty: null` with `HasBounty: true`: the current bounty on the wiki is `Unknown` (such as Monkey D. Dragon or Silvers Rayleigh). With `HasBounty: false`: the character has no bounty.
 - `BountyAtLeast`: `true` when the current bounty is stated as `"At least ..."`.
 - `BountyStars`: number of Cross Guild stars (`★`, 1-5) when applicable, otherwise `null`.
 - `DebutArc`: `{ id, Arc, Saga }` calculated dynamically from `DebutChapter` and the stored `Arcs` (or `null` when arcs are not loaded or no arc matches).

@@ -15,6 +15,9 @@ export const config = {
     port: Number(process.env.PORT) || 8080,
     // Secret that protects the write endpoints (sent in the x-api-key header)
     apiKey: process.env.API_KEY || "",
+    databaseUrl: process.env.DATABASE_URL || "",
+    // Used by db:migrate and db:seed (user with DDL permissions); falls back to DATABASE_URL
+    databaseMigrationUrl: process.env.DATABASE_MIGRATION_URL || process.env.DATABASE_URL || "",
     dataFile: path.join(rootDir, "data", "data.json"),
     // Width (px) of the covers that the API delivers; the full size is in CoverOriginal
     coverWidth: Number(process.env.COVER_WIDTH) || 600,

@@ -152,6 +152,12 @@ test("normalizeCharacter handles real pageprops HTML for epithets and aliases", 
     assert.equal(gin.Epithet, "Gin the Man-Demon");
 });
 
+test("htmlToText turns hr, p, div and li into line breaks", () => {
+    assert.equal(htmlToText("a<hr />b"), "a\nb");
+    assert.equal(htmlToText("a<p>b</p><div>c</div><ul><li>d</li><li>e</li></ul>"), "a\nb\nc\nd\ne");
+    assert.equal(htmlToText("a<br/>b"), "a\nb");
+});
+
 test("characterSlug builds a stable id without stripping suffixes", () => {
     assert.equal(characterSlug("Monkey D. Luffy"), "monkey-d-luffy");
     assert.equal(characterSlug("Edward_Newgate"), "edward-newgate");
@@ -185,6 +191,7 @@ test("normalizeCharacter handles alive with Devil Fruit, deceased with age2, and
         RomanizedName: "Monkī Dī Rufi",
         Epithet: "Straw Hat Luffy",
         Alias: ["Lucy", "Luffy-tarou"],
+        HasBounty: true,
         Bounty: 3000000000,
         BountyAtLeast: false,
         BountyStars: null,
@@ -233,6 +240,28 @@ test("normalizeCharacter handles alive with Devil Fruit, deceased with age2, and
         first: "Chapter 1; Episode 4",
     });
     assert.equal(noBounty, null);
+});
+
+test("normalizeCharacter includes Devil Fruit users without a bounty and flags HasBounty", () => {
+    const lucci = normalizeCharacter("Rob Lucci", {
+        status: "Alive",
+        dfname: "Neko Neko no Mi, Model: Leopard",
+        first: "Chapter 188; Episode 99",
+    });
+    assert.equal(lucci.HasBounty, false);
+    assert.equal(lucci.Bounty, null);
+    assert.equal(lucci.DevilFruits.length, 1);
+
+    const unknownBounty = normalizeCharacter("Monkey D. Dragon", {
+        bounty: "Unknown",
+        status: "Alive",
+        first: "Chapter 100",
+    });
+    assert.equal(unknownBounty.HasBounty, true);
+    assert.equal(unknownBounty.Bounty, null);
+
+    const neither = normalizeCharacter("Makino", { status: "Alive", first: "Chapter 1" });
+    assert.equal(neither, null);
 });
 
 test("normalizeCharacters sorts by Name, tracks skipped pages and rejects duplicate ids", () => {
