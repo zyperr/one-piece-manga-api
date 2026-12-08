@@ -11,6 +11,8 @@ import {
     characterToRow,
     fruitToRow,
     fruitUserToRow,
+    organizationToRow,
+    organizationMemberToRow,
 } from "./rows.js";
 
 function excludedSet(eb, sampleRow, skipColumns) {
@@ -40,6 +42,8 @@ export async function seedDatabase(db, document) {
     const characters = (document.Characters ?? []).map(characterToRow);
     const fruits = document.DevilFruits ?? [];
     const fruitRows = fruits.map(fruitToRow);
+    const organizations = document.Organizations ?? [];
+    const organizationRows = organizations.map(organizationToRow);
 
     return db.transaction().execute(async (trx) => {
         // chapter is also unique: a chapter created by POST keeps the id it already has in the database
@@ -70,6 +74,26 @@ export async function seedDatabase(db, document) {
             }
         }
 
+        await upsertRows(trx, "organizations", organizationRows, "id");
+
+        // Same as the fruit users: each organization replaces its members (a character that is not in the database is left out)
+        let memberCount = 0;
+        for (const organization of organizations) {
+            await trx.deleteFrom("organization_members").where("organization_id", "=", organization.id).execute();
+            const memberRows = [];
+            for (const member of organization.Members ?? []) {
+                if (!existingCharacterIds.has(member.CharacterId)) {
+                    console.warn(`WARNING: character "${member.CharacterId}" of organization "${organization.id}" not found, skipping`);
+                    continue;
+                }
+                memberRows.push(organizationMemberToRow(organization.id, member));
+            }
+            if (memberRows.length > 0) {
+                await trx.insertInto("organization_members").values(memberRows).execute();
+                memberCount += memberRows.length;
+            }
+        }
+
         return {
             chapters: chapters.length,
             volumes: volumes.length,
@@ -77,6 +101,8 @@ export async function seedDatabase(db, document) {
             characters: characters.length,
             devilFruits: fruitRows.length,
             devilFruitUsers: userCount,
+            organizations: organizationRows.length,
+            organizationMembers: memberCount,
         };
     });
 }

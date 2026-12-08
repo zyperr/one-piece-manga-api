@@ -13,6 +13,10 @@ import {
     rowToFruit,
     fruitUserToRow,
     rowToFruitUser,
+    organizationToRow,
+    rowToOrganization,
+    organizationMemberToRow,
+    rowToOrganizationMember,
 } from "../src/db/rows.js";
 
 test("chapterToRow / rowToChapter round-trips full and minimal chapters", () => {
@@ -148,4 +152,60 @@ test("fruitToRow stores Forms as JSON text and defaults a fruit without images; 
     assert.deepEqual(fruit.Forms, [{ Name: "A", Image: "u" }]);
     assert.equal(fruit.Image, null);
     assert.deepEqual(rowToFruit({ id: "x", name: "X", debut_chapter: 1 }).Forms, []);
+});
+
+const warlords = {
+    id: "seven-warlords-of-the-sea",
+    Name: "Seven Warlords of the Sea",
+    Kind: "organization",
+    JapaneseName: "王下七武海",
+    RomanizedName: "Ōka Shichibukai",
+    EnglishName: "Seven Warlords of the Sea",
+    DebutChapter: 49,
+    DebutEpisode: 23,
+    Status: "Disbanded",
+    Occupation: "Sanctioned Privateers",
+    Residency: null,
+    TotalBounty: 871000000,
+    TotalBountyAtLeast: true,
+    Ships: ["Going Merry"],
+    Leaders: [{ Name: "Crocodile", CharacterId: "crocodile", Role: "Leader", Current: false }],
+    Affiliations: [{ Name: "World Government", OrganizationId: "world-government", Current: false }],
+};
+
+test("organizationToRow / rowToOrganization round-trips with jsonb as text and bigint as string", () => {
+    const row = organizationToRow({ ...warlords, Members: [{ CharacterId: "crocodile", Current: false, Note: "former" }] });
+    assert.equal("Members" in row, false);
+    assert.equal(row.total_bounty, 871000000);
+    assert.equal(row.total_bounty_at_least, true);
+    // pg would send a JS array as a Postgres array: jsonb needs the JSON text
+    for (const column of ["ships", "leaders", "affiliations"]) assert.equal(typeof row[column], "string", column);
+    assert.deepEqual(rowToOrganization(row), warlords);
+
+    // pg returns bigint as string and jsonb already parsed
+    const fromPg = { ...row, total_bounty: "871000000", ships: JSON.parse(row.ships), leaders: JSON.parse(row.leaders), affiliations: JSON.parse(row.affiliations) };
+    assert.deepEqual(rowToOrganization(fromPg), warlords);
+});
+
+test("organizationToRow defaults a minimal organization and keeps only the known fields of leaders and affiliations", () => {
+    const row = organizationToRow({ id: "x", Name: "X", Kind: "crew", DebutChapter: 1, Leaders: [{ Name: "A", Extra: 1 }], Affiliations: [{ Name: "B" }] });
+    assert.equal(row.total_bounty, null);
+    assert.equal(row.total_bounty_at_least, false);
+    assert.equal(row.ships, "[]");
+    assert.equal(row.leaders, JSON.stringify([{ Name: "A", CharacterId: null, Role: null, Current: false }]));
+    assert.equal(row.affiliations, JSON.stringify([{ Name: "B", OrganizationId: null, Current: false }]));
+    const organization = rowToOrganization({ id: "x", name: "X", kind: "crew", debut_chapter: 1 });
+    assert.deepEqual(organization.Ships, []);
+    assert.deepEqual(organization.Leaders, []);
+    assert.equal(organization.TotalBounty, null);
+    assert.equal(organization.TotalBountyAtLeast, false);
+    assert.equal(organization.Status, null);
+});
+
+test("organizationMemberToRow / rowToOrganizationMember round-trip", () => {
+    for (const member of [{ CharacterId: "crocodile", Current: false, Note: "former" }, { CharacterId: "luffy", Current: true, Note: null }]) {
+        const row = organizationMemberToRow("seven-warlords-of-the-sea", member);
+        assert.equal(row.organization_id, "seven-warlords-of-the-sea");
+        assert.deepEqual(rowToOrganizationMember(row), member);
+    }
 });

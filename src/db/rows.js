@@ -195,3 +195,79 @@ export function rowToFruit(row, users = []) {
         Users: users.map((user) => ("is_current" in user ? rowToFruitUser(user) : user)),
     };
 }
+
+// jsonb columns need the JSON text (pg would send a JS array as a Postgres array); pg returns them parsed
+const parseJson = (value) => (typeof value === "string" ? JSON.parse(value) : (value ?? []));
+
+export function organizationToRow(organization) {
+    return {
+        id: organization.id,
+        name: organization.Name,
+        kind: organization.Kind,
+        japanese_name: organization.JapaneseName ?? null,
+        romanized_name: organization.RomanizedName ?? null,
+        english_name: organization.EnglishName ?? null,
+        debut_chapter: organization.DebutChapter,
+        debut_episode: organization.DebutEpisode ?? null,
+        status: organization.Status ?? null,
+        occupation: organization.Occupation ?? null,
+        residency: organization.Residency ?? null,
+        total_bounty: organization.TotalBounty ?? null,
+        total_bounty_at_least: Boolean(organization.TotalBountyAtLeast),
+        ships: JSON.stringify(organization.Ships ?? []),
+        leaders: JSON.stringify(
+            (organization.Leaders ?? []).map((leader) => ({
+                Name: leader.Name,
+                CharacterId: leader.CharacterId ?? null,
+                Role: leader.Role ?? null,
+                Current: Boolean(leader.Current),
+            }))
+        ),
+        affiliations: JSON.stringify(
+            (organization.Affiliations ?? []).map((item) => ({
+                Name: item.Name,
+                OrganizationId: item.OrganizationId ?? null,
+                Current: Boolean(item.Current),
+            }))
+        ),
+    };
+}
+
+export function organizationMemberToRow(organizationId, member) {
+    return {
+        organization_id: organizationId,
+        character_id: member.CharacterId,
+        is_current: Boolean(member.Current),
+        note: member.Note ?? null,
+    };
+}
+
+export function rowToOrganizationMember(row) {
+    return {
+        CharacterId: row.character_id,
+        Current: Boolean(row.is_current),
+        Note: row.note ?? null,
+    };
+}
+
+// Without Members: the repositories add the counts (or the members) they need
+export function rowToOrganization(row) {
+    return {
+        id: row.id,
+        Name: row.name,
+        Kind: row.kind,
+        JapaneseName: row.japanese_name ?? null,
+        RomanizedName: row.romanized_name ?? null,
+        EnglishName: row.english_name ?? null,
+        DebutChapter: row.debut_chapter,
+        DebutEpisode: row.debut_episode ?? null,
+        Status: row.status ?? null,
+        Occupation: row.occupation ?? null,
+        Residency: row.residency ?? null,
+        TotalBounty: row.total_bounty == null ? null : Number(row.total_bounty),
+        TotalBountyAtLeast: Boolean(row.total_bounty_at_least),
+        Ships: parseJson(row.ships),
+        Leaders: parseJson(row.leaders),
+        Affiliations: parseJson(row.affiliations),
+    };
+}

@@ -4,6 +4,7 @@ import { arcOfChapter } from "../utils/arcs.js";
 
 const noArcs = { findAll: async () => [], findById: async () => undefined };
 const noFruits = { findById: async () => undefined };
+const noOrganizations = { findById: async () => undefined };
 
 function matchesName(character, query) {
     const needle = query.toLowerCase();
@@ -26,7 +27,12 @@ function matchesBounty(character, { minBounty, maxBounty }) {
     return maxBounty === undefined || character.Bounty <= maxBounty;
 }
 
-function filterCharacters(characters, { name, status, devilFruit, affiliation, fruit, fruitType, arc, saga, minBounty, maxBounty }, arcs) {
+// Member of the organization; with `current` only the current (true) or the former (false) ones
+function isMemberOf(character, organization, current) {
+    return (character.Organizations ?? []).some((item) => item.id === organization && (current === undefined || item.Current === current));
+}
+
+function filterCharacters(characters, { name, status, devilFruit, affiliation, fruit, fruitType, organization, current, arc, saga, minBounty, maxBounty }, arcs) {
     return characters.filter((character) => {
         if (name && !matchesName(character, name)) return false;
         if (status && character.Status?.toLowerCase() !== status.toLowerCase()) return false;
@@ -34,6 +40,7 @@ function filterCharacters(characters, { name, status, devilFruit, affiliation, f
         if (affiliation && !matchesAffiliation(character, affiliation)) return false;
         if (fruit && !(character.DevilFruits ?? []).some((item) => item.id === fruit)) return false;
         if (fruitType && !hasFruitOfType(character, fruitType)) return false;
+        if (organization && !isMemberOf(character, organization, current)) return false;
         if (!matchesBounty(character, { minBounty, maxBounty })) return false;
         if (!arc && !saga) return true;
         const debutArc = arcOfChapter(arcs, character.DebutChapter);
@@ -63,19 +70,22 @@ function withDebutArc(character, arcs) {
 }
 
 // Business logic of the manga characters with bounties
-export function createCharactersService({ charactersRepository, arcsRepository = noArcs, devilFruitsRepository = noFruits }) {
+export function createCharactersService({ charactersRepository, arcsRepository = noArcs, devilFruitsRepository = noFruits, organizationsRepository = noOrganizations }) {
     return {
-        async list({ page = 1, perPage = 10, name, status, devilFruit, affiliation, fruit, fruitType, arc, saga, minBounty, maxBounty, sort = "name" } = {}) {
+        async list({ page = 1, perPage = 10, name, status, devilFruit, affiliation, fruit, fruitType, organization, current, arc, saga, minBounty, maxBounty, sort = "name" } = {}) {
             // an unknown id is a mistake of the client, not an empty result: check before filtering
             if (fruit && !(await devilFruitsRepository.findById(fruit))) {
                 throw httpError(404, `devil fruit ${fruit} not found`);
+            }
+            if (organization && !(await organizationsRepository.findById(organization))) {
+                throw httpError(404, `organization ${organization} not found`);
             }
             if (arc && !(await arcsRepository.findById(arc))) {
                 throw httpError(404, `arc ${arc} not found`);
             }
             const all = await charactersRepository.findAll();
             const arcs = await arcsRepository.findAll();
-            const filtered = filterCharacters(all, { name, status, devilFruit, affiliation, fruit, fruitType, arc, saga, minBounty, maxBounty }, arcs);
+            const filtered = filterCharacters(all, { name, status, devilFruit, affiliation, fruit, fruitType, organization, current, arc, saga, minBounty, maxBounty }, arcs);
             if (filtered.length === 0) {
                 throw httpError(404, "No items found");
             }

@@ -4,11 +4,13 @@ import { createVolumesService } from "./services/volumes.service.js";
 import { createArcsService } from "./services/arcs.service.js";
 import { createCharactersService } from "./services/characters.service.js";
 import { createDevilFruitsService } from "./services/devilFruits.service.js";
+import { createOrganizationsService } from "./services/organizations.service.js";
 import { createChaptersController } from "./controllers/chapters.controller.js";
 import { createVolumesController } from "./controllers/volumes.controller.js";
 import { createArcsController } from "./controllers/arcs.controller.js";
 import { createCharactersController } from "./controllers/characters.controller.js";
 import { createDevilFruitsController } from "./controllers/devilFruits.controller.js";
+import { createOrganizationsController } from "./controllers/organizations.controller.js";
 import { createHealthController } from "./controllers/health.controller.js";
 import { createRouter } from "./routes/index.js";
 import { requireApiKey } from "./middlewares/auth.js";
@@ -18,7 +20,7 @@ import { securityHeaders, readOnlyCors } from "./middlewares/security.js";
 import { cacheControl } from "./middlewares/cache.js";
 
 // Builds the Express app from its dependencies (no listen, no env access): easy to test.
-export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000 }) {
+export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000 }) {
     const app = express();
 
     const chaptersService = createChaptersService({ chaptersRepository, arcsRepository, imageService, coverWidth });
@@ -26,11 +28,13 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     const volumesService = createVolumesService({ chaptersRepository, volumesRepository, coverWidth });
     const volumesController = createVolumesController({ volumesService });
     const arcsService = createArcsService({ arcsRepository });
-    const charactersService = createCharactersService({ charactersRepository, arcsRepository, devilFruitsRepository });
+    const charactersService = createCharactersService({ charactersRepository, arcsRepository, devilFruitsRepository, organizationsRepository });
     const arcsController = createArcsController({ arcsService, chaptersService, charactersService });
     const charactersController = createCharactersController({ charactersService });
     const devilFruitsService = createDevilFruitsService({ devilFruitsRepository, imageWidth: coverWidth });
     const devilFruitsController = createDevilFruitsController({ devilFruitsService });
+    const organizationsService = createOrganizationsService({ organizationsRepository });
+    const organizationsController = createOrganizationsController({ organizationsService, charactersService });
 
     const healthController = createHealthController({ healthCheck, database: healthDatabase, timeoutMs: healthTimeoutMs });
 
@@ -48,6 +52,7 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
         arcsController,
         charactersController,
         devilFruitsController,
+        organizationsController,
         healthController,
         requireApiKey: requireApiKey(apiKey),
         upload: createUpload({ maxBytes: uploadMaxBytes }),

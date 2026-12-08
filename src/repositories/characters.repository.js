@@ -21,15 +21,35 @@ function buildFruitsByCharacter(fruits = []) {
     return byCharacter;
 }
 
-// Data access for the manga characters with bounties (data/data.json -> Characters + DevilFruits)
+function buildOrganizationsByCharacter(organizations = []) {
+    const byCharacter = new Map();
+    for (const organization of organizations) {
+        for (const member of organization.Members ?? []) {
+            if (!byCharacter.has(member.CharacterId)) byCharacter.set(member.CharacterId, []);
+            byCharacter.get(member.CharacterId).push({
+                id: organization.id,
+                Name: organization.Name,
+                Kind: organization.Kind,
+                Current: Boolean(member.Current),
+            });
+        }
+    }
+    for (const list of byCharacter.values()) {
+        list.sort((a, b) => Number(b.Current) - Number(a.Current) || a.Name.localeCompare(b.Name));
+    }
+    return byCharacter;
+}
+
+// Data access for the manga characters with bounties (data/data.json -> Characters + DevilFruits + Organizations)
 export function createCharactersRepository(store) {
     return {
         async findAll() {
             const document = await store.read();
             const byCharacter = buildFruitsByCharacter(document.DevilFruits);
+            const organizations = buildOrganizationsByCharacter(document.Organizations);
             return [...(document.Characters ?? [])]
                 .sort((a, b) => a.Name.localeCompare(b.Name))
-                .map((c) => ({ ...c, DevilFruits: byCharacter.get(c.id) ?? [] }));
+                .map((c) => ({ ...c, DevilFruits: byCharacter.get(c.id) ?? [], Organizations: organizations.get(c.id) ?? [] }));
         },
 
         async findById(id) {
@@ -37,7 +57,8 @@ export function createCharactersRepository(store) {
             const character = (document.Characters ?? []).find((item) => item.id === id);
             if (!character) return undefined;
             const byCharacter = buildFruitsByCharacter(document.DevilFruits);
-            return { ...character, DevilFruits: byCharacter.get(character.id) ?? [] };
+            const organizations = buildOrganizationsByCharacter(document.Organizations);
+            return { ...character, DevilFruits: byCharacter.get(character.id) ?? [], Organizations: organizations.get(character.id) ?? [] };
         },
     };
 }

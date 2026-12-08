@@ -13,11 +13,13 @@ import { createVolumesRepository as createJsonVolumes } from "../src/repositorie
 import { createArcsRepository as createJsonArcs } from "../src/repositories/arcs.repository.js";
 import { createCharactersRepository as createJsonCharacters } from "../src/repositories/characters.repository.js";
 import { createDevilFruitsRepository as createJsonDevilFruits } from "../src/repositories/devilFruits.repository.js";
+import { createOrganizationsRepository as createJsonOrganizations } from "../src/repositories/organizations.repository.js";
 import { createChaptersRepository as createPgChapters } from "../src/repositories/postgres/chapters.repository.js";
 import { createVolumesRepository as createPgVolumes } from "../src/repositories/postgres/volumes.repository.js";
 import { createArcsRepository as createPgArcs } from "../src/repositories/postgres/arcs.repository.js";
 import { createCharactersRepository as createPgCharacters } from "../src/repositories/postgres/characters.repository.js";
 import { createDevilFruitsRepository as createPgDevilFruits } from "../src/repositories/postgres/devilFruits.repository.js";
+import { createOrganizationsRepository as createPgOrganizations } from "../src/repositories/postgres/organizations.repository.js";
 
 const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL;
 const skip = !TEST_DATABASE_URL;
@@ -207,6 +209,58 @@ const fixture = {
             ],
         },
     ],
+    Organizations: [
+        {
+            id: "revolutionary-army",
+            Name: "Revolutionary Army",
+            Kind: "organization",
+            JapaneseName: "革命軍",
+            RomanizedName: "Kakumeigun",
+            EnglishName: "Revolutionary Army",
+            DebutChapter: 100,
+            DebutEpisode: 53,
+            Status: "Active",
+            Occupation: "Revolutionaries",
+            Residency: null,
+            TotalBounty: null,
+            TotalBountyAtLeast: false,
+            Ships: [],
+            Leaders: [{ Name: "Monkey D. Dragon", CharacterId: null, Role: "Leader", Current: true }],
+            Affiliations: [],
+            Members: [
+                { CharacterId: "sabo", Current: true, Note: null },
+                { CharacterId: "portgas-d-ace", Current: false, Note: "former" },
+                { CharacterId: "missing-character", Current: true, Note: null },
+            ],
+        },
+        {
+            id: "straw-hat-pirates",
+            Name: "Straw Hat Pirates",
+            Kind: "crew",
+            JapaneseName: null,
+            RomanizedName: null,
+            EnglishName: null,
+            DebutChapter: 1,
+            DebutEpisode: 1,
+            Status: null,
+            Occupation: "Pirate",
+            Residency: null,
+            TotalBounty: 8816001000,
+            TotalBountyAtLeast: true,
+            Ships: ["Going Merry", "Thousand Sunny"],
+            Leaders: [{ Name: "Monkey D. Luffy", CharacterId: "monkey-d-luffy", Role: "Captain", Current: true }],
+            Affiliations: [{ Name: "Revolutionary Army", OrganizationId: "revolutionary-army", Current: false }],
+            Members: [{ CharacterId: "monkey-d-luffy", Current: true, Note: null }],
+        },
+        {
+            id: "ace-pirates",
+            Name: "Spade Pirates",
+            Kind: "crew",
+            DebutChapter: 154,
+            Ships: [],
+            Members: [{ CharacterId: "portgas-d-ace", Current: true, Note: "Seraphim" }],
+        },
+    ],
 };
 
 let db, jsonRepos, pgRepos;
@@ -215,7 +269,7 @@ before(async () => {
     if (skip) return;
     db = createDb(TEST_DATABASE_URL);
     await runMigrations(db);
-    await sql`TRUNCATE devil_fruit_users, devil_fruits, characters, arcs, volumes, chapters RESTART IDENTITY CASCADE`.execute(db);
+    await sql`TRUNCATE organization_members, organizations, devil_fruit_users, devil_fruits, characters, arcs, volumes, chapters RESTART IDENTITY CASCADE`.execute(db);
     await seedDatabase(db, fixture);
     // Run seed a second time to verify idempotency
     await seedDatabase(db, fixture);
@@ -231,6 +285,7 @@ before(async () => {
         arcs: createJsonArcs(store),
         characters: createJsonCharacters(store),
         devilFruits: createJsonDevilFruits(store),
+        organizations: createJsonOrganizations(store),
     };
     pgRepos = {
         chapters: createPgChapters(db),
@@ -238,6 +293,7 @@ before(async () => {
         arcs: createPgArcs(db),
         characters: createPgCharacters(db),
         devilFruits: createPgDevilFruits(db),
+        organizations: createPgOrganizations(db),
     };
 });
 
@@ -308,6 +364,38 @@ test("postgres devil fruits repository matches JSON repository (Users in order, 
     assert.deepEqual(await pgRepos.devilFruits.findById("gomu-gomu-no-mi"), await jsonRepos.devilFruits.findById("gomu-gomu-no-mi"));
     assert.equal(await pgRepos.devilFruits.findById("missing"), undefined);
     assert.equal(await pgRepos.devilFruits.findById("x'; DROP TABLE devil_fruits; --"), undefined);
+});
+
+test("postgres characters repository gives Organizations from the memberships (current first, then by name)", { skip }, async () => {
+    const ace = await pgRepos.characters.findById("portgas-d-ace");
+    assert.deepEqual(ace.Organizations, [
+        { id: "ace-pirates", Name: "Spade Pirates", Kind: "crew", Current: true },
+        { id: "revolutionary-army", Name: "Revolutionary Army", Kind: "organization", Current: false },
+    ]);
+    assert.deepEqual(ace.Organizations, (await jsonRepos.characters.findById("portgas-d-ace")).Organizations);
+});
+
+test("postgres organizations repository matches JSON repository (counts without the Members list)", { skip }, async () => {
+    assert.deepEqual(await pgRepos.organizations.findAll(), await jsonRepos.organizations.findAll());
+    for (const id of ["revolutionary-army", "straw-hat-pirates", "ace-pirates"]) {
+        assert.deepEqual(await pgRepos.organizations.findById(id), await jsonRepos.organizations.findById(id));
+    }
+    const army = await pgRepos.organizations.findById("revolutionary-army");
+    // the member of a character that is not in the database is skipped by the seed
+    assert.equal(army.MemberCount, 2);
+    assert.equal(army.CurrentMemberCount, 1);
+    assert.equal("Members" in army, false);
+    assert.equal(await pgRepos.organizations.findById("missing"), undefined);
+    assert.equal(await pgRepos.organizations.findById("x'; DROP TABLE organizations; --"), undefined);
+});
+
+test("seed replaces the members of an organization", { skip }, async () => {
+    const [army] = fixture.Organizations;
+    await seedDatabase(db, { ...fixture, Organizations: [{ ...army, Members: [{ CharacterId: "sabo", Current: false, Note: "former" }] }] });
+    const members = await db.selectFrom("organization_members").select(["character_id", "is_current"]).where("organization_id", "=", army.id).execute();
+    assert.deepEqual(members, [{ character_id: "sabo", is_current: false }]);
+    await seedDatabase(db, fixture); // back to the fixture for the other tests
+    assert.equal((await pgRepos.organizations.findById(army.id)).MemberCount, 2);
 });
 
 test("seed keeps the existing id when a chapter created by POST reappears in the document with another id", { skip }, async () => {

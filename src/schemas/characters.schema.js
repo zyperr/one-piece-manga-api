@@ -2,6 +2,7 @@ import Joi from "joi";
 import { paginationKeys } from "./pagination.schema.js";
 import { devilFruitId } from "./devilFruits.schema.js";
 import { arcId } from "./arcs.schema.js";
+import { organizationId } from "./organizations.schema.js";
 
 // id of a character: lowercase words joined by hyphens ("monkey-d-luffy")
 export const characterId = () => Joi.string().trim().lowercase().pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/)
@@ -19,6 +20,7 @@ export const characterListQuerySchema = Joi.object({
     fruit: devilFruitId(),
     fruitType: Joi.string().trim().insensitive().valid("Paramecia", "Zoan", "Logia", "Unknown"),
     arc: arcId(),
+    organization: organizationId(),
     saga: Joi.string().trim().min(1),
     minBounty: Joi.number().integer().min(0),
     maxBounty: Joi.number().integer().min(0),
@@ -32,6 +34,9 @@ export const characterListQuerySchema = Joi.object({
 
 // Query of GET /api/v1/arcs/:id/characters
 export const arcCharactersQuerySchema = Joi.object({ ...paginationKeys, sort: characterSortKey() });
+
+// Query of GET /api/v1/organizations/:id/members: current=true only the current members, current=false only the former ones
+export const organizationMembersQuerySchema = Joi.object({ ...paginationKeys, sort: characterSortKey(), current: Joi.boolean() });
 
 // Path of GET /api/v1/characters/:id
 export const characterParamsSchema = Joi.object({ id: characterId().required() });

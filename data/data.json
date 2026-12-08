@@ -47573,5 +47573,7678 @@
       "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693779/one-piece-manga-api/devil-fruits/zushi-zushi-no-mi.webp",
       "Forms": []
     }
+  ],
+  "Organizations": [
+    {
+      "id": "a-o-pirates",
+      "Name": "A O Pirates",
+      "Kind": "crew",
+      "JapaneseName": "A・O海賊団",
+      "RomanizedName": "Ā Ō Kaizokudan",
+      "EnglishName": "A.O. Pirates",
+      "DebutChapter": 551,
+      "DebutEpisode": 460,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "A O",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "acumate-pirates",
+      "Name": "Acumate Pirates",
+      "Kind": "crew",
+      "JapaneseName": "アクメイト海賊団",
+      "RomanizedName": "Akumeito Kaizokudan",
+      "EnglishName": "Akumate Pirates",
+      "DebutChapter": 497,
+      "DebutEpisode": 391,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 60000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Devil Dias",
+          "CharacterId": "devil-dias",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "devil-dias",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "alvida-pirates",
+      "Name": "Alvida Pirates",
+      "Kind": "crew",
+      "JapaneseName": "アルビダ海賊団",
+      "RomanizedName": "Arubida Kaizokudan",
+      "EnglishName": "Alvida Pirates",
+      "DebutChapter": 2,
+      "DebutEpisode": 1,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 5000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Miss Love Duck"
+      ],
+      "Leaders": [
+        {
+          "Name": "Alvida",
+          "CharacterId": "alvida",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "alvida",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "koby",
+          "Current": false,
+          "Note": "defected"
+        }
+      ]
+    },
+    {
+      "id": "amatsuki-family",
+      "Name": "Amatsuki Family",
+      "Kind": "organization",
+      "JapaneseName": "天月家",
+      "RomanizedName": "Amatsuki-ke",
+      "EnglishName": "Amatsuki Clan",
+      "DebutChapter": 919,
+      "DebutEpisode": 909,
+      "Status": "Unknown",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Wano Country",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Kouzuki Family",
+          "OrganizationId": "kouzuki-family",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "kouzuki-toki",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ammo-knights",
+      "Name": "Ammo Knights",
+      "Kind": "organization",
+      "JapaneseName": "アンモナイツ",
+      "RomanizedName": "Anmo Naitsu",
+      "EnglishName": "Ammo-Knights",
+      "DebutChapter": 609,
+      "DebutEpisode": 528,
+      "Status": "Active",
+      "Occupation": "Guards",
+      "Residency": "Fish-Man Island",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Neptune Family",
+          "OrganizationId": "neptune-family",
+          "Current": true
+        },
+        {
+          "Name": "Ryugu Kingdom",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "arlong-pirates",
+      "Name": "Arlong Pirates",
+      "Kind": "crew",
+      "JapaneseName": "アーロン一味",
+      "RomanizedName": "Āron Ichimi",
+      "EnglishName": "Arlong's Pirates",
+      "DebutChapter": 69,
+      "DebutEpisode": 31,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 42500000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Shark Superb"
+      ],
+      "Leaders": [
+        {
+          "Name": "Arlong",
+          "CharacterId": "arlong",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "arlong",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "chew",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kuroobi",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "hatchan",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "nami",
+          "Current": false,
+          "Note": "defected"
+        }
+      ]
+    },
+    {
+      "id": "baroque-works",
+      "Name": "Baroque Works",
+      "Kind": "organization",
+      "JapaneseName": "バロックワークス",
+      "RomanizedName": "Barokku Wākusu",
+      "EnglishName": "Baroque Works",
+      "DebutChapter": 103,
+      "DebutEpisode": 62,
+      "Status": "Disbanded",
+      "Occupation": "Underworld bounty hunters",
+      "Residency": null,
+      "TotalBounty": 389700000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Mr. 0",
+          "CharacterId": null,
+          "Role": "President",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "babe",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "bentham",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "crocodile",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "daz-bonez",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "drophy",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "galdino",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "gem",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "lassoo",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "marianne",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "mikita",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "nico-robin",
+          "Current": false,
+          "Note": "defected"
+        },
+        {
+          "CharacterId": "zala",
+          "Current": false,
+          "Note": "Former"
+        }
+      ]
+    },
+    {
+      "id": "barrels-pirates",
+      "Name": "Barrels Pirates",
+      "Kind": "crew",
+      "JapaneseName": "バレルズ海賊団",
+      "RomanizedName": "Bareruzu Kaizokudan",
+      "EnglishName": "Barrels Pirates",
+      "DebutChapter": 765,
+      "DebutEpisode": 704,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Diez Barrels",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "x-drake",
+          "Current": false,
+          "Note": "defected"
+        }
+      ]
+    },
+    {
+      "id": "barto-club",
+      "Name": "Barto Club",
+      "Kind": "crew",
+      "JapaneseName": "バルトクラブ",
+      "RomanizedName": "Baruto Kurabu",
+      "EnglishName": "Barto Club",
+      "DebutChapter": 705,
+      "DebutEpisode": 634,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 267000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Going Luffy-senpai (Destroyed) †"
+      ],
+      "Leaders": [
+        {
+          "Name": "Bartolomeo",
+          "CharacterId": "bartolomeo",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "bartolomeo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "gambia",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bavette-family",
+      "Name": "Bavette Family",
+      "Kind": "organization",
+      "JapaneseName": "バベット家",
+      "RomanizedName": "Babetto-ke",
+      "EnglishName": "Bavette Family",
+      "DebutChapter": 1160,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "bazooka-unit",
+      "Name": "Bazooka Unit",
+      "Kind": "organization",
+      "JapaneseName": "監獄弾バズーカ部隊",
+      "RomanizedName": "Kangokudan Bazūka Butai",
+      "EnglishName": "Prison Bazooka Troops",
+      "DebutChapter": 543,
+      "DebutEpisode": 445,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "beasts-pirates",
+      "Name": "Beasts Pirates",
+      "Kind": "crew",
+      "JapaneseName": "百獣海賊団",
+      "RomanizedName": "Hyakujū Kaizokudan",
+      "EnglishName": "Animal Kingdom Pirates",
+      "DebutChapter": 595,
+      "DebutEpisode": 513,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 11179100000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Kaidou",
+          "CharacterId": "kaidou",
+          "Role": "Governor-General",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "basil-hawkins",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "black-maria",
+          "Current": true,
+          "Note": "Tobiroppo"
+        },
+        {
+          "CharacterId": "jack",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kaidou",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "king",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "queen",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sarahebi",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sasaki",
+          "Current": true,
+          "Note": "Tobiroppo"
+        },
+        {
+          "CharacterId": "who-s-who",
+          "Current": true,
+          "Note": "Tobiroppo"
+        },
+        {
+          "CharacterId": "kurozumi-kanjuro",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kurozumi-orochi",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "page-one",
+          "Current": false,
+          "Note": "Tobiroppo; former"
+        },
+        {
+          "CharacterId": "scratchmen-apoo",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "ulti",
+          "Current": false,
+          "Note": "Tobiroppo; former"
+        },
+        {
+          "CharacterId": "x-drake",
+          "Current": false,
+          "Note": "Tobiroppo, former"
+        },
+        {
+          "CharacterId": "yamato",
+          "Current": false,
+          "Note": "defected"
+        }
+      ]
+    },
+    {
+      "id": "beautiful-pirates",
+      "Name": "Beautiful Pirates",
+      "Kind": "crew",
+      "JapaneseName": "美しき海賊団",
+      "RomanizedName": "Utsukushiki Kaizoku-dan",
+      "EnglishName": "Beautiful Pirates",
+      "DebutChapter": 704,
+      "DebutEpisode": 633,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 397000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Sleeping White Horse of the Forest"
+      ],
+      "Leaders": [
+        {
+          "Name": "Cavendish",
+          "CharacterId": "cavendish",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "cavendish",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "suleiman",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bellamy-pirates",
+      "Name": "Bellamy Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ベラミー海賊団",
+      "RomanizedName": "Beramī Kaizokudan",
+      "EnglishName": "Bellamy Pirates",
+      "DebutChapter": 222,
+      "DebutEpisode": 146,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 93000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "New Witch's Tongue"
+      ],
+      "Leaders": [
+        {
+          "Name": "Bellamy",
+          "CharacterId": "bellamy",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "sarquiss",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "bellamy",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "big-helmet-pirates",
+      "Name": "Big Helmet Pirates",
+      "Kind": "crew",
+      "JapaneseName": "大カブト海賊団",
+      "RomanizedName": "Ō Kabuto Kaizokudan",
+      "EnglishName": "Big Helmet Pirate Gang",
+      "DebutChapter": 323,
+      "DebutEpisode": 230,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 36000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Mikazuki",
+          "CharacterId": "mikazuki",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "mikazuki",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "big-mom-pirates",
+      "Name": "Big Mom Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ビッグ・マム海賊団",
+      "RomanizedName": "Biggu Mamu Kaizokudan",
+      "EnglishName": "Big Mom Pirates",
+      "DebutChapter": 651,
+      "DebutEpisode": 570,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 10121500000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Queen Mama Chanter"
+      ],
+      "Leaders": [
+        {
+          "Name": "Charlotte Linlin",
+          "CharacterId": "charlotte-linlin",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "bobbin",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-amande",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-br-l-e",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-cracker",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-daifuku",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-galette",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-katakuri",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-linlin",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-mont-d-or",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-newshi",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-opera",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-oven",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-perospero",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-pudding",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-smoothie",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-snack",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "pekoms",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "streusen",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "tamago",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "capone-bege",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "black-cat-pirates",
+      "Name": "Black Cat Pirates",
+      "Kind": "crew",
+      "JapaneseName": "クロネコ海賊団",
+      "RomanizedName": "Kuroneko Kaizokudan",
+      "EnglishName": "Black Cat Pirates",
+      "DebutChapter": 25,
+      "DebutEpisode": 10,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 7000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Bezan Black"
+      ],
+      "Leaders": [
+        {
+          "Name": "Kuro",
+          "CharacterId": "kuro",
+          "Role": "Captain",
+          "Current": false
+        },
+        {
+          "Name": "Jango",
+          "CharacterId": "jango",
+          "Role": "Captain",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "buchi",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kuro",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sham",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "jango",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "blackbeard-pirates",
+      "Name": "Blackbeard Pirates",
+      "Kind": "crew",
+      "JapaneseName": "黒ひげ海賊団",
+      "RomanizedName": "Kurohige Kaizokudan",
+      "EnglishName": "Black Beard Pirates",
+      "DebutChapter": 234,
+      "DebutEpisode": 151,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 4194200000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Saber of Xebec"
+      ],
+      "Leaders": [
+        {
+          "Name": "Marshall D. Teach",
+          "CharacterId": "marshall-d-teach",
+          "Role": "Admiral",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "avalo-pizarro",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "catarina-devon",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "doc-q",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "jesus-burgess",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kuzan",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "laffitte",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "marshall-d-teach",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "peachbeard",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sanjuan-wolf",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "shiryu",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "stronger",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "van-augur",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "vasco-shot",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bliking-pirates",
+      "Name": "Bliking Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ブリキング海賊団",
+      "RomanizedName": "Burikingu Kaizokudan",
+      "EnglishName": "Tin Tyrant Pirates",
+      "DebutChapter": 131,
+      "DebutEpisode": 79,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Bliking"
+      ],
+      "Leaders": [
+        {
+          "Name": "Wapol",
+          "CharacterId": "wapol",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "wapol",
+          "Current": false,
+          "Note": "disbanded"
+        }
+      ]
+    },
+    {
+      "id": "bluejam-pirates",
+      "Name": "Bluejam Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ブルージャム海賊団",
+      "RomanizedName": "Burūjamu Kaizoku-dan",
+      "EnglishName": "Bluejam Pirates",
+      "DebutChapter": 583,
+      "DebutEpisode": 494,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 17700000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Blood Batako"
+      ],
+      "Leaders": [
+        {
+          "Name": "Bluejam",
+          "CharacterId": "bluejam",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "bluejam",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "porchemy",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bonney-pirates",
+      "Name": "Bonney Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ボニー海賊団",
+      "RomanizedName": "Bonī Kaizokudan",
+      "EnglishName": "Bonney Pirates",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 320000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Jewelry Margherita"
+      ],
+      "Leaders": [
+        {
+          "Name": "Jewelry Bonney",
+          "CharacterId": "jewelry-bonney",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "jewelry-bonney",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "bounty-hunter",
+      "Name": "Bounty Hunter",
+      "Kind": "organization",
+      "JapaneseName": "賞金稼ぎ",
+      "RomanizedName": "Shōkin Kasegi",
+      "EnglishName": "Bounty Hunter",
+      "DebutChapter": 3,
+      "DebutEpisode": 1,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "bourgeois-pirates",
+      "Name": "Bourgeois Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ブルジョワ海賊団",
+      "RomanizedName": "Burujowa Kaizoku-dan",
+      "EnglishName": "Bourgeois Pirates",
+      "DebutChapter": 1079,
+      "DebutEpisode": 1112,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Pururu",
+          "CharacterId": null,
+          "Role": "Princess",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "brownbeard-pirates",
+      "Name": "Brownbeard Pirates",
+      "Kind": "crew",
+      "JapaneseName": "茶ひげ海賊団",
+      "RomanizedName": "Chahige Kaizokudan",
+      "EnglishName": "Brownbeard Pirates",
+      "DebutChapter": 581,
+      "DebutEpisode": 490,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 80060000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Charles Martel"
+      ],
+      "Leaders": [
+        {
+          "Name": "Chadros Higelyges",
+          "CharacterId": "chadros-higelyges",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "chadros-higelyges",
+          "Current": false,
+          "Note": "disbanded"
+        }
+      ]
+    },
+    {
+      "id": "buggy-and-alvida-alliance",
+      "Name": "Buggy and Alvida Alliance",
+      "Kind": "crew",
+      "JapaneseName": "バギー&アルビダ連合",
+      "RomanizedName": "Bagī ando Arubida Rengō",
+      "EnglishName": "Buggy and Alvida Alliance",
+      "DebutChapter": 54,
+      "DebutEpisode": 46,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Big Top"
+      ],
+      "Leaders": [
+        {
+          "Name": "Buggy",
+          "CharacterId": "buggy",
+          "Role": "Captain",
+          "Current": true
+        },
+        {
+          "Name": "Alvida",
+          "CharacterId": "alvida",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "alvida",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "buggy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "galdino",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "buggy-pirates",
+      "Name": "Buggy Pirates",
+      "Kind": "crew",
+      "JapaneseName": "バギー海賊団",
+      "RomanizedName": "Bagī Kaizokudan",
+      "EnglishName": "Buggy's Band of Pirates",
+      "DebutChapter": 8,
+      "DebutEpisode": 4,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 3320000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Big Top"
+      ],
+      "Leaders": [
+        {
+          "Name": "Buggy",
+          "CharacterId": "buggy",
+          "Role": "Captain",
+          "Current": true
+        },
+        {
+          "Name": "Alvida",
+          "CharacterId": "alvida",
+          "Role": "Captain",
+          "Current": false
+        },
+        {
+          "Name": "Richie",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "alvida",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "buggy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "galdino",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kinoko",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "buggy-s-delivery",
+      "Name": "Buggy's Delivery",
+      "Kind": "organization",
+      "JapaneseName": "バギーズ デリバリー",
+      "RomanizedName": "Bagīzu Deribarī",
+      "EnglishName": "Buggy's Delivery",
+      "DebutChapter": 706,
+      "DebutEpisode": 639,
+      "Status": "Disbanded",
+      "Occupation": "Mercenaries",
+      "Residency": null,
+      "TotalBounty": 44000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Buggy",
+          "CharacterId": "buggy",
+          "Role": "President",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Seven Warlords of the Sea",
+          "OrganizationId": "seven-warlords-of-the-sea",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "puggy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "alvida",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "buggy",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "galdino",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "candy-pirates",
+      "Name": "Candy Pirates",
+      "Kind": "crew",
+      "JapaneseName": "キャンディ海賊団",
+      "RomanizedName": "Kyandi Kaizokudan",
+      "EnglishName": "Candy Pirates",
+      "DebutChapter": 510,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Candy",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "caribou-pirates",
+      "Name": "Caribou Pirates",
+      "Kind": "crew",
+      "JapaneseName": "カリブー海賊団",
+      "RomanizedName": "Karibū Kaizokudan",
+      "EnglishName": "Caribou Pirates",
+      "DebutChapter": 600,
+      "DebutEpisode": 519,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 400000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Small rowboat",
+        "Newly built unnamed ship (destroyed)",
+        "Numabou (destroyed)"
+      ],
+      "Leaders": [
+        {
+          "Name": "Caribou and Coribou",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "caribou",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "coribou",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "cefran-zaibatsu",
+      "Name": "Cefran Zaibatsu",
+      "Kind": "organization",
+      "JapaneseName": "スフラン財閥",
+      "RomanizedName": "Sufuran Zaibatsu",
+      "EnglishName": "Cefran Zaibatsu",
+      "DebutChapter": 1184,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "centaur-patrol-unit",
+      "Name": "Centaur Patrol Unit",
+      "Kind": "organization",
+      "JapaneseName": "ケンタウロス巡回（パトロール）部隊",
+      "RomanizedName": "Kentaurosu Patorōru Butai",
+      "EnglishName": "Centaur Patrol Unit",
+      "DebutChapter": 658,
+      "DebutEpisode": 581,
+      "Status": "Disbanded",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Brownbeard",
+          "CharacterId": null,
+          "Role": "Leader",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "charlotte-family",
+      "Name": "Charlotte Family",
+      "Kind": "organization",
+      "JapaneseName": "シャーロット家",
+      "RomanizedName": "Shārotto-ke",
+      "EnglishName": "Charlotte Family",
+      "DebutChapter": 476,
+      "DebutEpisode": 370,
+      "Status": "Active",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Charlotte Linlin",
+          "CharacterId": "charlotte-linlin",
+          "Role": "Matriarch",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "charlotte-amande",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-br-l-e",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-cracker",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-daifuku",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-galette",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-katakuri",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-linlin",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-lola",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-mont-d-or",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-newshi",
+          "Current": true,
+          "Note": "Charlotte Decuplets"
+        },
+        {
+          "CharacterId": "charlotte-opera",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-oven",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-perospero",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-pudding",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-smoothie",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-snack",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "chinjao-family",
+      "Name": "Chinjao Family",
+      "Kind": "organization",
+      "JapaneseName": "チンジャオファミリー",
+      "RomanizedName": "Chinjao Famirī",
+      "EnglishName": "Qing Jiao Family",
+      "DebutChapter": 704,
+      "DebutEpisode": 633,
+      "Status": "Active",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Chinjao",
+          "CharacterId": "chinjao",
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "baby-5",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "chinjao",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sai",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "cipher-pol",
+      "Name": "Cipher Pol",
+      "Kind": "organization",
+      "JapaneseName": "サイファーポール",
+      "RomanizedName": "Saifā Pōru",
+      "EnglishName": "Cipher Pol",
+      "DebutChapter": 323,
+      "DebutEpisode": 230,
+      "Status": null,
+      "Occupation": "Worldwide Investigation Services",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "coffee-monkeys",
+      "Name": "Coffee Monkeys",
+      "Kind": "organization",
+      "JapaneseName": "コーヒーモンキーズ",
+      "RomanizedName": "Kōhī Monkīzu",
+      "EnglishName": "Coffee Monkeys",
+      "DebutChapter": 501,
+      "DebutEpisode": 395,
+      "Status": null,
+      "Occupation": "Kidnappers",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "cook-pirates",
+      "Name": "Cook Pirates",
+      "Kind": "crew",
+      "JapaneseName": "クック海賊団",
+      "RomanizedName": "Kukku Kaizokudan",
+      "EnglishName": "Cook Pirates",
+      "DebutChapter": 56,
+      "DebutEpisode": 26,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Cooking George"
+      ],
+      "Leaders": [
+        {
+          "Name": "Zeff",
+          "CharacterId": "zeff",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "zeff",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "cp0",
+      "Name": "CP0",
+      "Kind": "organization",
+      "JapaneseName": "CP0（シーピーゼロ）",
+      "RomanizedName": "Shī-Pī-Zero",
+      "EnglishName": "CP-0",
+      "DebutChapter": 705,
+      "DebutEpisode": 635,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Spandam",
+          "CharacterId": null,
+          "Role": "Chief",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "blueno",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "jabra",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kaku",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kalifa",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "rob-lucci",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "stussy",
+          "Current": false,
+          "Note": "undercover, former"
+        }
+      ]
+    },
+    {
+      "id": "cp5",
+      "Name": "CP5",
+      "Kind": "organization",
+      "JapaneseName": "CP5（シーピーファイブ）",
+      "RomanizedName": "Shī Pī Faibu",
+      "EnglishName": "CP5",
+      "DebutChapter": 355,
+      "DebutEpisode": 249,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Spandam",
+          "CharacterId": null,
+          "Role": "Chief",
+          "Current": false
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "cp8",
+      "Name": "CP8",
+      "Kind": "organization",
+      "JapaneseName": "CP8（シーピー八）",
+      "RomanizedName": "Shī pī Haci",
+      "EnglishName": "CP8",
+      "DebutChapter": 1076,
+      "DebutEpisode": 1108,
+      "Status": null,
+      "Occupation": "Cipher Pol",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "cp9",
+      "Name": "CP9",
+      "Kind": "organization",
+      "JapaneseName": "CP9（シーピーナイン）",
+      "RomanizedName": "Shī-Pī-Nain",
+      "EnglishName": "CP9",
+      "DebutChapter": 325,
+      "DebutEpisode": 230,
+      "Status": null,
+      "Occupation": "World Government Secret Assassins",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Spandine",
+          "CharacterId": null,
+          "Role": "Chief",
+          "Current": false
+        },
+        {
+          "Name": "Spandam",
+          "CharacterId": null,
+          "Role": "Chief",
+          "Current": false
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "blueno",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "jabra",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kaku",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kalifa",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "rob-lucci",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "who-s-who",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "cross-guild",
+      "Name": "Cross Guild",
+      "Kind": "organization",
+      "JapaneseName": "クロス・ギルド",
+      "RomanizedName": "Kurosu Girudo",
+      "EnglishName": "Cross Guild",
+      "DebutChapter": 1056,
+      "DebutEpisode": 1083,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 8848000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Big Top Blaster"
+      ],
+      "Leaders": [
+        {
+          "Name": "Buggy",
+          "CharacterId": "buggy",
+          "Role": "Leader(s)",
+          "Current": true
+        },
+        {
+          "Name": "Crocodile & Dracule Mihawk",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "alvida",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "buggy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "crocodile",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "daz-bonez",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "dracule-mihawk",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "galdino",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "dadan-family",
+      "Name": "Dadan Family",
+      "Kind": "organization",
+      "JapaneseName": "ダダン一家",
+      "RomanizedName": "Dadan Ikka",
+      "EnglishName": "Dadan Family",
+      "DebutChapter": 582,
+      "DebutEpisode": 493,
+      "Status": "Active",
+      "Occupation": "Bandits",
+      "Residency": "Mt. Colubo",
+      "TotalBounty": 7800000,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Curly Dadan",
+          "CharacterId": "curly-dadan",
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "curly-dadan",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "monkey-d-luffy",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "portgas-d-ace",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "sabo",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "davy-family",
+      "Name": "Davy Family",
+      "Kind": "organization",
+      "JapaneseName": "デービー一族",
+      "RomanizedName": "Dēbī Ichizoku",
+      "EnglishName": "Davy Clan",
+      "DebutChapter": 223,
+      "DebutEpisode": 146,
+      "Status": "Extant",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "God Valley",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "divine-soldiers",
+      "Name": "Divine Soldiers",
+      "Kind": "organization",
+      "JapaneseName": "神兵",
+      "RomanizedName": "Shinpei",
+      "EnglishName": "Divine Warriors ,",
+      "DebutChapter": 241,
+      "DebutEpisode": 155,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Yama",
+          "CharacterId": null,
+          "Role": "Leader",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "divine-squad",
+      "Name": "Divine Squad",
+      "Kind": "organization",
+      "JapaneseName": "神隊",
+      "RomanizedName": "Shintai",
+      "EnglishName": "Divine Squad",
+      "DebutChapter": 241,
+      "DebutEpisode": 155,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Gan Fall",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "God's Army",
+          "OrganizationId": "god-s-army",
+          "Current": false
+        },
+        {
+          "Name": "God of Skypiea",
+          "OrganizationId": null,
+          "Current": false
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "donquixote-pirates",
+      "Name": "Donquixote Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ドンキホーテ海賊団",
+      "RomanizedName": "Donkihōte Kaizoku-dan",
+      "EnglishName": "Don Quixote Pirates",
+      "DebutChapter": 233,
+      "DebutEpisode": 151,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 813000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Numancia Flamingo"
+      ],
+      "Leaders": [
+        {
+          "Name": "Donquixote Doflamingo",
+          "CharacterId": "donquixote-doflamingo",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "buffalo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "dellinger",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "diamante",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "donquixote-doflamingo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "donquixote-rosinante",
+          "Current": true,
+          "Note": "undercover"
+        },
+        {
+          "CharacterId": "giolla",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "gladius",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "lao-g",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "machvise",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "monet",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "pica",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "senor-pink",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sugar",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "trebol",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "baby-5",
+          "Current": false,
+          "Note": "defected"
+        },
+        {
+          "CharacterId": "bellamy",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "caesar-clown",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "trafalgar-d-water-law",
+          "Current": false,
+          "Note": "defected"
+        },
+        {
+          "CharacterId": "viola",
+          "Current": false,
+          "Note": "defected"
+        }
+      ]
+    },
+    {
+      "id": "drake-pirates",
+      "Name": "Drake Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ドレーク海賊団",
+      "RomanizedName": "Dorēku Kaizokudan",
+      "EnglishName": "Drake Pirates",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 222000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Liberal Hind"
+      ],
+      "Leaders": [
+        {
+          "Name": "X Drake",
+          "CharacterId": "x-drake",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "x-drake",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "endurance-curry-pirates",
+      "Name": "Endurance Curry Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ふんばりカレー海賊団",
+      "RomanizedName": "Funbari Karē Kaizoku-dan",
+      "EnglishName": "Funbari Curry Pirates",
+      "DebutChapter": 1122,
+      "DebutEpisode": 1153,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Hippie",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "eraser-pirates",
+      "Name": "Eraser Pirates",
+      "Kind": "crew",
+      "JapaneseName": "イレイザー海賊団",
+      "RomanizedName": "Ireizā Kaizokudan",
+      "EnglishName": "N/A",
+      "DebutChapter": 237,
+      "DebutEpisode": 153,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "fake-straw-hat-crew",
+      "Name": "Fake Straw Hat Crew",
+      "Kind": "crew",
+      "JapaneseName": "ニセ麦わらの一味",
+      "RomanizedName": "Nise Mugiwara no Ichimi",
+      "EnglishName": "Fake Straw Hats",
+      "DebutChapter": 598,
+      "DebutEpisode": 517,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 26000000,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Demalo Black",
+          "CharacterId": "demalo-black",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "demalo-black",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "lip-doughty",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "albion",
+          "Current": false,
+          "Note": "Former"
+        },
+        {
+          "CharacterId": "caribou",
+          "Current": false,
+          "Note": "former, temporary"
+        },
+        {
+          "CharacterId": "coribou",
+          "Current": false,
+          "Note": "former, temporary"
+        }
+      ]
+    },
+    {
+      "id": "fallen-monk-pirates",
+      "Name": "Fallen Monk Pirates",
+      "Kind": "crew",
+      "JapaneseName": "破戒僧海賊団",
+      "RomanizedName": "Hakaisō Kaizokudan",
+      "EnglishName": "Fallen Monk Pirates",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 108000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Hanjomaru"
+      ],
+      "Leaders": [
+        {
+          "Name": "Urouge",
+          "CharacterId": "urouge",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "urouge",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "fanged-toad-pirates",
+      "Name": "Fanged Toad Pirates",
+      "Kind": "crew",
+      "JapaneseName": "キバガエル海賊団",
+      "RomanizedName": "Kiba Gaeru Kaizokudan",
+      "EnglishName": "Fang Frog Pirates",
+      "DebutChapter": 304,
+      "DebutEpisode": 207,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Kibagaeru",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "figarland-family",
+      "Name": "Figarland Family",
+      "Kind": "organization",
+      "JapaneseName": "フィガーランド家",
+      "RomanizedName": "Figārando-ke",
+      "EnglishName": "Figarland Family",
+      "DebutChapter": 1086,
+      "DebutEpisode": 1120,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "fire-tank-pirates",
+      "Name": "Fire Tank Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ファイアタンク海賊団",
+      "RomanizedName": "Faia Tanku Kaizokudan",
+      "EnglishName": "Firetank Pirates",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 535000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Nostra Castello (Destroyed) †",
+        "Tarte 25 (Former) ‡",
+        "Unnamed Ship"
+      ],
+      "Leaders": [
+        {
+          "Name": "Capone Bege",
+          "CharacterId": "capone-bege",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "capone-bege",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "gotti",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "vito",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "first-twenty",
+      "Name": "First Twenty",
+      "Kind": "organization",
+      "JapaneseName": "最初の20人",
+      "RomanizedName": "Saisho no Nijū-nin",
+      "EnglishName": "First 20",
+      "DebutChapter": 497,
+      "DebutEpisode": 391,
+      "Status": "Disbanded",
+      "Occupation": "Royals",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "nerona-imu",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "fischer-s-pirates",
+      "Name": "Fischer's Pirates",
+      "Kind": "crew",
+      "JapaneseName": "フィッシャーズ海賊団",
+      "RomanizedName": "Fisshāzu Kaizokudan",
+      "EnglishName": "N/A",
+      "DebutChapter": 2,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 1054790001,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Thousand Gorry"
+      ],
+      "Leaders": [
+        {
+          "Name": "Silk Road",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "lip-shark",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "five-elders",
+      "Name": "Five Elders",
+      "Kind": "organization",
+      "JapaneseName": "五老星",
+      "RomanizedName": "Gorōsei",
+      "EnglishName": "Five Elders",
+      "DebutChapter": 233,
+      "DebutEpisode": 151,
+      "Status": null,
+      "Occupation": "Highest Authorities of the World Government (Publicly); World Nobles",
+      "Residency": "Mary Geoise (Pangaea Castle)",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "five-families-of-the-west",
+      "Name": "Five Families of the West",
+      "Kind": "organization",
+      "JapaneseName": "西の五大ファミリー",
+      "RomanizedName": "Nishi no Go-dai Famirī",
+      "EnglishName": "Five Families of the West",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": "Mafia Organizations",
+      "Residency": "West Blue",
+      "TotalBounty": 300000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Underworld",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "flying-pirates",
+      "Name": "Flying Pirates",
+      "Kind": "crew",
+      "JapaneseName": "フライング海賊団",
+      "RomanizedName": "Furaingu Kaizokudan",
+      "EnglishName": "Flying Pirates",
+      "DebutChapter": 606,
+      "DebutEpisode": 525,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Flying Dutchman"
+      ],
+      "Leaders": [
+        {
+          "Name": "Vander Decken IX",
+          "CharacterId": "vander-decken-ix",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "vander-decken-ix",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "four-emperors",
+      "Name": "Four Emperors",
+      "Kind": "organization",
+      "JapaneseName": "四皇",
+      "RomanizedName": "Yonkō",
+      "EnglishName": "Four Emperors",
+      "DebutChapter": 96,
+      "DebutEpisode": 45,
+      "Status": null,
+      "Occupation": "Pirate Captains",
+      "Residency": null,
+      "TotalBounty": 14233900000,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Three Great Powers",
+          "OrganizationId": "three-great-powers",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "buggy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "edward-newgate",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "marshall-d-teach",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "monkey-d-luffy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "shanks",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-linlin",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kaidou",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "foxy-pirates",
+      "Name": "Foxy Pirates",
+      "Kind": "crew",
+      "JapaneseName": "フォクシー海賊団",
+      "RomanizedName": "Fokushī Kaizokudan",
+      "EnglishName": "Foxy Pirates",
+      "DebutChapter": 304,
+      "DebutEpisode": 207,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 24000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Sexy Foxy (formerly)"
+      ],
+      "Leaders": [
+        {
+          "Name": "Foxy",
+          "CharacterId": "foxy",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "foxy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "tony-tony-chopper",
+          "Current": false,
+          "Note": "former, temporary"
+        }
+      ]
+    },
+    {
+      "id": "franky-family",
+      "Name": "Franky Family",
+      "Kind": "organization",
+      "JapaneseName": "フランキー一家",
+      "RomanizedName": "Furankī Ikka",
+      "EnglishName": "Franky Family",
+      "DebutChapter": 324,
+      "DebutEpisode": 230,
+      "Status": "Unknown",
+      "Occupation": "Bounty Hunters; Shipwrights",
+      "Residency": "Franky House",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Franky",
+          "CharacterId": "franky",
+          "Role": "Leader(s)",
+          "Current": false
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Water 7",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "franky",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "freedom-fighters",
+      "Name": "Freedom Fighters",
+      "Kind": "organization",
+      "JapaneseName": "自勇軍",
+      "RomanizedName": "Jiyū-gun",
+      "EnglishName": "Freedom Fighters",
+      "DebutChapter": 1066,
+      "DebutEpisode": 1097,
+      "Status": "Disbanded",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "bartholomew-kuma",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "emporio-ivankov",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "ginny",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "monkey-d-dragon",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "fugetsu-family",
+      "Name": "Fugetsu Family",
+      "Kind": "organization",
+      "JapaneseName": "風月家",
+      "RomanizedName": "Fūgetsu-ke",
+      "EnglishName": "Fugetsu Clan",
+      "DebutChapter": 1024,
+      "DebutEpisode": 1048,
+      "Status": "Unknown",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Wano Country",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Kouzuki Family",
+          "OrganizationId": "kouzuki-family",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "galleila",
+      "Name": "Galleila",
+      "Kind": "organization",
+      "JapaneseName": "大槌戦団（ガレイラ）",
+      "RomanizedName": "Gareira",
+      "EnglishName": "Galleila Band",
+      "DebutChapter": 1154,
+      "DebutEpisode": null,
+      "Status": "Disbanded",
+      "Occupation": "Warrior group of shipwrights",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Douzan",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Elbaph",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Joy Boy",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "galley-la-company",
+      "Name": "Galley-La Company",
+      "Kind": "organization",
+      "JapaneseName": "ガレーラカンパニー",
+      "RomanizedName": "Garēra Kanpanī",
+      "EnglishName": "Galley-La Company",
+      "DebutChapter": 323,
+      "DebutEpisode": 230,
+      "Status": null,
+      "Occupation": "Company of Shipwrights",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Iceburg",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Water 7",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "kaku",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kalifa",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "rob-lucci",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "gally-pirates",
+      "Name": "Gally Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ギャリー海賊団",
+      "RomanizedName": "Gyarī Kaizokudan",
+      "EnglishName": "Gary Pirates",
+      "DebutChapter": 902,
+      "DebutEpisode": 887,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 5000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Gally",
+          "CharacterId": "gally",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "gally",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "gecko-pirates",
+      "Name": "Gecko Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ゲッコー海賊団",
+      "RomanizedName": "Gekkō Kaizokudan",
+      "EnglishName": "Gecko Pirates",
+      "DebutChapter": 969,
+      "DebutEpisode": 971,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Gecko Moria",
+          "CharacterId": "gecko-moria",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "gecko-moria",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "germ-pirates",
+      "Name": "Germ Pirates",
+      "Kind": "crew",
+      "JapaneseName": "バイキン海賊団",
+      "RomanizedName": "Baikin Kaizokudan",
+      "EnglishName": "Germ Pirates",
+      "DebutChapter": 963,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Sukare Tainen",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "germa-66",
+      "Name": "Germa 66",
+      "Kind": "organization",
+      "JapaneseName": "ジェルマ66（ダブルシックス）",
+      "RomanizedName": "Jeruma Daburu Shikkusu",
+      "EnglishName": "Germa 66",
+      "DebutChapter": 825,
+      "DebutEpisode": 783,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Vinsmoke Judge",
+          "CharacterId": null,
+          "Role": "Leader",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Vinsmoke Family, Germa Kingdom",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "giant-squad",
+      "Name": "Giant Squad",
+      "Kind": "organization",
+      "JapaneseName": "巨人部隊",
+      "RomanizedName": "Kyojin Butai",
+      "EnglishName": "Giant Team",
+      "DebutChapter": 550,
+      "DebutEpisode": 459,
+      "Status": null,
+      "Occupation": "Marines soldiers unit",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Marines",
+          "OrganizationId": "marines",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "giant-warrior-pirates",
+      "Name": "Giant Warrior Pirates",
+      "Kind": "crew",
+      "JapaneseName": "巨兵海賊団",
+      "RomanizedName": "Kyo Hei Kaizoku-dan",
+      "EnglishName": "Giant Pirates",
+      "DebutChapter": 129,
+      "DebutEpisode": 78,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 3600000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Great Magni (original crew, former)",
+        "Great Eirik (Destroyed) †"
+      ],
+      "Leaders": [
+        {
+          "Name": "Jarul and Jorul",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": false
+        },
+        {
+          "Name": "Dorry and Brogy",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "brogy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "dorry",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "girls-ship",
+      "Name": "Girls Ship",
+      "Kind": "organization",
+      "JapaneseName": "ガールスシップ",
+      "RomanizedName": "Gārusu Shippu",
+      "EnglishName": "Girls Ship",
+      "DebutChapter": 834,
+      "DebutEpisode": 795,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "god-guardians",
+      "Name": "God Guardians",
+      "Kind": "organization",
+      "JapaneseName": "神の守護者（ゴッドガーディアンズ）",
+      "RomanizedName": "Goddo Gādianzu",
+      "EnglishName": "N/A",
+      "DebutChapter": 241,
+      "DebutEpisode": 155,
+      "Status": null,
+      "Occupation": "Law enforcers",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "McKinley",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Skypiea",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "God's Army",
+          "OrganizationId": "god-s-army",
+          "Current": false
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "god-s-army",
+      "Name": "God's Army",
+      "Kind": "organization",
+      "JapaneseName": "神の軍団",
+      "RomanizedName": "Kami no Gundan",
+      "EnglishName": "God's Army",
+      "DebutChapter": 241,
+      "DebutEpisode": 155,
+      "Status": "Disbanded",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Enel",
+          "CharacterId": "enel",
+          "Role": "Leader",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "enel",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "god-s-guards",
+      "Name": "God's Guards",
+      "Kind": "organization",
+      "JapaneseName": "神の護衛隊",
+      "RomanizedName": "Kami no Goei-tai",
+      "EnglishName": "Kami's Guardians",
+      "DebutChapter": 648,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": "Guards",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Skypiea",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "golden-lion-pirates",
+      "Name": "Golden Lion Pirates",
+      "Kind": "crew",
+      "JapaneseName": "金獅子海賊団",
+      "RomanizedName": "Kinjishi Kaizokudan",
+      "EnglishName": "Golden Lion Pirates",
+      "DebutChapter": 0,
+      "DebutEpisode": 425,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Island Ship"
+      ],
+      "Leaders": [
+        {
+          "Name": "Shiki",
+          "CharacterId": "shiki",
+          "Role": "Admiral",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "shiki",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "gorgon-sisters",
+      "Name": "Gorgon Sisters",
+      "Kind": "organization",
+      "JapaneseName": "ゴルゴン三姉妹",
+      "RomanizedName": "Gorugon San Shimai",
+      "EnglishName": "Gorgon Sisters",
+      "DebutChapter": 516,
+      "DebutEpisode": 409,
+      "Status": null,
+      "Occupation": "Pirates",
+      "Residency": "Amazon Lily",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Boa Hancock",
+          "CharacterId": "boa-hancock",
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Kuja Pirates",
+          "OrganizationId": "kuja-pirates",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "guardians",
+      "Name": "Guardians",
+      "Kind": "organization",
+      "JapaneseName": "侠客団 （ガーディアンズ）",
+      "RomanizedName": "Gādianzu",
+      "EnglishName": "Guardians",
+      "DebutChapter": 805,
+      "DebutEpisode": 754,
+      "Status": null,
+      "Occupation": "Guards; Military",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Nekomamushi ,",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": false
+        },
+        {
+          "Name": "Pedro",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": false
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Whale Forest",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "guilty-jury",
+      "Name": "Guilty Jury",
+      "Kind": "organization",
+      "JapaneseName": "有罪陪審員",
+      "RomanizedName": "Yūzai Baishin'in",
+      "EnglishName": "Guilt Jury",
+      "DebutChapter": 384,
+      "DebutEpisode": 271,
+      "Status": null,
+      "Occupation": "Jury members of the Enies Lobby court, Pirates (former)",
+      "Residency": "Enies Lobby",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Baskerville",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "gyro-pirates",
+      "Name": "Gyro Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ジャイロ海賊団",
+      "RomanizedName": "Jairo Kaizokudan",
+      "EnglishName": "Gyro Pirates",
+      "DebutChapter": 611,
+      "DebutEpisode": 530,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 73000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Gyro",
+          "CharacterId": "gyro",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "hailey-pirates",
+      "Name": "Hailey Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ヘイリー海賊団",
+      "RomanizedName": "Heirī Kaizoku-dan",
+      "EnglishName": null,
+      "DebutChapter": 3,
+      "DebutEpisode": null,
+      "Status": "Destroyed",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Hailey",
+          "CharacterId": "hailey",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "happo-navy",
+      "Name": "Happo Navy",
+      "Kind": "crew",
+      "JapaneseName": "八宝水軍",
+      "RomanizedName": "Happō Suigun",
+      "EnglishName": "Happosui Army",
+      "DebutChapter": 704,
+      "DebutEpisode": 633,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 752000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Happosai"
+      ],
+      "Leaders": [
+        {
+          "Name": "Sai, Chinjao",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "baby-5",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sai",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "chinjao",
+          "Current": false,
+          "Note": "retired"
+        }
+      ]
+    },
+    {
+      "id": "hawkins-pirates",
+      "Name": "Hawkins Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ホーキンス海賊団",
+      "RomanizedName": "Hōkinsu Kaizokudan",
+      "EnglishName": "Hawkins Pirates",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 320000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Grudge Dolph"
+      ],
+      "Leaders": [
+        {
+          "Name": "Basil Hawkins",
+          "CharacterId": "basil-hawkins",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "basil-hawkins",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "heart-pirates",
+      "Name": "Heart Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ハートの海賊団",
+      "RomanizedName": "Hāto no Kaizokudan",
+      "EnglishName": "Heart Pirates",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 3000001500,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Polar Tang (Destroyed) †"
+      ],
+      "Leaders": [
+        {
+          "Name": "Trafalgar D. Water Law",
+          "CharacterId": "trafalgar-d-water-law",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "bepo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "trafalgar-d-water-law",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "hokahoka-pirates",
+      "Name": "Hokahoka Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ホカホカ海賊団",
+      "RomanizedName": "Hokahoka Kaizokudan",
+      "EnglishName": "Hoka-Hoka Pirates",
+      "DebutChapter": 224,
+      "DebutEpisode": 146,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "hound-pets",
+      "Name": "Hound Pets",
+      "Kind": "organization",
+      "JapaneseName": "ハウンドペッツ",
+      "RomanizedName": "Haundo Pettsu",
+      "EnglishName": "Hound Pets",
+      "DebutChapter": 499,
+      "DebutEpisode": 393,
+      "Status": null,
+      "Occupation": "Slave Trader",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Peterman",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Human Auction House",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "hyougoro-family",
+      "Name": "Hyougoro Family",
+      "Kind": "organization",
+      "JapaneseName": "ヒョウ五郎一家",
+      "RomanizedName": "Hyōgorō Ikka",
+      "EnglishName": "Hyogoro Family",
+      "DebutChapter": 960,
+      "DebutEpisode": 960,
+      "Status": "Disbanded",
+      "Occupation": "Yakuza",
+      "Residency": "Wano Country",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Hyougoro",
+          "CharacterId": null,
+          "Role": "Boss",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "ideo-pirates",
+      "Name": "Ideo Pirates",
+      "Kind": "crew",
+      "JapaneseName": "イデオ海賊団",
+      "RomanizedName": "Ideo Kaizokudan",
+      "EnglishName": "Ideo Pirate Crew",
+      "DebutChapter": 799,
+      "DebutEpisode": 744,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Ideo",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "international-philanthropy-federation",
+      "Name": "International Philanthropy Federation",
+      "Kind": "organization",
+      "JapaneseName": "国際慈善連盟",
+      "RomanizedName": "Kokusai Jizen Renmei",
+      "EnglishName": "International Charity",
+      "DebutChapter": 1157,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": "International Charity Organization",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "inuarashi-musketeer-squad",
+      "Name": "Inuarashi Musketeer Squad",
+      "Kind": "organization",
+      "JapaneseName": "犬嵐銃士隊",
+      "RomanizedName": "Inuarashi Jūshi-tai",
+      "EnglishName": "Musketeers",
+      "DebutChapter": 804,
+      "DebutEpisode": 753,
+      "Status": null,
+      "Occupation": "Military",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Inuarashi ,",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": false
+        },
+        {
+          "Name": "Shishilian",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Mokomo Dukedom",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "isshi-100",
+      "Name": "Isshi-100",
+      "Kind": "organization",
+      "JapaneseName": "イッシー100（ワンハンドレッド）",
+      "RomanizedName": "Isshī Wanhandoreddo",
+      "EnglishName": "100 Doctors",
+      "DebutChapter": 136,
+      "DebutEpisode": 82,
+      "Status": null,
+      "Occupation": "Doctors",
+      "Residency": "Sakura Kingdom",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Kureha",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Sakura Kingdom",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Bliking Pirates",
+          "OrganizationId": "bliking-pirates",
+          "Current": false
+        },
+        {
+          "Name": "Drum Kingdom",
+          "OrganizationId": null,
+          "Current": false
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "jailer-beasts",
+      "Name": "Jailer Beasts",
+      "Kind": "organization",
+      "JapaneseName": "獄卒獣",
+      "RomanizedName": "Gokusotsujū",
+      "EnglishName": "Jailer Beasts",
+      "DebutChapter": 525,
+      "DebutEpisode": 422,
+      "Status": "Active",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Sadi",
+          "CharacterId": null,
+          "Role": "Leader",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "kairiki-destroyers",
+      "Name": "Kairiki Destroyers",
+      "Kind": "organization",
+      "JapaneseName": "怪力デストロイヤーズ",
+      "RomanizedName": "Kairiki Desutoroiyāzu",
+      "EnglishName": "Mighty Destroyers , Herculean Destroyers",
+      "DebutChapter": 329,
+      "DebutEpisode": 233,
+      "Status": null,
+      "Occupation": "Dismantlers; Bounty Hunters",
+      "Residency": "Water 7",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Franky Family",
+          "OrganizationId": "franky-family",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "kalik-pirates",
+      "Name": "Kalik Pirates",
+      "Kind": "crew",
+      "JapaneseName": "カリク海賊団",
+      "RomanizedName": "Kariku Kaizoku-dan",
+      "EnglishName": null,
+      "DebutChapter": 1,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 50000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Kalik Meidara",
+          "CharacterId": "kalik-meidara",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "kalik-meidara",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kid-pirates",
+      "Name": "Kid Pirates",
+      "Kind": "crew",
+      "JapaneseName": "キッド海賊団",
+      "RomanizedName": "Kiddo Kaizokudan",
+      "EnglishName": "Kid Pirates",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 3200000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Victoria Punk (Destroyed) †"
+      ],
+      "Leaders": [
+        {
+          "Name": "Eustass Kid",
+          "CharacterId": "eustass-kid",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "eustass-kid",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "killer",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kitetsu",
+      "Name": "Kitetsu",
+      "Kind": "organization",
+      "JapaneseName": "鬼徹 (鬼徹一派)",
+      "RomanizedName": "Kitetsu (Kitetsu Ippa)",
+      "EnglishName": "Kitetsu",
+      "DebutChapter": 97,
+      "DebutEpisode": 49,
+      "Status": null,
+      "Occupation": "Crafting swords",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Wano Country",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "knights-of-god",
+      "Name": "Knights of God",
+      "Kind": "organization",
+      "JapaneseName": "神の騎士団",
+      "RomanizedName": "Kami no Kishidan",
+      "EnglishName": "Holy Knights of God",
+      "DebutChapter": 907,
+      "DebutEpisode": 887,
+      "Status": null,
+      "Occupation": "Royal Guards",
+      "Residency": "Mary Geoise (Shangara)",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Figarland Garling",
+          "CharacterId": null,
+          "Role": "Supreme Commander",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "manmayer-gunko",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "rimoshifu-killingham",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "shepherd-sommers",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "shanks",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "kouzuki-family",
+      "Name": "Kouzuki Family",
+      "Kind": "organization",
+      "JapaneseName": "光月家",
+      "RomanizedName": "Kōzuki-ke",
+      "EnglishName": "Kozuki Clan",
+      "DebutChapter": 684,
+      "DebutEpisode": 609,
+      "Status": null,
+      "Occupation": null,
+      "Residency": "Wano Country",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Kouzuki Momonosuke",
+          "CharacterId": "kouzuki-momonosuke",
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "izou",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kin-emon",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kouzuki-momonosuke",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kouzuki-oden",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kouzuki-toki",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kurozumi-kanjuro",
+          "Current": true,
+          "Note": "undercover"
+        },
+        {
+          "CharacterId": "onimaru",
+          "Current": true,
+          "Note": "Kawamatsu"
+        },
+        {
+          "CharacterId": "raizo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "shinobu",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "krieg-pirates",
+      "Name": "Krieg Pirates",
+      "Kind": "crew",
+      "JapaneseName": "クリーク海賊団",
+      "RomanizedName": "Kurīku Kaizokudan",
+      "EnglishName": "Pirate Armada",
+      "DebutChapter": 45,
+      "DebutEpisode": 21,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 29000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Dreadnaught Sabre"
+      ],
+      "Leaders": [
+        {
+          "Name": "Krieg",
+          "CharacterId": "krieg",
+          "Role": "Admiral",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "gin",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "krieg",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kuja-pirates",
+      "Name": "Kuja Pirates",
+      "Kind": "crew",
+      "JapaneseName": "九蛇海賊団",
+      "RomanizedName": "Kuja Kaizokudan",
+      "EnglishName": "Kuja Pirates",
+      "DebutChapter": 516,
+      "DebutEpisode": 415,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 1739000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Perfume Yuda"
+      ],
+      "Leaders": [
+        {
+          "Name": "Boa Hancock",
+          "CharacterId": "boa-hancock",
+          "Role": "Captain",
+          "Current": true
+        },
+        {
+          "Name": "Tritoma",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": false
+        },
+        {
+          "Name": "Shakuyaku",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": false
+        },
+        {
+          "Name": "Gloriosa",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "boa-hancock",
+          "Current": true,
+          "Note": "Gorgon Sisters"
+        },
+        {
+          "CharacterId": "boa-marigold",
+          "Current": true,
+          "Note": "Gorgon Sisters"
+        },
+        {
+          "CharacterId": "boa-sandersonia",
+          "Current": true,
+          "Note": "Gorgon Sisters"
+        }
+      ]
+    },
+    {
+      "id": "kurokoma-family",
+      "Name": "Kurokoma Family",
+      "Kind": "organization",
+      "JapaneseName": "黒駒一家",
+      "RomanizedName": "Kurokoma Ikka",
+      "EnglishName": "Kurokoma Family",
+      "DebutChapter": 960,
+      "DebutEpisode": null,
+      "Status": "Disbanded",
+      "Occupation": "Yakuza",
+      "Residency": "Wano Country",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Kurokoma",
+          "CharacterId": null,
+          "Role": "Boss",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "kurozumi-family",
+      "Name": "Kurozumi Family",
+      "Kind": "organization",
+      "JapaneseName": "黒炭家",
+      "RomanizedName": "Kurozumi-ke",
+      "EnglishName": "Kurozumi Clan",
+      "DebutChapter": 700,
+      "DebutEpisode": 629,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Kurozumi Orochi ‡",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": false
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Wano Country",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Beasts Pirates ‡",
+          "OrganizationId": null,
+          "Current": false
+        },
+        {
+          "Name": "Kyoshiro Family ‡",
+          "OrganizationId": null,
+          "Current": false
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "kurozumi-kanjuro",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kurozumi-tama",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "kyoshiro-family",
+      "Name": "Kyoshiro Family",
+      "Kind": "organization",
+      "JapaneseName": "狂死郎一家",
+      "RomanizedName": "Kyōshirō Ikka",
+      "EnglishName": "Kyoshiro Family",
+      "DebutChapter": 919,
+      "DebutEpisode": 909,
+      "Status": null,
+      "Occupation": "Yakuza",
+      "Residency": "Wano Country",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Denjiro",
+          "CharacterId": null,
+          "Role": "Boss",
+          "Current": false
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Wano Country",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Kouzuki Family",
+          "OrganizationId": "kouzuki-family",
+          "Current": true
+        },
+        {
+          "Name": "Kurozumi Family",
+          "OrganizationId": "kurozumi-family",
+          "Current": false
+        },
+        {
+          "Name": "Beasts Pirates",
+          "OrganizationId": "beasts-pirates",
+          "Current": false
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "little-pirates",
+      "Name": "Little Pirates",
+      "Kind": "crew",
+      "JapaneseName": "リトル海賊団",
+      "RomanizedName": "Ritoru Kaizokudan",
+      "EnglishName": null,
+      "DebutChapter": 554,
+      "DebutEpisode": 463,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 550000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Little Gerais"
+      ],
+      "Leaders": [
+        {
+          "Name": "Little Oars Jr.",
+          "CharacterId": "little-oars-jr",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "little-oars-jr",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "macro-pirates",
+      "Name": "Macro Pirates",
+      "Kind": "crew",
+      "JapaneseName": "マクロ一味",
+      "RomanizedName": "Makuro Ichimi",
+      "EnglishName": "Macro Gang",
+      "DebutChapter": 197,
+      "DebutEpisode": 386,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Macro",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "mads",
+      "Name": "MADS",
+      "Kind": "organization",
+      "JapaneseName": "MADS（マッズ）",
+      "RomanizedName": "Mazzu",
+      "EnglishName": "MADS",
+      "DebutChapter": 1068,
+      "DebutEpisode": 1103,
+      "Status": "Disbanded",
+      "Occupation": "Scientists",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "MADS Research Ship"
+      ],
+      "Leaders": [
+        {
+          "Name": "Vegapunk",
+          "CharacterId": "vegapunk",
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "caesar-clown",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "queen",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "stussy",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "vegapunk",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "maelstrom-spider-pirates",
+      "Name": "Maelstrom Spider Pirates",
+      "Kind": "crew",
+      "JapaneseName": "大渦蜘蛛海賊団",
+      "RomanizedName": "Ō Uzu Gumo Kaizokudan",
+      "EnglishName": "Whirl Spider Pirates",
+      "DebutChapter": 551,
+      "DebutEpisode": 460,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 210000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Real Spider"
+      ],
+      "Leaders": [
+        {
+          "Name": "Squard",
+          "CharacterId": "squard",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "squard",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "makiguso-pirates",
+      "Name": "Makiguso Pirates",
+      "Kind": "crew",
+      "JapaneseName": "まきぐそ海賊団",
+      "RomanizedName": "Makiguso Kaizoku-dan",
+      "EnglishName": "N/A",
+      "DebutChapter": 1,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Goin' on the Merry"
+      ],
+      "Leaders": [
+        {
+          "Name": "Chinpy",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "manmayer-family",
+      "Name": "Manmayer Family",
+      "Kind": "organization",
+      "JapaneseName": "マンマイヤー家",
+      "RomanizedName": "Manmaiyā-ke",
+      "EnglishName": "Manmayer Family",
+      "DebutChapter": 1096,
+      "DebutEpisode": 1130,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "marine-headquarters",
+      "Name": "Marine Headquarters",
+      "Kind": "organization",
+      "JapaneseName": "海軍本部",
+      "RomanizedName": "Kaigun Honbu",
+      "EnglishName": "Navy Headquarters",
+      "DebutChapter": 43,
+      "DebutEpisode": 20,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "marines",
+      "Name": "Marines",
+      "Kind": "organization",
+      "JapaneseName": "海軍",
+      "RomanizedName": "Kaigun",
+      "EnglishName": "Navy",
+      "DebutChapter": 3,
+      "DebutEpisode": 1,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Sakazuki",
+          "CharacterId": "sakazuki",
+          "Role": "Fleet Admiral",
+          "Current": true
+        },
+        {
+          "Name": "Sengoku",
+          "CharacterId": "sengoku",
+          "Role": "Fleet Admiral",
+          "Current": false
+        },
+        {
+          "Name": "Kong",
+          "CharacterId": null,
+          "Role": "Fleet Admiral",
+          "Current": false
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "aramaki",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "asahija",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "bastille",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "bluegrass",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "borsalino",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "brannew",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "cancer",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "comil",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "daigin",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "dalmatian",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "doberman",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "doll",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "donquixote-rosinante",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "fullbody",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "gion",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "gorilla",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "guillotine",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "helmeppo",
+          "Current": true,
+          "Note": "Headquarters; SWORD; formerly 153rd Branch"
+        },
+        {
+          "CharacterId": "hibari",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "hina",
+          "Current": true,
+          "Note": "Black Cage Corps"
+        },
+        {
+          "CharacterId": "hototogisu",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "hound",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "issho",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "jango",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "john-giant",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kibin",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kujaku",
+          "Current": true,
+          "Note": "G-14"
+        },
+        {
+          "CharacterId": "makko",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "mashikaku",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "maynard",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "mozambia",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "nezumi",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "onigumo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "pomsky",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "prince-grus",
+          "Current": true,
+          "Note": "G-14"
+        },
+        {
+          "CharacterId": "ratel",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "red-king",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "ripper",
+          "Current": true,
+          "Note": "153rd Branch"
+        },
+        {
+          "CharacterId": "rokkaku",
+          "Current": true,
+          "Note": "153rd Branch"
+        },
+        {
+          "CharacterId": "sakazuki",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sharinguru",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "shine",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "shu",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sicily",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "smoker",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "stainless",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "strawberry",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "t-bone",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "tashigi",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "tokikake",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "tosa",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "tsuru",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "ukkari",
+          "Current": true,
+          "Note": "Marine 153rd Branch"
+        },
+        {
+          "CharacterId": "urban",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "very-good",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "x-drake",
+          "Current": true,
+          "Note": "SWORD"
+        },
+        {
+          "CharacterId": "yamakaji",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "yarisugi",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "ain",
+          "Current": false,
+          "Note": "resigned"
+        },
+        {
+          "CharacterId": "binz",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "caesar-clown",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kuzan",
+          "Current": false,
+          "Note": "resigned"
+        },
+        {
+          "CharacterId": "monkey-d-dragon",
+          "Current": false,
+          "Note": "defected"
+        },
+        {
+          "CharacterId": "monkey-d-garp",
+          "Current": false,
+          "Note": "semi-retired"
+        },
+        {
+          "CharacterId": "sengoku",
+          "Current": false,
+          "Note": "semi-retired"
+        },
+        {
+          "CharacterId": "sentomaru",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "vegapunk",
+          "Current": false,
+          "Note": "SSG; former"
+        }
+      ]
+    },
+    {
+      "id": "masira-pirates",
+      "Name": "Masira Pirates",
+      "Kind": "crew",
+      "JapaneseName": "マシラ海賊団",
+      "RomanizedName": "Mashira Kaizokudan",
+      "EnglishName": "Masira Pirates",
+      "DebutChapter": 219,
+      "DebutEpisode": 144,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 23000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Victory Hunter"
+      ],
+      "Leaders": [
+        {
+          "Name": "Masira",
+          "CharacterId": "masira",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "mimawarigumi",
+      "Name": "Mimawarigumi",
+      "Kind": "organization",
+      "JapaneseName": "見廻組",
+      "RomanizedName": "Mimawari-gumi",
+      "EnglishName": "Mimawari-gumi",
+      "DebutChapter": 951,
+      "DebutEpisode": 951,
+      "Status": "Disbanded",
+      "Occupation": "Samurai",
+      "Residency": "Wano Country",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Hotei",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Wano Country",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Kurozumi Family",
+          "OrganizationId": "kurozumi-family",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "monkey-family",
+      "Name": "Monkey Family",
+      "Kind": "organization",
+      "JapaneseName": "モンキー家",
+      "RomanizedName": "Monkī-ke",
+      "EnglishName": "N/A",
+      "DebutChapter": 1,
+      "DebutEpisode": 1,
+      "Status": "Extant",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "mont-blanc-family",
+      "Name": "Mont Blanc Family",
+      "Kind": "organization",
+      "JapaneseName": "モンブラン家",
+      "RomanizedName": "Monburan-ke",
+      "EnglishName": "Mont Blanc Family",
+      "DebutChapter": 227,
+      "DebutEpisode": 148,
+      "Status": "Extant",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Lvneel Kingdom",
+          "OrganizationId": null,
+          "Current": false
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "mont-blanc-cricket",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "moulon-family",
+      "Name": "Moulon Family",
+      "Kind": "organization",
+      "JapaneseName": "ムーロン一家",
+      "RomanizedName": "Mūron Ikka",
+      "EnglishName": "Moulon Family",
+      "DebutChapter": 1183,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Don Moulon",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "mt-atama-thieves",
+      "Name": "Mt. Atama Thieves",
+      "Kind": "organization",
+      "JapaneseName": "頭山盗賊団",
+      "RomanizedName": "Atama-yama Tōzoku-dan",
+      "EnglishName": "Atamayama Thieves Brigade",
+      "DebutChapter": 921,
+      "DebutEpisode": 912,
+      "Status": null,
+      "Occupation": null,
+      "Residency": "Wano Country",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Ashura Doji",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "nagels-pirates",
+      "Name": "Nagels Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ナーゲルス海賊団",
+      "RomanizedName": "Nāgerusu Kaizoku-dan",
+      "EnglishName": null,
+      "DebutChapter": 1,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 62000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Nagels",
+          "CharacterId": "nagels",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "nagels",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sheronia",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "nazawa-family",
+      "Name": "Nazawa Family",
+      "Kind": "organization",
+      "JapaneseName": "ナザワ家",
+      "RomanizedName": "Nazawa-ka",
+      "EnglishName": null,
+      "DebutChapter": 2,
+      "DebutEpisode": null,
+      "Status": "Extant",
+      "Occupation": null,
+      "Residency": "Nazawaka City",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "neo-mads",
+      "Name": "NEO MADS",
+      "Kind": "organization",
+      "JapaneseName": "NEO MADS（ネオ マッズ）",
+      "RomanizedName": "Neo Mazzu",
+      "EnglishName": "NEO MADS",
+      "DebutChapter": 1078,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": "Scientists",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "caesar-clown",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "neptune-family",
+      "Name": "Neptune Family",
+      "Kind": "organization",
+      "JapaneseName": "ネプチューン一族",
+      "RomanizedName": "Nepuchūn Ichizoku",
+      "EnglishName": "Neptune Family",
+      "DebutChapter": 609,
+      "DebutEpisode": 528,
+      "Status": null,
+      "Occupation": "Royalty",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Neptune",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "nerona-family",
+      "Name": "Nerona Family",
+      "Kind": "organization",
+      "JapaneseName": "ネロナ家",
+      "RomanizedName": "Nerona-ke",
+      "EnglishName": "Nerona Dynasty",
+      "DebutChapter": 906,
+      "DebutEpisode": 885,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "new-fish-man-pirates",
+      "Name": "New Fish-Man Pirates",
+      "Kind": "crew",
+      "JapaneseName": "新魚人海賊団",
+      "RomanizedName": "Shin Gyojin Kaizoku-dan",
+      "EnglishName": "New Fish-Man Pirates",
+      "DebutChapter": 607,
+      "DebutEpisode": 527,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Hody Jones",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "new-giant-warrior-pirates",
+      "Name": "New Giant Warrior Pirates",
+      "Kind": "crew",
+      "JapaneseName": "新巨兵海賊団",
+      "RomanizedName": "Shin Kyo Hei Kaizoku-dan",
+      "EnglishName": "New Giant Pirates",
+      "DebutChapter": 706,
+      "DebutEpisode": 639,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Naglfar"
+      ],
+      "Leaders": [
+        {
+          "Name": "Hajrudin",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "night-butterfly-pirates",
+      "Name": "Night Butterfly Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ナイトバタフライ海賊団",
+      "RomanizedName": "Naito Batafurai Kaizoku-dan",
+      "EnglishName": "Night Butterfly Pirates",
+      "DebutChapter": 1079,
+      "DebutEpisode": 1112,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Linaria",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "niho-navy",
+      "Name": "Niho Navy",
+      "Kind": "crew",
+      "JapaneseName": "二宝水軍",
+      "RomanizedName": "Nihō Suigun",
+      "EnglishName": "Nihosui Army",
+      "DebutChapter": 771,
+      "DebutEpisode": 710,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "nine-red-scabbards",
+      "Name": "Nine Red Scabbards",
+      "Kind": "organization",
+      "JapaneseName": "赤鞘九人男",
+      "RomanizedName": "Akazaya Kunin Otoko",
+      "EnglishName": "Akazaya Nine",
+      "DebutChapter": 656,
+      "DebutEpisode": 580,
+      "Status": null,
+      "Occupation": "Samurai, Retainers",
+      "Residency": "Wano Country",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Kin'emon",
+          "CharacterId": "kin-emon",
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Wano Country",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Kouzuki Family",
+          "OrganizationId": "kouzuki-family",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "kin-emon",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kurozumi-kanjuro",
+          "Current": true,
+          "Note": "undercover"
+        },
+        {
+          "CharacterId": "raizo",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "ninja-pirate-mink-samurai-alliance",
+      "Name": "Ninja-Pirate-Mink-Samurai Alliance",
+      "Kind": "organization",
+      "JapaneseName": "忍者海賊ミンク侍同盟",
+      "RomanizedName": "Ninja Kaizoku Minku Samurai Dōmei",
+      "EnglishName": "Ninja-Pirate-Mink-Samurai Alliance",
+      "DebutChapter": 819,
+      "DebutEpisode": 771,
+      "Status": "Dissolved",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 6647000600,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Monkey D. Luffy",
+          "CharacterId": "monkey-d-luffy",
+          "Role": "Leaders",
+          "Current": true
+        },
+        {
+          "Name": "Trafalgar D. Water Law",
+          "CharacterId": "trafalgar-d-water-law",
+          "Role": "Leaders",
+          "Current": true
+        },
+        {
+          "Name": "Kouzuki Momonosuke",
+          "CharacterId": "kouzuki-momonosuke",
+          "Role": "Leaders",
+          "Current": true
+        },
+        {
+          "Name": "Inuarashi",
+          "CharacterId": null,
+          "Role": "Leaders",
+          "Current": true
+        },
+        {
+          "Name": "Nekomamushi",
+          "CharacterId": null,
+          "Role": "Leaders",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "eustass-kid",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "izou",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kurozumi-kanjuro",
+          "Current": true,
+          "Note": "undercover"
+        },
+        {
+          "CharacterId": "raizo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "bepo",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "brook",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "caribou",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "franky",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "jinbe",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "killer",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "kin-emon",
+          "Current": false,
+          "Note": "Dissolved"
+        },
+        {
+          "CharacterId": "kouzuki-momonosuke",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "kurozumi-tama",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "monkey-d-luffy",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "nami",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "nico-robin",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "polo-marco",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "roronoa-zoro",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "sanji",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "shinobu",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "tony-tony-chopper",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "trafalgar-d-water-law",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "usopp",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "x-drake",
+          "Current": false,
+          "Note": "disbanded"
+        },
+        {
+          "CharacterId": "yamato",
+          "Current": false,
+          "Note": "disbanded"
+        }
+      ]
+    },
+    {
+      "id": "nox-pirates",
+      "Name": "Nox Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ノックス海賊団",
+      "RomanizedName": "Nokkusu Kaizokudan",
+      "EnglishName": "Nox Pirates",
+      "DebutChapter": 651,
+      "DebutEpisode": 571,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 382000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Pedro",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "pekoms",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "Name": "Numbers",
+      "Kind": "organization",
+      "JapaneseName": "ナンバーズ",
+      "RomanizedName": "Nanbāzu",
+      "EnglishName": "Numbers",
+      "DebutChapter": 954,
+      "DebutEpisode": 955,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Beasts Pirates",
+          "OrganizationId": "beasts-pirates",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "on-air-pirates",
+      "Name": "On Air Pirates",
+      "Kind": "crew",
+      "JapaneseName": "オンエア海賊団",
+      "RomanizedName": "On Ea Kaizokudan",
+      "EnglishName": "On-Air Pirates",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 350000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Stay Tune"
+      ],
+      "Leaders": [
+        {
+          "Name": "Scratchmen Apoo",
+          "CharacterId": "scratchmen-apoo",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "scratchmen-apoo",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "orochi-oniwabanshu",
+      "Name": "Orochi Oniwabanshu",
+      "Kind": "organization",
+      "JapaneseName": "オロチお庭番衆",
+      "RomanizedName": "Orochi Oniwabanshū",
+      "EnglishName": "Orochi's Oniwabanshu",
+      "DebutChapter": 931,
+      "DebutEpisode": 925,
+      "Status": "Disbanded",
+      "Occupation": "Ninja",
+      "Residency": "Wano Country",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Fukurokuju",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Wano Country",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Kurozumi Family",
+          "OrganizationId": "kurozumi-family",
+          "Current": true
+        },
+        {
+          "Name": "Kouzuki Family",
+          "OrganizationId": "kouzuki-family",
+          "Current": false
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "otearai-pirates",
+      "Name": "Otearai Pirates",
+      "Kind": "crew",
+      "JapaneseName": "オテアライ海賊団",
+      "RomanizedName": "Otearai Kaizoku-dan",
+      "EnglishName": "N/A",
+      "DebutChapter": 1,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Sekken De Tearai",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "peachbeard-pirates",
+      "Name": "Peachbeard Pirates",
+      "Kind": "crew",
+      "JapaneseName": "桃ひげ海賊団",
+      "RomanizedName": "Momohige Kaizokudan",
+      "EnglishName": "Peachbeard Pirates",
+      "DebutChapter": 904,
+      "DebutEpisode": 880,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 52000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Peachbeard",
+          "CharacterId": "peachbeard",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "peachbeard",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "polo-pirates",
+      "Name": "Polo Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ポーロ海賊団",
+      "RomanizedName": "Pōro Kaizokudan",
+      "EnglishName": "Polo Pirates",
+      "DebutChapter": 1162,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Polo Gram",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "prison-escape-team",
+      "Name": "Prison Escape Team",
+      "Kind": "organization",
+      "JapaneseName": "脱獄チーム",
+      "RomanizedName": "Datsugoku Chīmu",
+      "EnglishName": "N/A",
+      "DebutChapter": 540,
+      "DebutEpisode": 443,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "puddle-pirates",
+      "Name": "Puddle Pirates",
+      "Kind": "crew",
+      "JapaneseName": "水たまり海賊団",
+      "RomanizedName": "Mizutamari Kaizoku-dan",
+      "EnglishName": "Puddle Pirates",
+      "DebutChapter": 1079,
+      "DebutEpisode": 1112,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Gerotini",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "red-hair-pirates",
+      "Name": "Red Hair Pirates",
+      "Kind": "crew",
+      "JapaneseName": "赤髪海賊団",
+      "RomanizedName": "Akagami Kaizoku-dan",
+      "EnglishName": "Red-Haired Pirates",
+      "DebutChapter": 1,
+      "DebutEpisode": 4,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 4142900000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Red Force"
+      ],
+      "Leaders": [
+        {
+          "Name": "Shanks",
+          "CharacterId": "shanks",
+          "Role": "Chief",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "benn-beckman",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "lucky-roux",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "rockstar",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "shanks",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "yasopp",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "uta",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "revolutionary-army",
+      "Name": "Revolutionary Army",
+      "Kind": "organization",
+      "JapaneseName": "革命軍",
+      "RomanizedName": "Kakumei-gun",
+      "EnglishName": "Revolutionary Army",
+      "DebutChapter": 100,
+      "DebutEpisode": 52,
+      "Status": null,
+      "Occupation": null,
+      "Residency": "Kamabakka Kingdom; Baltigo (former)",
+      "TotalBounty": 2564000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Monkey D. Dragon",
+          "CharacterId": "monkey-d-dragon",
+          "Role": "Supreme Commander",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "bartholomew-kuma",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "belo-betty",
+          "Current": true,
+          "Note": "East Army"
+        },
+        {
+          "CharacterId": "emporio-ivankov",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "ginny",
+          "Current": true,
+          "Note": "East Army"
+        },
+        {
+          "CharacterId": "inazuma",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "karasu",
+          "Current": true,
+          "Note": "North Army"
+        },
+        {
+          "CharacterId": "koala",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "lindbergh",
+          "Current": true,
+          "Note": "South Army"
+        },
+        {
+          "CharacterId": "monkey-d-dragon",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "morley",
+          "Current": true,
+          "Note": "West Army"
+        },
+        {
+          "CharacterId": "sabo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "nico-robin",
+          "Current": false,
+          "Note": "former, temporarily"
+        }
+      ]
+    },
+    {
+      "id": "riku-family",
+      "Name": "Riku Family",
+      "Kind": "organization",
+      "JapaneseName": "リク一族",
+      "RomanizedName": "Riku Ichizoku",
+      "EnglishName": "Riku Dynasty",
+      "DebutChapter": 702,
+      "DebutEpisode": 631,
+      "Status": "Extant",
+      "Occupation": "Royalty",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Riku Doldo III",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "kyros",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "viola",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "rimoshifu-family",
+      "Name": "Rimoshifu Family",
+      "Kind": "organization",
+      "JapaneseName": "リモシフ家",
+      "RomanizedName": "Rimoshifu-ke",
+      "EnglishName": "Rimoshifu Family",
+      "DebutChapter": 1140,
+      "DebutEpisode": 1170,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "rocks-pirates",
+      "Name": "Rocks Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ロックス海賊団",
+      "RomanizedName": "Rokkusu Kaizokudan",
+      "EnglishName": "Rocks Pirates",
+      "DebutChapter": 957,
+      "DebutEpisode": 958,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 570000000,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Rocks' Fury"
+      ],
+      "Leaders": [
+        {
+          "Name": "Rocks D. Xebec",
+          "CharacterId": "rocks-d-xebec",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "rocks-d-xebec",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "charlotte-linlin",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "edward-newgate",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "ganzui",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "gill-bastar",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "john",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kaidou",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "shiki",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "streusen",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "roger-pirates",
+      "Name": "Roger Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ロジャー海賊団",
+      "RomanizedName": "Rojā Kaizoku-dan",
+      "EnglishName": "Roger Pirates",
+      "DebutChapter": 19,
+      "DebutEpisode": 8,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 5564800000,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Oro Jackson"
+      ],
+      "Leaders": [
+        {
+          "Name": "Gol D. Roger",
+          "CharacterId": "gol-d-roger",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "gol-d-roger",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "buggy",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kouzuki-oden",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kouzuki-toki",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "shanks",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "silvers-rayleigh",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "rolling-pirates",
+      "Name": "Rolling Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ローリング海賊団",
+      "RomanizedName": "Rōringu Kaizokudan",
+      "EnglishName": "Rolling Pirates",
+      "DebutChapter": 475,
+      "DebutEpisode": 369,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 24000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Unknown ship, The Rumbar Pirates' second ship"
+      ],
+      "Leaders": [
+        {
+          "Name": "Charlotte Lola",
+          "CharacterId": "charlotte-lola",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "charlotte-lola",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "roshio-pirates",
+      "Name": "Roshio Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ロシオ海賊団",
+      "RomanizedName": "Roshio Kaizoku-dan",
+      "EnglishName": "Roshio Pirates",
+      "DebutChapter": 222,
+      "DebutEpisode": 146,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 42000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "N/A"
+      ],
+      "Leaders": [
+        {
+          "Name": "Roshio",
+          "CharacterId": "roshio",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "roshio",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "rosward-family",
+      "Name": "Rosward Family",
+      "Kind": "organization",
+      "JapaneseName": "ロズワード家",
+      "RomanizedName": "Rozuwādo-ke",
+      "EnglishName": "Roswald Family",
+      "DebutChapter": 497,
+      "DebutEpisode": 391,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "rosy-life-riders",
+      "Name": "Rosy Life Riders",
+      "Kind": "organization",
+      "JapaneseName": "人生バラ色ライダーズ",
+      "RomanizedName": "Jinsei Bara-iro Raidāzu",
+      "EnglishName": "Rosy Life Riders",
+      "DebutChapter": 491,
+      "DebutEpisode": 386,
+      "Status": null,
+      "Occupation": "Slave Trader (Former)",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Duval",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Straw Hat Pirates",
+          "OrganizationId": "straw-hat-pirates",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "royal-guard",
+      "Name": "Royal Guard",
+      "Kind": "organization",
+      "JapaneseName": "衛兵",
+      "RomanizedName": "Eihei",
+      "EnglishName": "Royal Guards",
+      "DebutChapter": 233,
+      "DebutEpisode": 151,
+      "Status": null,
+      "Occupation": "Guards",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Royalty, Various commanders",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "brook",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "rumbar-pirates",
+      "Name": "Rumbar Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ルンバー海賊団",
+      "RomanizedName": "Runbā Kaizokudan",
+      "EnglishName": "Rumbar Pirates",
+      "DebutChapter": 103,
+      "DebutEpisode": 63,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 33000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Two unknown ships"
+      ],
+      "Leaders": [
+        {
+          "Name": "Yorki",
+          "CharacterId": "yorki",
+          "Role": "Captain",
+          "Current": true
+        },
+        {
+          "Name": "Brook",
+          "CharacterId": "brook",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "yorki",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "brook",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "sand-sand-clan",
+      "Name": "Sand-Sand Clan",
+      "Kind": "organization",
+      "JapaneseName": "砂砂団",
+      "RomanizedName": "Suna Suna Dan",
+      "EnglishName": "Sand-Sand Band",
+      "DebutChapter": 163,
+      "DebutEpisode": 100,
+      "Status": "Disbanded",
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "saruyama-alliance",
+      "Name": "Saruyama Alliance",
+      "Kind": "crew",
+      "JapaneseName": "猿山連合軍",
+      "RomanizedName": "Saruyama Rengō-gun",
+      "EnglishName": "Monkey Mt. Allies",
+      "DebutChapter": 219,
+      "DebutEpisode": 144,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 84000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Victory Hunter",
+        "Utan Sonar",
+        "Unnamed Third Ship"
+      ],
+      "Leaders": [
+        {
+          "Name": "Mont Blanc Cricket",
+          "CharacterId": "mont-blanc-cricket",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "masira",
+          "Current": true,
+          "Note": "Masira Pirates"
+        },
+        {
+          "CharacterId": "mont-blanc-cricket",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "shoujou",
+          "Current": true,
+          "Note": "Shoujou Pirates"
+        }
+      ]
+    },
+    {
+      "id": "satchels-family",
+      "Name": "Satchels Family",
+      "Kind": "organization",
+      "JapaneseName": "サッチェルズ家",
+      "RomanizedName": "Satcheruzu-ke",
+      "EnglishName": "Satchels Family",
+      "DebutChapter": 1160,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "seven-warlords-of-the-sea",
+      "Name": "Seven Warlords of the Sea",
+      "Kind": "organization",
+      "JapaneseName": "王下七武海",
+      "RomanizedName": "Ōka Shichibukai",
+      "EnglishName": "Seven Warlords of the Sea",
+      "DebutChapter": 49,
+      "DebutEpisode": 23,
+      "Status": "Disbanded",
+      "Occupation": "Sanctioned Privateers",
+      "Residency": null,
+      "TotalBounty": 871000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": false
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "bartholomew-kuma",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "boa-hancock",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "buggy",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "crocodile",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "donquixote-doflamingo",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "dracule-mihawk",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "edward-weevil",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "gecko-moria",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "jinbe",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "marshall-d-teach",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "trafalgar-d-water-law",
+          "Current": false,
+          "Note": "revoked"
+        }
+      ]
+    },
+    {
+      "id": "shepherd-family",
+      "Name": "Shepherd Family",
+      "Kind": "organization",
+      "JapaneseName": "シェパード家",
+      "RomanizedName": "Shepādo-ke",
+      "EnglishName": "Shepherd Family",
+      "DebutChapter": 233,
+      "DebutEpisode": 151,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "shimotsuki-family",
+      "Name": "Shimotsuki Family",
+      "Kind": "organization",
+      "JapaneseName": "霜月家",
+      "RomanizedName": "Shimotsuki-ke",
+      "EnglishName": "Shimotsuki Clan",
+      "DebutChapter": 5,
+      "DebutEpisode": 2,
+      "Status": "Extant",
+      "Occupation": null,
+      "Residency": "Wano Country; Shimotsuki Village",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Kouzuki Family",
+          "OrganizationId": "kouzuki-family",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "onimaru",
+          "Current": true,
+          "Note": "Shimotsuki Ushimaru"
+        },
+        {
+          "CharacterId": "roronoa-zoro",
+          "Current": true,
+          "Note": "descended"
+        }
+      ]
+    },
+    {
+      "id": "shoujou-pirates",
+      "Name": "Shoujou Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ショウジョウ海賊団",
+      "RomanizedName": "Shōjō Kaizokudan",
+      "EnglishName": "Shoujou Pirates",
+      "DebutChapter": 226,
+      "DebutEpisode": 147,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 36000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Utan Sonar"
+      ],
+      "Leaders": [
+        {
+          "Name": "Shoujou",
+          "CharacterId": "shoujou",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "small-bird-delivery",
+      "Name": "Small Bird Delivery",
+      "Kind": "organization",
+      "JapaneseName": "小鳥便",
+      "RomanizedName": "Kotori-bin",
+      "EnglishName": "Songbird Post",
+      "DebutChapter": 798,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": "Mail Delivery Service",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "social-club",
+      "Name": "Social Club",
+      "Kind": "crew",
+      "JapaneseName": "ソシアルクラブ",
+      "RomanizedName": "Soshiaru Kurabu",
+      "EnglishName": "Social Club",
+      "DebutChapter": 1079,
+      "DebutEpisode": 1112,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Fugar",
+          "CharacterId": null,
+          "Role": "Bandmaster",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "space-pirates",
+      "Name": "Space Pirates",
+      "Kind": "crew",
+      "JapaneseName": "宇宙海賊",
+      "RomanizedName": "Uchū Kaizoku",
+      "EnglishName": "Space Pirates",
+      "DebutChapter": 438,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Seamars",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "spade-pirates",
+      "Name": "Spade Pirates",
+      "Kind": "crew",
+      "JapaneseName": "スペード海賊団",
+      "RomanizedName": "Supēdo Kaizokudan",
+      "EnglishName": "Spade Pirates",
+      "DebutChapter": 552,
+      "DebutEpisode": 461,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 100000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Piece of Spadille"
+      ],
+      "Leaders": [
+        {
+          "Name": "Portgas D. Ace",
+          "CharacterId": "portgas-d-ace",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "portgas-d-ace",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "ssg",
+      "Name": "SSG",
+      "Kind": "organization",
+      "JapaneseName": "SSG（エスエスジー）",
+      "RomanizedName": "Esu Esu Jī",
+      "EnglishName": "SSG",
+      "DebutChapter": 1059,
+      "DebutEpisode": 1087,
+      "Status": null,
+      "Occupation": null,
+      "Residency": "Egghead",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Vegapunk",
+          "CharacterId": "vegapunk",
+          "Role": "Leader(s)",
+          "Current": false
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Marines",
+          "OrganizationId": "marines",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "straw-hat-grand-fleet",
+      "Name": "Straw Hat Grand Fleet",
+      "Kind": "crew",
+      "JapaneseName": "麦わら大船団",
+      "RomanizedName": "Mugiwara Dai-sendan",
+      "EnglishName": "Straw Hat Grand Fleet",
+      "DebutChapter": 800,
+      "DebutEpisode": 745,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 10380001000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Monkey D. Luffy",
+          "CharacterId": "monkey-d-luffy",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "baby-5",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "bartolomeo",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "bian",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "brook",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "cavendish",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "chinjao",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "franky",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "gambia",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "jinbe",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kabu",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "leo",
+          "Current": true,
+          "Note": "Tontatta Pirates"
+        },
+        {
+          "CharacterId": "monkey-d-luffy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "nami",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "nico-robin",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "orlumbus",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "roronoa-zoro",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sai",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sanji",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "suleiman",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "tony-tony-chopper",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "usopp",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "straw-hat-pirates",
+      "Name": "Straw Hat Pirates",
+      "Kind": "crew",
+      "JapaneseName": "麦わらの一味",
+      "RomanizedName": "Mugiwara no Ichimi",
+      "EnglishName": "Straw Hat Pirates",
+      "DebutChapter": 5,
+      "DebutEpisode": 3,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 8816001000,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Going Merry (Destroyed) † (Ch.41-430 and Ep.17-312)",
+        "Thousand Sunny (Ch.436-present and Ep.321-present)"
+      ],
+      "Leaders": [
+        {
+          "Name": "Monkey D. Luffy",
+          "CharacterId": "monkey-d-luffy",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "brook",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "franky",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "jinbe",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "monkey-d-luffy",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "nami",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "nico-robin",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "roronoa-zoro",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "sanji",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "tony-tony-chopper",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "usopp",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "sun-pirates",
+      "Name": "Sun Pirates",
+      "Kind": "crew",
+      "JapaneseName": "タイヨウの海賊団",
+      "RomanizedName": "Taiyō no Kaizokudan",
+      "EnglishName": "Sun Pirates",
+      "DebutChapter": 620,
+      "DebutEpisode": 540,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 438000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Snapper Head (Destroyed) †",
+        "Stolen Marine Ship (Former) ‡"
+      ],
+      "Leaders": [
+        {
+          "Name": "Fisher Tiger",
+          "CharacterId": "fisher-tiger",
+          "Role": "Captain",
+          "Current": true
+        },
+        {
+          "Name": "†",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": false
+        },
+        {
+          "Name": "Jinbe ‡",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "aladine",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "fisher-tiger",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "arlong",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "chew",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "hatchan",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "jinbe",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "koala",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kuroobi",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "super-spot-billed-duck-troops",
+      "Name": "Super Spot-Billed Duck Troops",
+      "Kind": "organization",
+      "JapaneseName": "超カルガモ部隊",
+      "RomanizedName": "Chō Karugamo Butai",
+      "EnglishName": "Supersonic Duck Squadron",
+      "DebutChapter": 109,
+      "DebutEpisode": 65,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Karoo",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Arabasta Kingdom Guard Squad",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "sword",
+      "Name": "SWORD",
+      "Kind": "organization",
+      "JapaneseName": "SWORD（ソード）",
+      "RomanizedName": "Sōdo",
+      "EnglishName": "SWORD",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "X Drake",
+          "CharacterId": "x-drake",
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Marines",
+          "OrganizationId": "marines",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "hibari",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "takotopus-pirates",
+      "Name": "Takotopus Pirates",
+      "Kind": "crew",
+      "JapaneseName": "タコトパス海賊団",
+      "RomanizedName": "Takotopasu Kaizokudan",
+      "EnglishName": "Cephaloctopus Pirates",
+      "DebutChapter": 553,
+      "DebutEpisode": 467,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Karma",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "three-great-powers",
+      "Name": "Three Great Powers",
+      "Kind": "organization",
+      "JapaneseName": "三大勢力",
+      "RomanizedName": "San Dai Seiryoku",
+      "EnglishName": "Three Great Powers",
+      "DebutChapter": 69,
+      "DebutEpisode": 31,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "thriller-bark-pirates",
+      "Name": "Thriller Bark Pirates",
+      "Kind": "crew",
+      "JapaneseName": "スリラーバーク海賊団",
+      "RomanizedName": "Surirā Bāku Kaizokudan",
+      "EnglishName": "Thriller Bark Pirates",
+      "DebutChapter": 446,
+      "DebutEpisode": 340,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 320000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Thriller Bark"
+      ],
+      "Leaders": [
+        {
+          "Name": "Gecko Moria",
+          "CharacterId": "gecko-moria",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "absalom",
+          "Current": true,
+          "Note": "Mysterious Four"
+        },
+        {
+          "CharacterId": "gecko-moria",
+          "Current": true,
+          "Note": "Mysterious Four"
+        },
+        {
+          "CharacterId": "perona",
+          "Current": true,
+          "Note": "Mysterious Four"
+        },
+        {
+          "CharacterId": "ganzui",
+          "Current": false,
+          "Note": "post mortem"
+        },
+        {
+          "CharacterId": "gill-bastar",
+          "Current": false,
+          "Note": "post mortem"
+        },
+        {
+          "CharacterId": "john",
+          "Current": false,
+          "Note": "post mortem"
+        }
+      ]
+    },
+    {
+      "id": "thriller-bark-victim-s-association",
+      "Name": "Thriller Bark Victim's Association",
+      "Kind": "organization",
+      "JapaneseName": "スリラーバーク被害者の会",
+      "RomanizedName": "Surirā Bāku Higaisha no Kai",
+      "EnglishName": "Thriller Bark Victims' Club",
+      "DebutChapter": 448,
+      "DebutEpisode": 343,
+      "Status": null,
+      "Occupation": "Resistance Group",
+      "Residency": "Thriller Bark (formerly)",
+      "TotalBounty": 24000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Spoil",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Rolling Pirates",
+          "OrganizationId": "rolling-pirates",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "charlotte-lola",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "tom-s-workers",
+      "Name": "Tom's Workers",
+      "Kind": "organization",
+      "JapaneseName": "トムズワーカーズ",
+      "RomanizedName": "Tomuzu Wākāzu",
+      "EnglishName": "Tom's Workers",
+      "DebutChapter": 353,
+      "DebutEpisode": 248,
+      "Status": "Disbanded",
+      "Occupation": "Shipwrights",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Tom",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Water 7",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "franky",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "tontatta-pirates",
+      "Name": "Tontatta Pirates",
+      "Kind": "crew",
+      "JapaneseName": "トンタッタ海賊団",
+      "RomanizedName": "Tontatta Kaizokudan",
+      "EnglishName": "Tontatta Pirates",
+      "DebutChapter": 799,
+      "DebutEpisode": 745,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Usoland"
+      ],
+      "Leaders": [
+        {
+          "Name": "Leo",
+          "CharacterId": "leo",
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "bian",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "kabu",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "tulip-pirates",
+      "Name": "Tulip Pirates",
+      "Kind": "crew",
+      "JapaneseName": "チューリップ海賊団",
+      "RomanizedName": "Chūrippu Kaizokudan",
+      "EnglishName": "Tulip Pirates",
+      "DebutChapter": 151,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Yurikah",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "umit-shipping",
+      "Name": "Umit Shipping",
+      "Kind": "organization",
+      "JapaneseName": "UMIT（ウミット）シッピング",
+      "RomanizedName": "Umitto Shippingu",
+      "EnglishName": "Umit Shipping Company",
+      "DebutChapter": 860,
+      "DebutEpisode": 828,
+      "Status": null,
+      "Occupation": "Shipping Company",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Umit",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "usopp-pirates",
+      "Name": "Usopp Pirates",
+      "Kind": "crew",
+      "JapaneseName": "ウソップ海賊団",
+      "RomanizedName": "Usoppu Kaizokudan",
+      "EnglishName": "Usopp Pirates",
+      "DebutChapter": 23,
+      "DebutEpisode": 9,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Usopp",
+          "CharacterId": "usopp",
+          "Role": "Captain",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "usopp",
+          "Current": false,
+          "Note": "disbanded"
+        }
+      ]
+    },
+    {
+      "id": "uzuki-family",
+      "Name": "Uzuki Family",
+      "Kind": "organization",
+      "JapaneseName": "雨月家",
+      "RomanizedName": "Uzuki-ke",
+      "EnglishName": "Uzuki Clan",
+      "DebutChapter": 949,
+      "DebutEpisode": 949,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Wano Country",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Kouzuki Family",
+          "OrganizationId": "kouzuki-family",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "vinsmoke-family",
+      "Name": "Vinsmoke Family",
+      "Kind": "organization",
+      "JapaneseName": "ヴィンスモーク家",
+      "RomanizedName": "Vinsumōku-ke",
+      "EnglishName": "Vinsmoke Family",
+      "DebutChapter": 43,
+      "DebutEpisode": 20,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Vinsmoke Judge",
+          "CharacterId": null,
+          "Role": "Patriarch",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Germa Kingdom",
+          "OrganizationId": null,
+          "Current": true
+        },
+        {
+          "Name": "Germa 66",
+          "OrganizationId": "germa-66",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "sanji",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "watchdog-unit-of-the-law",
+      "Name": "Watchdog Unit of the Law",
+      "Kind": "organization",
+      "JapaneseName": "法の番犬部隊",
+      "RomanizedName": "Hō no Banken Butai",
+      "EnglishName": "Courthouse Guard Dog Unit",
+      "DebutChapter": 380,
+      "DebutEpisode": 267,
+      "Status": null,
+      "Occupation": "Guardians of Enies Lobby",
+      "Residency": "Enies Lobby",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Baskerville",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "wci-31",
+      "Name": "WCI 31",
+      "Kind": "organization",
+      "JapaneseName": "WCI（ダブリューシーアイ）31（サーティーワン）",
+      "RomanizedName": "Daburyū-Shī-Ai Sātī-Wan",
+      "EnglishName": "WCI 31",
+      "DebutChapter": 880,
+      "DebutEpisode": 852,
+      "Status": null,
+      "Occupation": "Head Chefs",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [
+        {
+          "Name": "Totto Land",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "whitebeard-pirates",
+      "Name": "Whitebeard Pirates",
+      "Kind": "crew",
+      "JapaneseName": "白ひげ海賊団",
+      "RomanizedName": "Shirohige Kaizokudan",
+      "EnglishName": "Whitebeard Pirates",
+      "DebutChapter": 154,
+      "DebutEpisode": 91,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 7480000000,
+      "TotalBountyAtLeast": false,
+      "Ships": [
+        "Moby Dick (Destroyed) †"
+      ],
+      "Leaders": [
+        {
+          "Name": "Edward Newgate",
+          "CharacterId": "edward-newgate",
+          "Role": "Captain",
+          "Current": false
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "blamenco",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "edward-newgate",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "jozu",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "portgas-d-ace",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "squard",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "whitey-bay",
+          "Current": true,
+          "Note": null
+        },
+        {
+          "CharacterId": "izou",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kouzuki-oden",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "kouzuki-toki",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "polo-marco",
+          "Current": false,
+          "Note": "former"
+        },
+        {
+          "CharacterId": "vista",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "world-economy-news-paper",
+      "Name": "World Economy News Paper",
+      "Kind": "organization",
+      "JapaneseName": "世界経済新聞",
+      "RomanizedName": "Sekai Keizai Shinbun",
+      "EnglishName": "World Economic Journal",
+      "DebutChapter": 96,
+      "DebutEpisode": null,
+      "Status": null,
+      "Occupation": "Newspaper Company",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Morgans",
+          "CharacterId": "morgans",
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "morgans",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    },
+    {
+      "id": "world-government",
+      "Name": "World Government",
+      "Kind": "organization",
+      "JapaneseName": "世界政府",
+      "RomanizedName": "Sekai Seifu",
+      "EnglishName": "World Government",
+      "DebutChapter": 142,
+      "DebutEpisode": 91,
+      "Status": null,
+      "Occupation": "Global aristocratic totalitarian regime (absolute monarchy)",
+      "Residency": "Mary Geoise (Capital)",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Nerona Imu",
+          "CharacterId": "nerona-imu",
+          "Role": "Leader(s)",
+          "Current": true
+        },
+        {
+          "Name": "Five Elders",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        },
+        {
+          "Name": "World Nobles",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        },
+        {
+          "Name": "Kong",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Blue Planet",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "donquixote-doflamingo",
+          "Current": true,
+          "Note": "secret"
+        },
+        {
+          "CharacterId": "nerona-imu",
+          "Current": true,
+          "Note": "Nerona Family"
+        },
+        {
+          "CharacterId": "donquixote-rosinante",
+          "Current": false,
+          "Note": "former"
+        }
+      ]
+    },
+    {
+      "id": "world-noble",
+      "Name": "World Noble",
+      "Kind": "organization",
+      "JapaneseName": "世界貴族",
+      "RomanizedName": "Sekai Kizoku",
+      "EnglishName": "World Noble",
+      "DebutChapter": 233,
+      "DebutEpisode": 151,
+      "Status": null,
+      "Occupation": "Global-class Nobles",
+      "Residency": null,
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Five Elders",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "World Government",
+          "OrganizationId": "world-government",
+          "Current": true
+        }
+      ],
+      "Members": [
+        {
+          "CharacterId": "manmayer-gunko",
+          "Current": true,
+          "Note": "Manmayer Family"
+        },
+        {
+          "CharacterId": "rimoshifu-killingham",
+          "Current": true,
+          "Note": "Rimoshifu Family"
+        },
+        {
+          "CharacterId": "shepherd-sommers",
+          "Current": true,
+          "Note": "Shepherd Family"
+        },
+        {
+          "CharacterId": "shanks",
+          "Current": false,
+          "Note": "Figarland Family; former"
+        }
+      ]
+    },
+    {
+      "id": "worst-generation",
+      "Name": "Worst Generation",
+      "Kind": "organization",
+      "JapaneseName": "最悪の世代",
+      "RomanizedName": "Saiaku no Sedai",
+      "EnglishName": "Worst Generation",
+      "DebutChapter": 498,
+      "DebutEpisode": 392,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 15977000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [],
+      "Leaders": [],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "yakuza",
+      "Name": "Yakuza",
+      "Kind": "organization",
+      "JapaneseName": "ヤクザ",
+      "RomanizedName": "Yakuza",
+      "EnglishName": "Yakuza",
+      "DebutChapter": 919,
+      "DebutEpisode": 909,
+      "Status": null,
+      "Occupation": null,
+      "Residency": "Wano Country",
+      "TotalBounty": null,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Nekomamushi",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": true
+        },
+        {
+          "Name": "Denjiro ‡",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": false
+        },
+        {
+          "Name": "Hyougoro ‡",
+          "CharacterId": null,
+          "Role": "Leader(s)",
+          "Current": false
+        }
+      ],
+      "Affiliations": [
+        {
+          "Name": "Kurozumi Family",
+          "OrganizationId": "kurozumi-family",
+          "Current": true
+        },
+        {
+          "Name": "Kouzuki Family",
+          "OrganizationId": "kouzuki-family",
+          "Current": true
+        },
+        {
+          "Name": "Underworld",
+          "OrganizationId": null,
+          "Current": true
+        }
+      ],
+      "Members": []
+    },
+    {
+      "id": "yes-pirates",
+      "Name": "Yes Pirates",
+      "Kind": "crew",
+      "JapaneseName": "イエス海賊団",
+      "RomanizedName": "Iesu Kaizokudan",
+      "EnglishName": "Yes Pirates",
+      "DebutChapter": 96,
+      "DebutEpisode": 48,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 3000000,
+      "TotalBountyAtLeast": false,
+      "Ships": [],
+      "Leaders": [
+        {
+          "Name": "Billy",
+          "CharacterId": null,
+          "Role": "Captain",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": []
+    },
+    {
+      "id": "yonta-maria-grand-fleet",
+      "Name": "Yonta Maria Grand Fleet",
+      "Kind": "crew",
+      "JapaneseName": "ヨンタマリア大船団",
+      "RomanizedName": "Yonta Maria Dai-sendan",
+      "EnglishName": "Yonta Maria Fleet",
+      "DebutChapter": 704,
+      "DebutEpisode": 633,
+      "Status": null,
+      "Occupation": null,
+      "Residency": null,
+      "TotalBounty": 148000000,
+      "TotalBountyAtLeast": true,
+      "Ships": [
+        "Yonta Maria"
+      ],
+      "Leaders": [
+        {
+          "Name": "Orlumbus",
+          "CharacterId": "orlumbus",
+          "Role": "Admiral",
+          "Current": true
+        }
+      ],
+      "Affiliations": [],
+      "Members": [
+        {
+          "CharacterId": "orlumbus",
+          "Current": true,
+          "Note": null
+        }
+      ]
+    }
   ]
 }

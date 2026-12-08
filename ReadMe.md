@@ -19,14 +19,14 @@ src/
   config/            environment variables and Cloudinary setup
   routes/            URL -> controller
   controllers/       read the request / write the response
-  services/          business logic (chapters, volumes, arcs, characters, image upload)
+  services/          business logic (chapters, volumes, arcs, characters, devil fruits, organizations, image upload)
   repositories/      data access: JSON store repositories, and repositories/postgres/ (PostgreSQL via Kysely)
   db/                PostgreSQL: connection, migrations/, migrate.js, seed.js, rows.js (row <-> object mapping)
   middlewares/       security headers and CORS, HTTP cache, auth (API key), upload, validation (Joi), error handling
   schemas/           Joi schemas (query and body validation)
   utils/             pagination, errors, atomic file writes
   scripts/           scraping and one-off scripts (not used by the server)
-data/data.json       chapters, volumes, arcs, characters and devil fruits (also the seed for PostgreSQL)
+data/data.json       chapters, volumes, arcs, characters, devil fruits and organizations (also the seed for PostgreSQL)
 docker/postgres/     init.sql: creates the limited user onepiece_app (dev only)
 docker-compose.yml   local PostgreSQL 17
 test/                node:test tests
@@ -89,9 +89,10 @@ Without `DATABASE_URL` the server reads and writes `data/data.json` and prints `
   docker compose up -d      # PostgreSQL 17 on localhost:5432 (owner onepiece, limited user onepiece_app)
   pnpm scrap:characters     # 1. characters into data/data.json
   pnpm scrap:fruits         # 2. devil fruits into data/data.json
-  pnpm db:migrate           # 3. creates the tables (pnpm db:migrate --down reverts the last migration)
-  pnpm db:seed              # 4. loads data/data.json into PostgreSQL (idempotent, never deletes)
-  pnpm dev                  # 5. server (with DATABASE_URL set in .env)
+  pnpm scrap:organizations  # 3. crews and organizations into data/data.json
+  pnpm db:migrate           # 4. creates the tables (pnpm db:migrate --down reverts the last migration)
+  pnpm db:seed              # 5. loads data/data.json into PostgreSQL (idempotent, never deletes)
+  pnpm dev                  # 6. server (with DATABASE_URL set in .env)
 ```
 Local values for `.env` (dev-only passwords, from `docker/postgres/init.sql`):
 
@@ -99,7 +100,7 @@ Local values for `.env` (dev-only passwords, from `docker/postgres/init.sql`):
 DATABASE_URL=postgres://onepiece_app:onepiece_app@localhost:5432/onepiece
 DATABASE_MIGRATION_URL=postgres://onepiece:onepiece@localhost:5432/onepiece
 ```
-`data/data.json` stays the seed: the scrapers write there, not into the database. `pnpm db:seed` runs in one transaction, updates existing rows and never deletes chapters, volumes, arcs or characters (those created with POST survive).
+`data/data.json` stays the seed: the scrapers write there, not into the database. `pnpm db:seed` runs in one transaction, updates existing rows and never deletes chapters, volumes, arcs or characters (those created with POST survive). The members of each organization are replaced by the ones in the file.
 
 Integration tests (compare the PostgreSQL repositories with the JSON ones, duplicate chapter `409` and an SQL injection check). They truncate the tables, so use a throwaway database:
 
@@ -183,11 +184,22 @@ Run `pnpm scrap:characters` first (it fails otherwise). Fetches every page using
 
 Order: `pnpm scrap:fruits` -> `pnpm images:fruits` -> `pnpm db:migrate` -> `pnpm db:seed`.
 
+### Organizations
+
+```bash
+  pnpm scrap:organizations             # downloads crew and organization infoboxes and saves
+  pnpm scrap:organizations --dry-run   # shows totals and the Straw Hat Pirates, Marines and Seven Warlords of the Sea without saving
+```
+Run `pnpm scrap:characters` first (it fails otherwise). Fetches the pages that use `Template:Crew Box` (`crew`), `Template:Organization Box` (`organization`) and `Template:Simple Box` (`organization`, only the pages of the categories `Antagonist Groups`, `Former Groups`, `Pirate Groups`, `Marine Groups`, `World Government Groups` and `Underworld Groups`: that template is also used for concepts like Belly), plus the pages of those categories (`list=categorymembers`) and the redirects of the affiliation names (`action=query&redirects=1`), all through the wiki's official API. Only groups with a manga debut (`Chapter <n>`) are kept. The fields are read by their label on the wiki (`Captain`, `Leader(s)`, `Fleet Admiral`, `Affiliation`, `Total Bounty`, `Main Ship`...), because the infobox has generic field names. The members come from the `Affiliations` of each character. It prints the totals per `Kind`, the linked memberships and how many affiliations have no group, and it never saves an empty result.
+
+Order for the groups: `pnpm scrap:characters` -> `pnpm scrap:organizations` -> `pnpm db:migrate` -> `pnpm db:seed`.
+
 What it stores in `data/data.json`:
 - `Chapters`: every chapter, now also with `TextJapanese` and `TextRomaji`.
 - `Arcs`: one entry per story arc (see [Arcs](#arcs)).
 - `Characters`: manga characters with bounties (see [Characters](#characters)).
 - `DevilFruits`: manga devil fruits with their users (see [Devil Fruits](#devil-fruits)).
+- `Organizations`: manga crews and organizations with leaders and members (see [Organizations](#organizations)).
 - `Volumes`: one entry per volume with `Japan` and `US` editions (`Title`, `ReleaseDate` as `YYYY-MM-DD`, `Pages`, `Isbn`), `CoverCharacters` and the numbers of its `Chapters`.
 
 ## API Reference
@@ -434,6 +446,7 @@ Data that `pnpm scrap:characters` stores in `data/data.json` (`Characters`), sor
 | `affiliation` | `string` | substring match (case-insensitive) against `Affiliations` | `true` | - | - | - |
 | `fruit` | `string` | id of a devil fruit (e.g. `mera-mera-no-mi`): characters who have or had it | `true` | - | - | - |
 | `fruitType` | `string` | `Paramecia`, `Zoan`, `Logia` or `Unknown` (case-insensitive): characters with at least one fruit of that type, current or former | `true` | - | - | - |
+| `organization` | `string` | id of a crew or organization (e.g. `straw-hat-pirates`): its members, current and former | `true` | - | - | - |
 | `arc` | `string` | id of an arc (e.g. `wano-country`): characters whose debut is in that arc | `true` | - | - | - |
 | `saga` | `string` | name of a saga (e.g. `East Blue`, case-insensitive): characters whose debut arc belongs to it | `true` | - | - | - |
 | `minBounty` | `integer` | `Bounty` greater than or equal to this value (`Bounty: null` is excluded) | `true` | `0` | - | - |
@@ -442,7 +455,7 @@ Data that `pnpm scrap:characters` stores in `data/data.json` (`Characters`), sor
 
 All filters can be combined (logical AND). Answers `400` on invalid query parameters (also when `minBounty` is greater than `maxBounty`).
 
-Two different `404`: `fruit` or `arc` with an id that does not exist answers `devil fruit <id> not found` / `arc <id> not found` (a mistyped id), while a valid filter without results, or no characters at all, answers `"No items found"`.
+Two different `404`: `fruit`, `organization` or `arc` with an id that does not exist answers `devil fruit <id> not found` / `organization <id> not found` / `arc <id> not found` (a mistyped id), while a valid filter without results, or no characters at all, answers `"No items found"`.
 
 Examples:
 
@@ -450,6 +463,7 @@ Examples:
   GET /api/v1/characters?fruit=mera-mera-no-mi                   # who has or had the Mera Mera no Mi
   GET /api/v1/characters?fruitType=Logia&minBounty=100000000     # Logia users with a bounty over 100 million
   GET /api/v1/characters?arc=wano-country                        # characters that debut in Wano
+  GET /api/v1/characters?organization=cross-guild&fruitType=Logia # Cross Guild members (current and former) with a Logia fruit
 ```
 
 ```json
@@ -501,6 +515,9 @@ Examples:
       "Current": true
     }
   ],
+  "Organizations": [
+    { "id": "straw-hat-pirates", "Name": "Straw Hat Pirates", "Kind": "crew", "Current": true }
+  ],
   "DebutChapter": 1,
   "DebutEpisode": 1,
   "DebutArc": {
@@ -515,6 +532,7 @@ Examples:
 - `Bounty: null` with `HasBounty: true`: the current bounty on the wiki is `Unknown` (such as Monkey D. Dragon or Silvers Rayleigh). With `HasBounty: false`: the character has no bounty.
 - `BountyAtLeast`: `true` when the current bounty is stated as `"At least ..."`.
 - `BountyStars`: number of Cross Guild stars (`★`, 1-5) when applicable, otherwise `null`.
+- `Organizations`: the crews and organizations the character belongs or belonged to, `{ id, Name, Kind, Current }` (current first, then by `Name`; `[]` if none). It comes from the `Members` of the `Organizations` key (see [Organizations](#organizations)); `Affiliations` is the text of the wiki and does not change.
 - `DebutArc`: `{ id, Arc, Saga }` calculated dynamically from `DebutChapter` and the stored `Arcs` (or `null` when arcs are not loaded or no arc matches).
 
 ## Devil Fruits
@@ -582,8 +600,113 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
 - `Forms`: transformation forms of the user (mostly Zoan), each `{ Name, Image, ImageOriginal }` (for example `Beast Form`, `Human-Beast Form`). It is `[]` when there are none.
 - `Image` / `ImageOriginal`: like `Cover` / `CoverOriginal`, `Image` is the Cloudinary image **reduced** (600 px wide, automatic quality and format) and `ImageOriginal` is the full size one. They also apply to each form. A fruit without image has `Image: null` and no `ImageOriginal`; if the images were saved with `--wiki-urls`, `Image` is the URL of the wiki and there is no `ImageOriginal`.
 
+## Organizations
+
+Crews (`Kind: "crew"`) and organizations (`Kind: "organization"`: Marines, Cross Guild, Baroque Works...) of the manga, with their leaders and members linked to the characters. Data that `pnpm scrap:organizations` stores in `data/data.json` (`Organizations`), sorted alphabetically by `Name` unless `sort` says otherwise.
+
+#### Get all organizations
+
+```http
+  GET /api/v1/organizations
+```
+| Parameter | Type | Description | optional | min | max | default |
+| :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
+| `page` | `integer` | select a page | `true` | `1` | - | `1` |
+| `perPage` | `integer` | amount of elements per page | `true` | `1` | `10` | `10` |
+| `kind` | `string` | `crew` or `organization` (case-insensitive) | `true` | - | - | - |
+| `name` | `string` | substring match (case-insensitive) across `Name`, `EnglishName` and `JapaneseName` | `true` | - | - | - |
+| `status` | `string` | exact match (case-insensitive) against `Status` (e.g. `Active`, `Disbanded`) | `true` | - | - | - |
+| `sort` | `string` | `name` (A-Z), `debut` (by `DebutChapter`, ascending) or `members` (most current members first) | `true` | - | - | `name` |
+
+All filters can be combined. Answers `400` on invalid query parameters and `404` (`"No items found"`) if there are no organizations or none match.
+
+```json
+{
+  "organizations": [ { "...": "see below" } ],
+  "totalItems": 188,
+  "pages": 19,
+  "dataPerPage": 10,
+  "currentPage": 1
+}
+```
+
+#### Get an organization
+
+```http
+  GET /api/v1/organizations/:id
+```
+`id` is lowercase words joined by hyphens, e.g. `seven-warlords-of-the-sea` (`400` if malformed, `404` `organization <id> not found` if it does not exist).
+
+```json
+{
+  "id": "seven-warlords-of-the-sea",
+  "Name": "Seven Warlords of the Sea",
+  "Kind": "organization",
+  "JapaneseName": "王下七武海",
+  "RomanizedName": "Ōka Shichibukai",
+  "EnglishName": "Seven Warlords of the Sea",
+  "DebutChapter": 49,
+  "DebutEpisode": 23,
+  "Status": "Disbanded",
+  "Occupation": "Sanctioned Privateers",
+  "Residency": null,
+  "TotalBounty": 871000000,
+  "TotalBountyAtLeast": true,
+  "Ships": [],
+  "Leaders": [],
+  "Affiliations": [
+    { "Name": "World Government", "OrganizationId": "world-government", "Current": false }
+  ],
+  "MemberCount": 9,
+  "CurrentMemberCount": 0
+}
+```
+(The counts are illustrative.)
+
+- `Kind`: `crew` (pages of `Template:Crew Box`) or `organization` (`Template:Organization Box`, and the groups of `Template:Simple Box`).
+- `Status`: the one on the wiki; `Disbanded` when the wiki lists the group as a former one and has no status; otherwise `null`.
+- `TotalBounty` / `TotalBountyAtLeast`: first amount of the total bounty of the group (`TotalBountyAtLeast` is `true` when it is stated as `"At least ..."`), or `null`.
+- `Leaders`: `{ Name, CharacterId, Role, Current }`. `Role` is the title on the wiki (`Captain`, `Leader(s)`, `Fleet Admiral`...); `Current` is `false` for former leaders (the Marines list Sakazuki as current and Sengoku as former). `CharacterId` is `null` when the leader is not in our characters.
+- `Affiliations`: `{ Name, OrganizationId, Current }`, the groups this one belongs to. `OrganizationId` is `null` when the name is not a group of ours (the text is kept anyway, e.g. `Vinsmoke Family, Germa Kingdom`).
+- `MemberCount` / `CurrentMemberCount`: all members (current and former) and only the current ones. The list itself is in `/members`.
+
+#### Get the members of an organization
+
+```http
+  GET /api/v1/organizations/:id/members
+```
+The characters that belong or belonged to the group: same answer as `GET /api/v1/characters` (`characters`, `totalItems`...), with the `Organizations` field showing each character's `Current` flag.
+
+| Parameter | Type | Description | optional | min | max | default |
+| :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
+| `page` | `integer` | select a page | `true` | `1` | - | `1` |
+| `perPage` | `integer` | amount of elements per page | `true` | `1` | `10` | `10` |
+| `sort` | `string` | `name` (A-Z) or `bounty` (highest first, `null` bounties at the end) | `true` | - | - | `name` |
+| `current` | `boolean` | `true` only the current members, `false` only the former ones; without it, all of them | `true` | - | - | - |
+
+`404` `organization <id> not found` for an unknown organization, and `404` `"No items found"` when no member matches (e.g. `current=true` in a disbanded group). Only characters of our `Characters` (those with a bounty or a Devil Fruit) can be members: the membership comes from their `Affiliations` text, resolving the wiki redirects of the names and comparing them exactly with the title of the group. An affiliation that is not a group (a place, a ship) stays only as text in `Affiliations`.
+
+```http
+  GET /api/v1/organizations/seven-warlords-of-the-sea/members                # every warlord: current and former
+  GET /api/v1/organizations/seven-warlords-of-the-sea/members?current=false  # only the former ones
+```
+
+#### Organizations in the characters
+
+Each character has `Organizations: [{ id, Name, Kind, Current }]` (current first, then by `Name`; `[]` if none). `Affiliations` (the text of the wiki) does not change. Illustrative example:
+
+```json
+"Organizations": [
+  { "id": "cross-guild", "Name": "Cross Guild", "Kind": "organization", "Current": true },
+  { "id": "baroque-works", "Name": "Baroque Works", "Kind": "organization", "Current": false },
+  { "id": "seven-warlords-of-the-sea", "Name": "Seven Warlords of the Sea", "Kind": "organization", "Current": false }
+]
+```
+
+`GET /api/v1/characters?organization=<id>` returns the members (current and former) of a group and can be combined with the other filters (see [Characters](#characters)).
+
 ## Credits and sources
 
-- The text data (chapters, volumes, arcs, characters, devil fruits) comes from the [One Piece Wiki](https://onepiece.fandom.com) (Fandom). Its content is available under the [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/) license and it is obtained through the wiki's official MediaWiki API.
+- The text data (chapters, volumes, arcs, characters, devil fruits, crews and organizations) comes from the [One Piece Wiki](https://onepiece.fandom.com) (Fandom). Its content is available under the [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/) license and it is obtained through the wiki's official MediaWiki API.
 - The images (volume covers, devil fruits, chapters) are also obtained from the One Piece Wiki and are the property of Eiichiro Oda / Shueisha.
 - This project is not affiliated with, endorsed by or sponsored by the One Piece Wiki, Fandom, Eiichiro Oda or Shueisha. It is a non-profit project.

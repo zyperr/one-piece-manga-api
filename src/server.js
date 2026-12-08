@@ -9,11 +9,13 @@ import { createVolumesRepository } from "./repositories/volumes.repository.js";
 import { createArcsRepository } from "./repositories/arcs.repository.js";
 import { createCharactersRepository } from "./repositories/characters.repository.js";
 import { createDevilFruitsRepository } from "./repositories/devilFruits.repository.js";
+import { createOrganizationsRepository } from "./repositories/organizations.repository.js";
 import { createChaptersRepository as createPgChaptersRepository } from "./repositories/postgres/chapters.repository.js";
 import { createVolumesRepository as createPgVolumesRepository } from "./repositories/postgres/volumes.repository.js";
 import { createArcsRepository as createPgArcsRepository } from "./repositories/postgres/arcs.repository.js";
 import { createCharactersRepository as createPgCharactersRepository } from "./repositories/postgres/characters.repository.js";
 import { createDevilFruitsRepository as createPgDevilFruitsRepository } from "./repositories/postgres/devilFruits.repository.js";
+import { createOrganizationsRepository as createPgOrganizationsRepository } from "./repositories/postgres/organizations.repository.js";
 import { uploadVolumeCover } from "./services/images.service.js";
 import { isCloudinaryConfigured } from "./config/cloudinary.js";
 
@@ -26,6 +28,7 @@ function buildRepositories() {
             arcsRepository: createPgArcsRepository(db),
             charactersRepository: createPgCharactersRepository(db),
             devilFruitsRepository: createPgDevilFruitsRepository(db),
+            organizationsRepository: createPgOrganizationsRepository(db),
             healthCheck: createPgHealthCheck(db),
             healthDatabase: "postgres",
         };
@@ -38,6 +41,7 @@ function buildRepositories() {
         arcsRepository: createArcsRepository(store),
         charactersRepository: createCharactersRepository(store),
         devilFruitsRepository: createDevilFruitsRepository(store),
+        organizationsRepository: createOrganizationsRepository(store),
         healthCheck: createJsonHealthCheck(store),
         healthDatabase: "json",
     };

@@ -10,6 +10,7 @@ import { createVolumesRepository } from "../src/repositories/volumes.repository.
 import { createArcsRepository } from "../src/repositories/arcs.repository.js";
 import { createCharactersRepository } from "../src/repositories/characters.repository.js";
 import { createDevilFruitsRepository } from "../src/repositories/devilFruits.repository.js";
+import { createOrganizationsRepository } from "../src/repositories/organizations.repository.js";
 
 // the repositories of a data file, as src/server.js wires them
 const repositories = (file) => {
@@ -20,6 +21,7 @@ const repositories = (file) => {
         arcsRepository: createArcsRepository(store),
         charactersRepository: createCharactersRepository(store),
         devilFruitsRepository: createDevilFruitsRepository(store),
+        organizationsRepository: createOrganizationsRepository(store),
     };
 };
 
@@ -113,6 +115,31 @@ const devilFruits = [
     { id: "ushi-ushi-no-mi-model-giraffe", Name: "Ushi Ushi no Mi, Model: Giraffe", JapaneseName: "ウシウシの実 モデル\"キリン\"", EnglishName: null, Meaning: null, Type: "Zoan", SubType: null, DebutChapter: 506, DebutEpisode: null, FruitDebutChapter: null, Image: "https://static.wikia.nocookie.net/onepiece/images/giraffe.png", Forms: [], Users: [] },
 ];
 
+// crews and organizations of the characters above (stored out of order on purpose: the API sorts them)
+const member = (CharacterId, Current = true, Note = null) => ({ CharacterId, Current, Note });
+const organization = (id, Name, Kind, DebutChapter, extra = {}) => ({
+    id, Name, Kind, JapaneseName: null, RomanizedName: null, EnglishName: null, DebutChapter, DebutEpisode: null, Status: "Active",
+    Occupation: null, Residency: null, TotalBounty: null, TotalBountyAtLeast: false, Ships: [], Leaders: [], Affiliations: [], Members: [], ...extra,
+});
+const organizations = [
+    organization("sun-pirates", "Sun Pirates", "crew", 25, { Status: "Disbanded", Members: [member("jinbe", false, "former")] }),
+    organization("cross-guild", "Cross Guild", "organization", 1058, {
+        EnglishName: "Cross Guild",
+        Members: [member("crocodile"), member("buggy"), member("alvida")],
+        Leaders: [{ Name: "Buggy", CharacterId: "buggy", Role: "Leader", Current: true }],
+    }),
+    organization("straw-hat-pirates", "Straw Hat Pirates", "crew", 1, {
+        JapaneseName: "麦わらの一味",
+        TotalBounty: 8816001000,
+        TotalBountyAtLeast: true,
+        Ships: ["Going Merry", "Thousand Sunny"],
+        Leaders: [{ Name: "Monkey D. Luffy", CharacterId: "monkey-d-luffy", Role: "Captain", Current: true }],
+        Affiliations: [{ Name: "Cross Guild", OrganizationId: "cross-guild", Current: false }],
+        Members: [member("monkey-d-luffy"), member("roronoa-zoro"), member("nami"), member("usopp"), member("sanji"), member("jinbe")],
+    }),
+    organization("baroque-works", "Baroque Works", "organization", 24, { Status: "Disbanded", Members: [member("crocodile", false, "former")] }),
+];
+
 let server, base, dataFile, uploads;
 
 const fakeImageService = {
@@ -136,7 +163,7 @@ const post = (body, headers = { "x-api-key": API_KEY }) => fetch(`${base}/api/v1
 before(async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-api-"));
     dataFile = path.join(dir, "data.json");
-    await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes, Arcs: arcs, Characters: characters, DevilFruits: devilFruits }));
+    await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes, Arcs: arcs, Characters: characters, DevilFruits: devilFruits, Organizations: organizations }));
     uploads = [];
     const app = createApp({
         ...repositories(dataFile),
@@ -590,6 +617,170 @@ test("GET /api/v1/devil-fruits validates params (400) and answers 404 for unknow
     assert.equal(empty.status, 404);
     assert.equal((await empty.json()).error, "No items found");
     assert.equal((await fetch(`${base}/api/v1/devil-fruits?type=Logia&subType=Mythical`)).status, 404);
+});
+
+// ---- organizations ----
+
+const orgIds = async (query = "") => (await (await fetch(`${base}/api/v1/organizations?${query}`)).json()).organizations.map((o) => o.id);
+
+test("GET /api/v1/organizations lists sorted by Name with the member counts and without the Members list, and paginates", async () => {
+    const res = await fetch(`${base}/api/v1/organizations`);
+    const json = await res.json();
+    assert.equal(res.status, 200);
+    assert.deepEqual(json.organizations.map((o) => o.id), ["baroque-works", "cross-guild", "straw-hat-pirates", "sun-pirates"]);
+    assert.equal(json.totalItems, 4);
+    assert.equal(json.pages, 1);
+    assert.equal(json.currentPage, 1);
+    assert.equal(json.dataPerPage, 4);
+
+    const straw = json.organizations.find((o) => o.id === "straw-hat-pirates");
+    assert.equal(straw.MemberCount, 6);
+    assert.equal(straw.CurrentMemberCount, 6);
+    assert.equal("Members" in straw, false);
+    const sun = json.organizations.find((o) => o.id === "sun-pirates");
+    assert.equal(sun.MemberCount, 1);
+    assert.equal(sun.CurrentMemberCount, 0);
+
+    const page2 = await (await fetch(`${base}/api/v1/organizations?perPage=3&page=2`)).json();
+    assert.deepEqual(page2.organizations.map((o) => o.id), ["sun-pirates"]);
+    assert.equal((await fetch(`${base}/api/v1/organizations?page=3`)).status, 404);
+});
+
+test("GET /api/v1/organizations filters by kind, name, status and combines them", async () => {
+    assert.deepEqual(await orgIds("kind=crew"), ["straw-hat-pirates", "sun-pirates"]);
+    assert.deepEqual(await orgIds("kind=ORGANIZATION"), ["baroque-works", "cross-guild"]);
+    assert.deepEqual(await orgIds("name=works"), ["baroque-works"]);
+    assert.deepEqual(await orgIds("name=%E9%BA%A6"), ["straw-hat-pirates"]); // JapaneseName
+    assert.deepEqual(await orgIds("name=cross"), ["cross-guild"]); // Name and EnglishName
+    assert.deepEqual(await orgIds("status=disbanded"), ["baroque-works", "sun-pirates"]);
+    assert.deepEqual(await orgIds("kind=crew&status=DISBANDED"), ["sun-pirates"]);
+    assert.deepEqual(await orgIds("kind=organization&status=active&name=guild"), ["cross-guild"]);
+
+    const empty = await fetch(`${base}/api/v1/organizations?kind=crew&name=guild`);
+    assert.equal(empty.status, 404);
+    assert.equal((await empty.json()).error, "No items found");
+});
+
+test("GET /api/v1/organizations sorts by name (default), debut chapter and current members", async () => {
+    assert.deepEqual(await orgIds("sort=name"), ["baroque-works", "cross-guild", "straw-hat-pirates", "sun-pirates"]);
+    assert.deepEqual(await orgIds("sort=debut"), ["straw-hat-pirates", "baroque-works", "sun-pirates", "cross-guild"]);
+    // most current members first; a tie (0 and 0) is ordered by Name
+    assert.deepEqual(await orgIds("sort=members"), ["straw-hat-pirates", "cross-guild", "baroque-works", "sun-pirates"]);
+});
+
+test("GET /api/v1/organizations validates query params (400)", async () => {
+    for (const q of ["kind=gang", "sort=size", "page=0", "perPage=11", "name=", "status="]) {
+        assert.equal((await fetch(`${base}/api/v1/organizations?${q}`)).status, 400, q);
+    }
+});
+
+test("GET /api/v1/organizations/:id returns the organization and 404s or 400s on a bad id", async () => {
+    const res = await fetch(`${base}/api/v1/organizations/straw-hat-pirates`);
+    const json = await res.json();
+    assert.equal(res.status, 200);
+    assert.equal(json.Kind, "crew");
+    assert.equal(json.TotalBounty, 8816001000);
+    assert.equal(json.TotalBountyAtLeast, true);
+    assert.deepEqual(json.Ships, ["Going Merry", "Thousand Sunny"]);
+    assert.deepEqual(json.Leaders, [{ Name: "Monkey D. Luffy", CharacterId: "monkey-d-luffy", Role: "Captain", Current: true }]);
+    assert.deepEqual(json.Affiliations, [{ Name: "Cross Guild", OrganizationId: "cross-guild", Current: false }]);
+    assert.equal(json.MemberCount, 6);
+    assert.equal("Members" in json, false);
+
+    const missing = await fetch(`${base}/api/v1/organizations/missing`);
+    assert.equal(missing.status, 404);
+    assert.equal((await missing.json()).error, "organization missing not found");
+    assert.equal((await fetch(`${base}/api/v1/organizations/Not_An_Id`)).status, 400);
+});
+
+test("GET /api/v1/organizations/:id/members returns all the members, only the current or only the former ones", async () => {
+    const members = async (id, query = "") => (await (await fetch(`${base}/api/v1/organizations/${id}/members?${query}`)).json()).characters;
+
+    const all = await members("cross-guild");
+    assert.deepEqual(all.map((c) => c.id), ["alvida", "buggy", "crocodile"]);
+    assert.deepEqual(all.find((c) => c.id === "crocodile").Organizations, [
+        { id: "cross-guild", Name: "Cross Guild", Kind: "organization", Current: true },
+        { id: "baroque-works", Name: "Baroque Works", Kind: "organization", Current: false },
+    ]);
+
+    // the former members are included by default, with their Current flag
+    assert.deepEqual((await members("sun-pirates")).map((c) => c.id), ["jinbe"]);
+    assert.deepEqual((await members("baroque-works", "current=false")).map((c) => c.id), ["crocodile"]);
+    assert.deepEqual((await members("straw-hat-pirates", "current=true&perPage=3&page=2")).map((c) => c.id), ["roronoa-zoro", "sanji", "usopp"]);
+    assert.deepEqual((await members("straw-hat-pirates", "sort=bounty&perPage=2")).map((c) => c.id), ["monkey-d-luffy", "roronoa-zoro"]);
+
+    const noCurrent = await fetch(`${base}/api/v1/organizations/baroque-works/members?current=true`);
+    assert.equal(noCurrent.status, 404);
+    assert.equal((await noCurrent.json()).error, "No items found");
+
+    const missing = await fetch(`${base}/api/v1/organizations/missing/members`);
+    assert.equal(missing.status, 404);
+    assert.equal((await missing.json()).error, "organization missing not found");
+    for (const [id, q] of [["Not_An_Id", ""], ["cross-guild", "current=maybe"], ["cross-guild", "sort=age"], ["cross-guild", "perPage=11"]]) {
+        assert.equal((await fetch(`${base}/api/v1/organizations/${id}/members?${q}`)).status, 400, `${id}?${q}`);
+    }
+});
+
+test("GET /api/v1/characters filters by organization, combines it with other filters and 404s on an unknown one", async () => {
+    const ids = async (query) => (await (await fetch(`${base}/api/v1/characters?${query}`)).json()).characters.map((c) => c.id);
+
+    assert.deepEqual(await ids("organization=cross-guild"), ["alvida", "buggy", "crocodile"]);
+    assert.deepEqual(await ids("organization=CROSS-guild"), ["alvida", "buggy", "crocodile"]);
+    assert.deepEqual(await ids("organization=baroque-works"), ["crocodile"]); // former members too
+    assert.deepEqual(await ids("organization=cross-guild&fruitType=Logia"), ["crocodile"]);
+    assert.deepEqual(await ids("organization=straw-hat-pirates&minBounty=1000000000"), ["jinbe", "monkey-d-luffy", "roronoa-zoro", "sanji"]);
+    assert.deepEqual(await ids("organization=straw-hat-pirates&minBounty=1000000000&sort=bounty"), ["monkey-d-luffy", "roronoa-zoro", "jinbe", "sanji"]);
+
+    const unknown = await fetch(`${base}/api/v1/characters?organization=missing-crew`);
+    assert.equal(unknown.status, 404);
+    assert.equal((await unknown.json()).error, "organization missing-crew not found");
+    const empty = await fetch(`${base}/api/v1/characters?organization=sun-pirates&status=deceased`);
+    assert.equal(empty.status, 404);
+    assert.equal((await empty.json()).error, "No items found");
+    assert.equal((await fetch(`${base}/api/v1/characters?organization=Not_An_Id`)).status, 400);
+});
+
+test("characters carry Organizations (current first, then by name) and [] when they have none", async () => {
+    const croc = await (await fetch(`${base}/api/v1/characters/crocodile`)).json();
+    assert.deepEqual(croc.Organizations, [
+        { id: "cross-guild", Name: "Cross Guild", Kind: "organization", Current: true },
+        { id: "baroque-works", Name: "Baroque Works", Kind: "organization", Current: false },
+    ]);
+    const jinbe = await (await fetch(`${base}/api/v1/characters/jinbe`)).json();
+    assert.deepEqual(jinbe.Organizations, [
+        { id: "straw-hat-pirates", Name: "Straw Hat Pirates", Kind: "crew", Current: true },
+        { id: "sun-pirates", Name: "Sun Pirates", Kind: "crew", Current: false },
+    ]);
+    assert.deepEqual(jinbe.Affiliations, ["Straw Hat Pirates", "Sun Pirates (former)"]); // the text list does not change
+    assert.deepEqual((await (await fetch(`${base}/api/v1/characters/sabo`)).json()).Organizations, []);
+
+    const list = await (await fetch(`${base}/api/v1/characters?perPage=10`)).json();
+    assert.ok(list.characters.every((c) => Array.isArray(c.Organizations)));
+});
+
+test("a data file without Organizations gives 404 on the organization endpoints and [] in the characters", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "op-orgs-empty-"));
+    const file = path.join(dir, "data.json");
+    await writeFile(file, JSON.stringify({ Characters: [characters[1]] }));
+    const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
+    const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
+    const url = `http://localhost:${s.address().port}`;
+    const list = await fetch(`${url}/api/v1/organizations`);
+    const members = await fetch(`${url}/api/v1/organizations/cross-guild/members`);
+    const character = await (await fetch(`${url}/api/v1/characters/monkey-d-luffy`)).json();
+    s.close();
+    assert.equal(list.status, 404);
+    assert.equal((await list.json()).error, "No items found");
+    assert.equal(members.status, 404);
+    assert.deepEqual(character.Organizations, []);
+});
+
+test("GET / lists the organization urls", async () => {
+    const json = await (await fetch(`${base}/`)).json();
+    const urls = json.urls.map((item) => item.url);
+    for (const suffix of ["/api/v1/organizations", "/api/v1/organizations/:id", "/api/v1/organizations/:id/members"]) {
+        assert.ok(urls.some((url) => url.endsWith(suffix)), suffix);
+    }
 });
 
 test("GET / lists the devil fruit urls", async () => {
