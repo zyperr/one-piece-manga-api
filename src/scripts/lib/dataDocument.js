@@ -25,10 +25,17 @@ export function assertNotEmpty(items, what) {
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Some errors have no message (e.g. pg's AggregateError when nothing listens on the port): fall back to codes and inner errors
+export function describeError(err) {
+    if (err?.message) return err.message;
+    const inner = (err?.errors ?? []).map((e) => e?.code || e?.message).filter(Boolean);
+    return [err?.code, ...inner].filter(Boolean).join(", ") || String(err);
+}
+
 // Entry point of a script: prints the error and sets the exit code instead of crashing with a stack trace
 export function runMain(main) {
     main().catch((err) => {
-        console.error("Error happened:", err.message);
+        console.error("Error happened:", describeError(err));
         process.exitCode = 1;
     });
 }
