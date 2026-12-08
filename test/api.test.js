@@ -101,11 +101,12 @@ const characters = [
     char("arlong", "Arlong", { Bounty: 20000000, Affiliations: ["Arlong Pirates"], DebutChapter: 22 }),
     char("crocodile", "Crocodile", { Alias: ["Mr. 0"], Bounty: 1965000000, DevilFruits: [{ Name: "Suna Suna no Mi", EnglishName: null, Meaning: null, Type: "Logia" }], Affiliations: ["Cross Guild", "Baroque Works (former)"], DebutChapter: 24 }),
     char("jinbe", "Jinbe", { Epithet: "Knight of the Sea", Bounty: 1100000000, Affiliations: ["Straw Hat Pirates", "Sun Pirates (former)"], DebutChapter: 25 }),
+    char("sabo", "Sabo", { Bounty: 602000000, DebutChapter: 14, Affiliations: ["Revolutionary Army"] }),
     char("alvida", "Alvida", { Bounty: 5000000, DevilFruits: [{ Name: "Sube Sube no Mi", EnglishName: null, Meaning: null, Type: "Paramecia" }], Affiliations: ["Alvida Pirates", "Cross Guild"], DebutChapter: 2 }),
 ];
 const devilFruits = [
     { id: "gomu-gomu-no-mi", Name: "Gomu Gomu no Mi", JapaneseName: null, EnglishName: "Gum-Gum Fruit", Meaning: "Rubber", Type: "Zoan", SubType: "Mythical", DebutChapter: 1, DebutEpisode: 4, FruitDebutChapter: 1, Image: "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/gomu-gomu-no-mi.png", Forms: [{ Name: "Gear Fifth", Image: "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/gomu-gomu-no-mi-gear-fifth.png" }, { Name: "No Image Form", Image: null }], Users: [{ Name: "Monkey D. Luffy", CharacterId: "monkey-d-luffy", Current: true, Note: null }] },
-    { id: "mera-mera-no-mi", Name: "Mera Mera no Mi", JapaneseName: null, EnglishName: "Flame-Flame Fruit", Meaning: "Sound of fire burning", Type: "Logia", SubType: null, DebutChapter: 158, DebutEpisode: 94, FruitDebutChapter: 700, Users: [{ Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null }] },
+    { id: "mera-mera-no-mi", Name: "Mera Mera no Mi", JapaneseName: null, EnglishName: "Flame-Flame Fruit", Meaning: "Sound of fire burning", Type: "Logia", SubType: null, DebutChapter: 158, DebutEpisode: 94, FruitDebutChapter: 700, Users: [{ Name: "Sabo", CharacterId: "sabo", Current: true, Note: null }, { Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null }] },
     { id: "bara-bara-no-mi", Name: "Bara Bara no Mi", JapaneseName: null, EnglishName: null, Meaning: null, Type: "Paramecia", SubType: null, DebutChapter: 9, DebutEpisode: 5, FruitDebutChapter: null, Users: [{ Name: "Buggy", CharacterId: "buggy", Current: true, Note: null }] },
     { id: "suna-suna-no-mi", Name: "Suna Suna no Mi", JapaneseName: null, EnglishName: null, Meaning: null, Type: "Logia", SubType: null, DebutChapter: 170, DebutEpisode: 103, FruitDebutChapter: null, Users: [{ Name: "Crocodile", CharacterId: "crocodile", Current: true, Note: null }] },
     { id: "sube-sube-no-mi", Name: "Sube Sube no Mi", JapaneseName: null, EnglishName: null, Meaning: null, Type: "Paramecia", SubType: null, DebutChapter: 98, DebutEpisode: 45, FruitDebutChapter: null, Users: [{ Name: "Alvida", CharacterId: "alvida", Current: true, Note: null }] },
@@ -369,15 +370,15 @@ test("GET /api/v1/characters lists sorted by Name and paginates", async () => {
     const json = await res.json();
     assert.equal(res.status, 200);
     assert.equal(json.characters.length, 10);
-    assert.equal(json.totalItems, 12);
+    assert.equal(json.totalItems, 13);
     assert.equal(json.pages, 2);
     assert.equal(json.dataPerPage, 10);
     assert.equal(json.currentPage, 1);
     assert.equal(json.characters[0].Name, "Alvida");
 
     const page2 = await (await fetch(`${base}/api/v1/characters?page=2`)).json();
-    assert.deepEqual(page2.characters.map((c) => c.Name), ["Silvers Rayleigh", "Usopp"]);
-    assert.equal(page2.dataPerPage, 2);
+    assert.deepEqual(page2.characters.map((c) => c.Name), ["Sanji", "Silvers Rayleigh", "Usopp"]);
+    assert.equal(page2.dataPerPage, 3);
     assert.equal((await fetch(`${base}/api/v1/characters?page=3`)).status, 404);
 });
 
@@ -392,7 +393,7 @@ test("GET /api/v1/characters filters by name, status, devilFruit, affiliation an
     assert.deepEqual(deceased.characters.map((c) => c.id), ["portgas-d-ace"]);
 
     const withFruit = await (await fetch(`${base}/api/v1/characters?devilFruit=true`)).json();
-    assert.equal(withFruit.totalItems, 5);
+    assert.equal(withFruit.totalItems, 6);
     assert.ok(withFruit.characters.every((c) => c.DevilFruits.length > 0));
 
     const withoutFruit = await (await fetch(`${base}/api/v1/characters?devilFruit=false`)).json();
@@ -414,6 +415,75 @@ test("GET /api/v1/characters?sort=bounty sorts highest first and puts Bounty: nu
     const page2 = await (await fetch(`${base}/api/v1/characters?sort=bounty&page=2`)).json();
     assert.equal(page2.characters.at(-1).id, "silvers-rayleigh");
     assert.equal(page2.characters.at(-1).Bounty, null);
+});
+
+test("GET /api/v1/characters filters by fruit (current and former users), fruitType, arc, saga and bounty range", async () => {
+    const ids = async (query) => (await (await fetch(`${base}/api/v1/characters?${query}`)).json()).characters.map((c) => c.id);
+
+    assert.deepEqual(await ids("fruit=mera-mera-no-mi"), ["portgas-d-ace", "sabo"]); // former and current user
+    assert.deepEqual(await ids("fruit=MERA-mera-no-mi"), ["portgas-d-ace", "sabo"]);
+    assert.deepEqual(await ids("fruitType=Logia"), ["crocodile", "portgas-d-ace", "sabo"]);
+    assert.deepEqual(await ids("fruitType=zoan"), ["monkey-d-luffy"]); // case-insensitive
+    assert.deepEqual(await ids("arc=first"), ["alvida", "buggy", "monkey-d-luffy", "nami", "roronoa-zoro"]);
+    assert.deepEqual(await ids("arc=third"), ["arlong", "crocodile", "jinbe", "usopp"]);
+    assert.deepEqual(await ids("saga=first"), ["alvida", "buggy", "monkey-d-luffy", "nami", "roronoa-zoro"]);
+    assert.deepEqual(await ids("saga=SECOND&fruitType=logia"), ["crocodile", "portgas-d-ace", "sabo"]);
+    assert.deepEqual(await ids("minBounty=3000000000"), ["buggy", "monkey-d-luffy"]);
+    assert.deepEqual(await ids("maxBounty=20000000"), ["alvida", "arlong"]); // Bounty: null is excluded
+    assert.deepEqual(await ids("minBounty=550000000&maxBounty=602000000"), ["portgas-d-ace", "sabo"]);
+});
+
+test("GET /api/v1/characters combines the new filters and answers 404/400 for bad ones", async () => {
+    const ids = async (query) => (await (await fetch(`${base}/api/v1/characters?${query}`)).json()).characters.map((c) => c.id);
+    assert.deepEqual(await ids("fruitType=Logia&minBounty=600000000"), ["crocodile", "sabo"]);
+    assert.deepEqual(await ids("arc=second&fruit=mera-mera-no-mi&status=alive"), ["sabo"]);
+
+    const noFruit = await fetch(`${base}/api/v1/characters?fruit=missing-no-mi`);
+    assert.equal(noFruit.status, 404);
+    assert.equal((await noFruit.json()).error, "devil fruit missing-no-mi not found");
+    const noArc = await fetch(`${base}/api/v1/characters?arc=missing`);
+    assert.equal(noArc.status, 404);
+    assert.equal((await noArc.json()).error, "arc missing not found");
+    // a filter without results is a different 404
+    const empty = await fetch(`${base}/api/v1/characters?fruit=gomu-gomu-no-mi&status=deceased`);
+    assert.equal(empty.status, 404);
+    assert.equal((await empty.json()).error, "No items found");
+
+    const range = await fetch(`${base}/api/v1/characters?minBounty=10&maxBounty=5`);
+    assert.equal(range.status, 400);
+    assert.equal((await range.json()).error, "minBounty must be less than or equal to maxBounty");
+    for (const q of ["fruitType=Fuego", "minBounty=-1", "maxBounty=1.5", "arc=Not_An_Id", "fruit=Not_An_Id", "saga="]) {
+        assert.equal((await fetch(`${base}/api/v1/characters?${q}`)).status, 400, q);
+    }
+});
+
+test("GET /api/v1/arcs/:id/characters returns the same as /characters?arc=", async () => {
+    const byPath = await (await fetch(`${base}/api/v1/arcs/first/characters`)).json();
+    const byQuery = await (await fetch(`${base}/api/v1/characters?arc=first`)).json();
+    assert.deepEqual(byPath, byQuery);
+    assert.equal(byPath.totalItems, 5);
+
+    const sorted = await (await fetch(`${base}/api/v1/arcs/first/characters?sort=bounty&perPage=2`)).json();
+    assert.deepEqual(sorted.characters.map((c) => c.id), ["buggy", "monkey-d-luffy"]);
+    assert.equal(sorted.pages, 3);
+
+    const missing = await fetch(`${base}/api/v1/arcs/missing/characters`);
+    assert.equal(missing.status, 404);
+    assert.equal((await missing.json()).error, "arc missing not found");
+    assert.equal((await fetch(`${base}/api/v1/arcs/Not_An_Id/characters`)).status, 400);
+    assert.equal((await fetch(`${base}/api/v1/arcs/first/characters?sort=edad`)).status, 400);
+});
+
+test("GET /api/v1/arcs/:id/characters answers 404 No items found for an arc without characters", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "op-arcchars-"));
+    const file = path.join(dir, "data.json");
+    await writeFile(file, JSON.stringify({ Arcs: arcs, Characters: [characters[1]] }));
+    const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
+    const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
+    const res = await fetch(`http://localhost:${s.address().port}/api/v1/arcs/third/characters`);
+    s.close();
+    assert.equal(res.status, 404);
+    assert.equal((await res.json()).error, "No items found");
 });
 
 test("GET /api/v1/characters/:id returns character with DebutArc, and DebutArc is null when there are no arcs", async () => {
@@ -470,8 +540,8 @@ test("GET /api/v1/devil-fruits filters by type, subType, name, hasUser and combi
     assert.deepEqual(await ids("name=rubber"), ["gomu-gomu-no-mi"]); // Meaning
     assert.deepEqual(await ids("name=" + encodeURIComponent("キリン")), ["ushi-ushi-no-mi-model-giraffe"]); // JapaneseName
     assert.deepEqual(await ids("name=bara"), ["bara-bara-no-mi"]); // Name
-    assert.deepEqual(await ids("hasUser=true"), ["bara-bara-no-mi", "gomu-gomu-no-mi", "sube-sube-no-mi", "suna-suna-no-mi"]);
-    assert.deepEqual(await ids("hasUser=false"), ["mera-mera-no-mi", "ushi-ushi-no-mi-model-giraffe"]); // Ace is a previous user
+    assert.deepEqual(await ids("hasUser=true"), ["bara-bara-no-mi", "gomu-gomu-no-mi", "mera-mera-no-mi", "sube-sube-no-mi", "suna-suna-no-mi"]);
+    assert.deepEqual(await ids("hasUser=false"), ["ushi-ushi-no-mi-model-giraffe"]);
     assert.deepEqual(await ids("type=Logia&hasUser=true&name=suna"), ["suna-suna-no-mi"]);
 });
 
@@ -503,7 +573,7 @@ test("GET /api/v1/devil-fruits/:id returns the fruit with its Users in order", a
     const mera = await res.json();
     assert.equal(res.status, 200);
     assert.equal(mera.Name, "Mera Mera no Mi");
-    assert.deepEqual(mera.Users, [{ Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null }]);
+    assert.deepEqual(mera.Users, [{ Name: "Sabo", CharacterId: "sabo", Current: true, Note: null }, { Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null }]);
     assert.deepEqual(mera.Forms, []);
 
     const gomu = await (await fetch(`${base}/api/v1/devil-fruits/gomu-gomu-no-mi`)).json();

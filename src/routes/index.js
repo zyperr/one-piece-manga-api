@@ -24,6 +24,7 @@ export function createRouter(deps) {
                 { url: `${baseUrl}/api/v1/arcs`, description: "Get all story arcs", method: "Get" },
                 { url: `${baseUrl}/api/v1/arcs/:id`, description: "Get a specific arc", method: "Get" },
                 { url: `${baseUrl}/api/v1/arcs/:id/chapters`, description: "Get the chapters of an arc", method: "Get" },
+                { url: `${baseUrl}/api/v1/arcs/:id/characters`, description: "Get the characters that debut in an arc", method: "Get" },
                 { url: `${baseUrl}/api/v1/characters`, description: "Get all manga characters with bounties", method: "Get" },
                 { url: `${baseUrl}/api/v1/characters/:id`, description: "Get a specific character", method: "Get" },
                 { url: `${baseUrl}/api/v1/devil-fruits`, description: "Get all manga Devil Fruits", method: "Get" },

@@ -407,6 +407,14 @@ Data that `pnpm scrap:arcs` stores in `data/data.json` (`Arcs`), in story order.
 ```
 Same answer and same `page` / `perPage` parameters as `GET /api/v1/chapters`. `volume` and `arc` cannot be used together (`400`).
 
+#### Get the characters of an arc
+
+```http
+  GET /api/v1/arcs/:id/characters
+  GET /api/v1/characters?arc=:id
+```
+The characters that debut in the arc: same answer and same `page` / `perPage` / `sort` parameters as `GET /api/v1/characters`. `404` `arc <id> not found` for an unknown arc, and `404` `"No items found"` for an arc without characters.
+
 ## Characters
 
 Data that `pnpm scrap:characters` stores in `data/data.json` (`Characters`), sorted alphabetically by `Name`. Only manga characters with a bounty field (including `Unknown`) or a Devil Fruit are included.
@@ -424,9 +432,25 @@ Data that `pnpm scrap:characters` stores in `data/data.json` (`Characters`), sor
 | `status` | `string` | exact match (case-insensitive) against `Status` (e.g. `Alive`, `Deceased`) | `true` | - | - | - |
 | `devilFruit` | `boolean` | `true` for characters with at least one Devil Fruit, `false` for none | `true` | - | - | - |
 | `affiliation` | `string` | substring match (case-insensitive) against `Affiliations` | `true` | - | - | - |
+| `fruit` | `string` | id of a devil fruit (e.g. `mera-mera-no-mi`): characters who have or had it | `true` | - | - | - |
+| `fruitType` | `string` | `Paramecia`, `Zoan`, `Logia` or `Unknown` (case-insensitive): characters with at least one fruit of that type, current or former | `true` | - | - | - |
+| `arc` | `string` | id of an arc (e.g. `wano-country`): characters whose debut is in that arc | `true` | - | - | - |
+| `saga` | `string` | name of a saga (e.g. `East Blue`, case-insensitive): characters whose debut arc belongs to it | `true` | - | - | - |
+| `minBounty` | `integer` | `Bounty` greater than or equal to this value (`Bounty: null` is excluded) | `true` | `0` | - | - |
+| `maxBounty` | `integer` | `Bounty` less than or equal to this value (`Bounty: null` is excluded) | `true` | `0` | - | - |
 | `sort` | `string` | `name` (A-Z) or `bounty` (highest first, `null` bounties at the end) | `true` | - | - | `name` |
 
-All filters can be combined. Answers `400` on invalid query parameters and `404` (`"No items found"`) if there are no characters or none match.
+All filters can be combined (logical AND). Answers `400` on invalid query parameters (also when `minBounty` is greater than `maxBounty`).
+
+Two different `404`: `fruit` or `arc` with an id that does not exist answers `devil fruit <id> not found` / `arc <id> not found` (a mistyped id), while a valid filter without results, or no characters at all, answers `"No items found"`.
+
+Examples:
+
+```http
+  GET /api/v1/characters?fruit=mera-mera-no-mi                   # who has or had the Mera Mera no Mi
+  GET /api/v1/characters?fruitType=Logia&minBounty=100000000     # Logia users with a bounty over 100 million
+  GET /api/v1/characters?arc=wano-country                        # characters that debut in Wano
+```
 
 ```json
 {

@@ -26,8 +26,8 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     const volumesService = createVolumesService({ chaptersRepository, volumesRepository, coverWidth });
     const volumesController = createVolumesController({ volumesService });
     const arcsService = createArcsService({ arcsRepository });
-    const arcsController = createArcsController({ arcsService, chaptersService });
-    const charactersService = createCharactersService({ charactersRepository, arcsRepository });
+    const charactersService = createCharactersService({ charactersRepository, arcsRepository, devilFruitsRepository });
+    const arcsController = createArcsController({ arcsService, chaptersService, charactersService });
     const charactersController = createCharactersController({ charactersService });
     const devilFruitsService = createDevilFruitsService({ devilFruitsRepository, imageWidth: coverWidth });
     const devilFruitsController = createDevilFruitsController({ devilFruitsService });
