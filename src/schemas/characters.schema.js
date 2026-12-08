@@ -5,7 +5,7 @@ import { paginationKeys } from "./pagination.schema.js";
 export const characterId = () => Joi.string().trim().lowercase().pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/)
     .messages({ "string.pattern.base": "character must be the id of a character e.g. monkey-d-luffy" });
 
-// Query of GET /api/characters
+// Query of GET /api/v1/characters
 export const characterListQuerySchema = Joi.object({
     ...paginationKeys,
     name: Joi.string().trim().min(1),
@@ -15,5 +15,5 @@ export const characterListQuerySchema = Joi.object({
     sort: Joi.string().trim().lowercase().valid("name", "bounty").default("name"),
 });
 
-// Path of GET /api/characters/:id
+// Path of GET /api/v1/characters/:id
 export const characterParamsSchema = Joi.object({ id: characterId().required() });

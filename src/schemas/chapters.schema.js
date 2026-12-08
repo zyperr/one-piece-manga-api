@@ -2,7 +2,7 @@ import Joi from "joi";
 import { paginationKeys } from "./pagination.schema.js";
 import { arcId } from "./arcs.schema.js";
 
-// Query of GET /api/chapters. Strings coming from the URL are converted to numbers.
+// Query of GET /api/v1/chapters. Strings coming from the URL are converted to numbers.
 export const listQuerySchema = Joi.object({
     ...paginationKeys,
     volume: Joi.string().pattern(/^[Vv]olume_\d+$/)
@@ -10,7 +10,7 @@ export const listQuerySchema = Joi.object({
     arc: arcId(),
 }).oxor("volume", "arc").messages({ "object.oxor": "Use either volume or arc, not both" });
 
-// Body of POST /api/chapters (multipart/form-data: every value arrives as a string, Joi converts them).
+// Body of POST /api/v1/chapters (multipart/form-data: every value arrives as a string, Joi converts them).
 // Fields that are not listed here are removed (see validate middleware).
 export const chapterBodySchema = Joi.object({
     Text: Joi.string().trim().min(1).required(),

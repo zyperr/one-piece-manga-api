@@ -130,7 +130,7 @@ function form(fields, file) {
     return body;
 }
 const valid = (n, extra = {}) => ({ Text: "New", Chapter: n, Volume: 3, TotalPagesPerVolume: 180, VolumeTitle: "T", CoverCharacters: ["A", "B"], ...extra });
-const post = (body, headers = { "x-api-key": API_KEY }) => fetch(`${base}/api/chapters`, { method: "POST", body, headers });
+const post = (body, headers = { "x-api-key": API_KEY }) => fetch(`${base}/api/v1/chapters`, { method: "POST", body, headers });
 
 before(async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-api-"));
@@ -148,8 +148,8 @@ before(async () => {
 });
 after(() => server.close());
 
-test("GET /api/chapters paginates (default 10 per page)", async () => {
-    const res = await fetch(`${base}/api/chapters`);
+test("GET /api/v1/chapters paginates (default 10 per page)", async () => {
+    const res = await fetch(`${base}/api/v1/chapters`);
     const json = await res.json();
     assert.equal(res.status, 200);
     assert.equal(json.chapters.length, 10);
@@ -158,31 +158,31 @@ test("GET /api/chapters paginates (default 10 per page)", async () => {
     assert.equal(json.currentPage, 1);
 });
 
-test("GET /api/chapters last page is partial, page beyond is 404", async () => {
-    const last = await (await fetch(`${base}/api/chapters?page=3`)).json();
+test("GET /api/v1/chapters last page is partial, page beyond is 404", async () => {
+    const last = await (await fetch(`${base}/api/v1/chapters?page=3`)).json();
     assert.equal(last.chapters.length, 5);
     assert.equal(last.dataPerPage, 5);
-    assert.equal((await fetch(`${base}/api/chapters?page=4`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/chapters?page=4`)).status, 404);
 });
 
-test("GET /api/chapters rejects invalid query params with 400", async () => {
+test("GET /api/v1/chapters rejects invalid query params with 400", async () => {
     for (const q of ["page=0", "page=abc", "perPage=11", "volume=abc"]) {
-        assert.equal((await fetch(`${base}/api/chapters?${q}`)).status, 400, q);
+        assert.equal((await fetch(`${base}/api/v1/chapters?${q}`)).status, 400, q);
     }
 });
 
-test("GET /api/chapters?volume filters by volume number", async () => {
-    const json = await (await fetch(`${base}/api/chapters?volume=Volume_2`)).json();
+test("GET /api/v1/chapters?volume filters by volume number", async () => {
+    const json = await (await fetch(`${base}/api/v1/chapters?volume=Volume_2`)).json();
     assert.equal(json.chapters.length, 10);
     assert.ok(json.chapters.every((c) => c.Volume === 2));
-    assert.equal((await fetch(`${base}/api/chapters?volume=Volume_99`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/chapters?volume=Volume_99`)).status, 404);
 });
 
-test("GET /api/chapters/:id", async () => {
-    const ok = await fetch(`${base}/api/chapters/id-5`);
+test("GET /api/v1/chapters/:id", async () => {
+    const ok = await fetch(`${base}/api/v1/chapters/id-5`);
     assert.equal(ok.status, 200);
     assert.equal((await ok.json()).Chapter, 5);
-    assert.equal((await fetch(`${base}/api/chapters/nope`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/chapters/nope`)).status, 404);
 });
 
 test("unknown route is a JSON 404", async () => {
@@ -196,7 +196,7 @@ test("POST without or with a wrong API key is 401 and never reaches the uploader
     assert.equal((await post(form(valid(100), file), {})).status, 401);
     assert.equal((await post(form(valid(100), file), { "x-api-key": "wrong" })).status, 401);
     assert.equal(uploads.length, 0);
-    assert.equal((await fetch(`${base}/api/chapters/id-1`)).status, 200); // data untouched
+    assert.equal((await fetch(`${base}/api/v1/chapters/id-1`)).status, 200); // data untouched
 });
 
 test("POST with API key and cover creates the chapter (201) with the Cloudinary URL", async () => {
@@ -252,20 +252,20 @@ test("concurrent POSTs of the same chapter: exactly one wins, file stays valid",
 });
 
 test("malformed JSON body is 400", async () => {
-    const res = await fetch(`${base}/api/chapters`, { method: "POST", headers: { "x-api-key": API_KEY, "content-type": "application/json" }, body: "{bad" });
+    const res = await fetch(`${base}/api/v1/chapters`, { method: "POST", headers: { "x-api-key": API_KEY, "content-type": "application/json" }, body: "{bad" });
     assert.equal(res.status, 400);
 });
 
 test("API key not configured: write endpoints are closed (503)", async () => {
     const app = createApp({ ...repositories(dataFile), imageService: fakeImageService, apiKey: "" });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
-    const res = await fetch(`http://localhost:${s.address().port}/api/chapters`, { method: "POST", body: form(valid(300)), headers: { "x-api-key": "anything" } });
+    const res = await fetch(`http://localhost:${s.address().port}/api/v1/chapters`, { method: "POST", body: form(valid(300)), headers: { "x-api-key": "anything" } });
     s.close();
     assert.equal(res.status, 503);
 });
 
-test("GET /api/volumes lists volumes sorted, with the cover of their chapters", async () => {
-    const res = await fetch(`${base}/api/volumes`);
+test("GET /api/v1/volumes lists volumes sorted, with the cover of their chapters", async () => {
+    const res = await fetch(`${base}/api/v1/volumes`);
     const json = await res.json();
     assert.equal(res.status, 200);
     assert.equal(json.volumes.length, 10);
@@ -277,73 +277,73 @@ test("GET /api/volumes lists volumes sorted, with the cover of their chapters", 
     assert.equal(json.volumes[3].Cover, null); // no chapter of volume 4 in the fixture
 });
 
-test("GET /api/volumes paginates and validates", async () => {
-    const page2 = await (await fetch(`${base}/api/volumes?page=2`)).json();
+test("GET /api/v1/volumes paginates and validates", async () => {
+    const page2 = await (await fetch(`${base}/api/v1/volumes?page=2`)).json();
     assert.deepEqual(page2.volumes.map((v) => v.Volume), [11, 12]);
     assert.equal(page2.dataPerPage, 2);
-    assert.equal((await fetch(`${base}/api/volumes?page=3`)).status, 404);
-    assert.equal((await fetch(`${base}/api/volumes?perPage=11`)).status, 400);
+    assert.equal((await fetch(`${base}/api/v1/volumes?page=3`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/volumes?perPage=11`)).status, 400);
 });
 
-test("GET /api/volumes/:number", async () => {
-    const ok = await fetch(`${base}/api/volumes/2`);
+test("GET /api/v1/volumes/:number", async () => {
+    const ok = await fetch(`${base}/api/v1/volumes/2`);
     const json = await ok.json();
     assert.equal(ok.status, 200);
     assert.equal(json.Volume, 2);
     assert.equal(json.US.Title, "US 2");
     assert.equal(json.Cover, "https://img.example/volume-2.png");
-    assert.equal((await fetch(`${base}/api/volumes/999`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/volumes/999`)).status, 404);
     for (const bad of ["abc", "0", "-1", "1.5"]) {
-        assert.equal((await fetch(`${base}/api/volumes/${bad}`)).status, 400, bad);
+        assert.equal((await fetch(`${base}/api/v1/volumes/${bad}`)).status, 400, bad);
     }
 });
 
-test("GET /api/arcs lists the arcs in story order and marks the one that is running", async () => {
-    const json = await (await fetch(`${base}/api/arcs`)).json();
+test("GET /api/v1/arcs lists the arcs in story order and marks the one that is running", async () => {
+    const json = await (await fetch(`${base}/api/v1/arcs`)).json();
     assert.deepEqual(json.arcs.map((a) => a.id), ["first", "second", "third"]);
     assert.deepEqual(json.arcs.map((a) => a.Ongoing), [false, false, true]);
     assert.equal(json.arcs[2].ChapterEnd, null);
     assert.equal(json.totalItems, 3);
 });
 
-test("GET /api/arcs?saga= filters (any case) and 404s when nothing matches", async () => {
-    const json = await (await fetch(`${base}/api/arcs?saga=second`)).json();
+test("GET /api/v1/arcs?saga= filters (any case) and 404s when nothing matches", async () => {
+    const json = await (await fetch(`${base}/api/v1/arcs?saga=second`)).json();
     assert.deepEqual(json.arcs.map((a) => a.id), ["second", "third"]);
-    assert.equal((await fetch(`${base}/api/arcs?saga=Nope`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/arcs?saga=Nope`)).status, 404);
 });
 
-test("GET /api/arcs/:id returns the arc; unknown ids are 404 and malformed ids are 400", async () => {
-    const res = await fetch(`${base}/api/arcs/second`);
+test("GET /api/v1/arcs/:id returns the arc; unknown ids are 404 and malformed ids are 400", async () => {
+    const res = await fetch(`${base}/api/v1/arcs/second`);
     assert.equal(res.status, 200);
     assert.equal((await res.json()).Arc, "Second Arc");
-    assert.equal((await fetch(`${base}/api/arcs/missing`)).status, 404);
-    assert.equal((await fetch(`${base}/api/arcs/Not_An_Id`)).status, 400);
+    assert.equal((await fetch(`${base}/api/v1/arcs/missing`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/arcs/Not_An_Id`)).status, 400);
 });
 
-test("GET /api/arcs/:id/chapters and /api/chapters?arc= list the chapters of the arc", async () => {
-    const byPath = await (await fetch(`${base}/api/arcs/second/chapters`)).json();
+test("GET /api/v1/arcs/:id/chapters and /api/v1/chapters?arc= list the chapters of the arc", async () => {
+    const byPath = await (await fetch(`${base}/api/v1/arcs/second/chapters`)).json();
     assert.equal(byPath.totalItems, 10);
     assert.deepEqual(byPath.chapters.map((c) => c.Chapter), [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
 
-    const byQuery = await (await fetch(`${base}/api/chapters?arc=second`)).json();
+    const byQuery = await (await fetch(`${base}/api/v1/chapters?arc=second`)).json();
     assert.deepEqual(byQuery.chapters.map((c) => c.Chapter), byPath.chapters.map((c) => c.Chapter));
 
-    const running = await (await fetch(`${base}/api/arcs/third/chapters?perPage=10`)).json();
+    const running = await (await fetch(`${base}/api/v1/arcs/third/chapters?perPage=10`)).json();
     // no upper limit: it starts at 21 and also takes the chapters that other tests added later
     assert.deepEqual(running.chapters.slice(0, 5).map((c) => c.Chapter), [21, 22, 23, 24, 25]);
     assert.ok(running.totalItems >= 5);
-    assert.equal((await fetch(`${base}/api/arcs/third/chapters?page=2&perPage=3`)).status, 200);
-    assert.equal((await fetch(`${base}/api/arcs/missing/chapters`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/arcs/third/chapters?page=2&perPage=3`)).status, 200);
+    assert.equal((await fetch(`${base}/api/v1/arcs/missing/chapters`)).status, 404);
 });
 
 test("chapters come with their arc and saga, and volume and arc filters are exclusive", async () => {
-    const json = await (await fetch(`${base}/api/chapters?page=2`)).json();
+    const json = await (await fetch(`${base}/api/v1/chapters?page=2`)).json();
     const chapter = json.chapters.find((c) => c.Chapter === 11);
     assert.equal(chapter.Arc, "Second Arc");
     assert.equal(chapter.ArcId, "second");
     assert.equal(chapter.Saga, "Second");
 
-    const res = await fetch(`${base}/api/chapters?volume=Volume_1&arc=first`);
+    const res = await fetch(`${base}/api/v1/chapters?volume=Volume_1&arc=first`);
     assert.equal(res.status, 400);
     assert.match((await res.json()).error, /either volume or arc/);
 });
@@ -355,17 +355,17 @@ test("without arcs in the file the endpoints answer 404 and chapters have no arc
     const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const url = `http://localhost:${s.address().port}`;
-    const arcsRes = await fetch(`${url}/api/arcs`);
-    const charsRes = await fetch(`${url}/api/characters`);
-    const chapter = (await (await fetch(`${url}/api/chapters`)).json()).chapters[0];
+    const arcsRes = await fetch(`${url}/api/v1/arcs`);
+    const charsRes = await fetch(`${url}/api/v1/characters`);
+    const chapter = (await (await fetch(`${url}/api/v1/chapters`)).json()).chapters[0];
     s.close();
     assert.equal(arcsRes.status, 404);
     assert.equal(charsRes.status, 404);
     assert.equal(chapter.Arc, undefined);
 });
 
-test("GET /api/characters lists sorted by Name and paginates", async () => {
-    const res = await fetch(`${base}/api/characters`);
+test("GET /api/v1/characters lists sorted by Name and paginates", async () => {
+    const res = await fetch(`${base}/api/v1/characters`);
     const json = await res.json();
     assert.equal(res.status, 200);
     assert.equal(json.characters.length, 10);
@@ -375,49 +375,49 @@ test("GET /api/characters lists sorted by Name and paginates", async () => {
     assert.equal(json.currentPage, 1);
     assert.equal(json.characters[0].Name, "Alvida");
 
-    const page2 = await (await fetch(`${base}/api/characters?page=2`)).json();
+    const page2 = await (await fetch(`${base}/api/v1/characters?page=2`)).json();
     assert.deepEqual(page2.characters.map((c) => c.Name), ["Silvers Rayleigh", "Usopp"]);
     assert.equal(page2.dataPerPage, 2);
-    assert.equal((await fetch(`${base}/api/characters?page=3`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/characters?page=3`)).status, 404);
 });
 
-test("GET /api/characters filters by name, status, devilFruit, affiliation and combines them", async () => {
+test("GET /api/v1/characters filters by name, status, devilFruit, affiliation and combines them", async () => {
     // name searches Name, Epithet and Alias (case-insensitive)
-    const byAlias = await (await fetch(`${base}/api/characters?name=lucy`)).json();
+    const byAlias = await (await fetch(`${base}/api/v1/characters?name=lucy`)).json();
     assert.deepEqual(byAlias.characters.map((c) => c.id), ["monkey-d-luffy"]);
-    const byEpithet = await (await fetch(`${base}/api/characters?name=PIRATE%20HUNTER`)).json();
+    const byEpithet = await (await fetch(`${base}/api/v1/characters?name=PIRATE%20HUNTER`)).json();
     assert.deepEqual(byEpithet.characters.map((c) => c.id), ["roronoa-zoro"]);
 
-    const deceased = await (await fetch(`${base}/api/characters?status=deceased`)).json();
+    const deceased = await (await fetch(`${base}/api/v1/characters?status=deceased`)).json();
     assert.deepEqual(deceased.characters.map((c) => c.id), ["portgas-d-ace"]);
 
-    const withFruit = await (await fetch(`${base}/api/characters?devilFruit=true`)).json();
+    const withFruit = await (await fetch(`${base}/api/v1/characters?devilFruit=true`)).json();
     assert.equal(withFruit.totalItems, 5);
     assert.ok(withFruit.characters.every((c) => c.DevilFruits.length > 0));
 
-    const withoutFruit = await (await fetch(`${base}/api/characters?devilFruit=false`)).json();
+    const withoutFruit = await (await fetch(`${base}/api/v1/characters?devilFruit=false`)).json();
     assert.equal(withoutFruit.totalItems, 7);
     assert.ok(withoutFruit.characters.every((c) => c.DevilFruits.length === 0));
 
-    const byAffiliation = await (await fetch(`${base}/api/characters?affiliation=cross%20guild`)).json();
+    const byAffiliation = await (await fetch(`${base}/api/v1/characters?affiliation=cross%20guild`)).json();
     assert.deepEqual(byAffiliation.characters.map((c) => c.id), ["alvida", "buggy", "crocodile"]);
 
-    const combined = await (await fetch(`${base}/api/characters?affiliation=emperors&devilFruit=true&status=alive`)).json();
+    const combined = await (await fetch(`${base}/api/v1/characters?affiliation=emperors&devilFruit=true&status=alive`)).json();
     assert.deepEqual(combined.characters.map((c) => c.id), ["buggy", "monkey-d-luffy"]);
 });
 
-test("GET /api/characters?sort=bounty sorts highest first and puts Bounty: null last", async () => {
-    const page1 = await (await fetch(`${base}/api/characters?sort=bounty`)).json();
+test("GET /api/v1/characters?sort=bounty sorts highest first and puts Bounty: null last", async () => {
+    const page1 = await (await fetch(`${base}/api/v1/characters?sort=bounty`)).json();
     assert.equal(page1.characters[0].id, "buggy");
     assert.equal(page1.characters[1].id, "monkey-d-luffy");
 
-    const page2 = await (await fetch(`${base}/api/characters?sort=bounty&page=2`)).json();
+    const page2 = await (await fetch(`${base}/api/v1/characters?sort=bounty&page=2`)).json();
     assert.equal(page2.characters.at(-1).id, "silvers-rayleigh");
     assert.equal(page2.characters.at(-1).Bounty, null);
 });
 
-test("GET /api/characters/:id returns character with DebutArc, and DebutArc is null when there are no arcs", async () => {
-    const res = await fetch(`${base}/api/characters/portgas-d-ace`);
+test("GET /api/v1/characters/:id returns character with DebutArc, and DebutArc is null when there are no arcs", async () => {
+    const res = await fetch(`${base}/api/v1/characters/portgas-d-ace`);
     const ace = await res.json();
     assert.equal(res.status, 200);
     assert.deepEqual(ace.DebutArc, { id: "second", Arc: "Second Arc", Saga: "Second" });
@@ -425,29 +425,29 @@ test("GET /api/characters/:id returns character with DebutArc, and DebutArc is n
         { id: "mera-mera-no-mi", Name: "Mera Mera no Mi", EnglishName: "Flame-Flame Fruit", Meaning: "Sound of fire burning", Type: "Logia", SubType: null, Current: false },
     ]);
 
-    assert.equal((await fetch(`${base}/api/characters/missing`)).status, 404);
-    assert.equal((await fetch(`${base}/api/characters/Not_An_Id`)).status, 400);
+    assert.equal((await fetch(`${base}/api/v1/characters/missing`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/characters/Not_An_Id`)).status, 400);
 
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-chars-noarcs-"));
     const file = path.join(dir, "data.json");
     await writeFile(file, JSON.stringify({ Characters: [characters[1]] }));
     const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
-    const charNoArcs = await (await fetch(`http://localhost:${s.address().port}/api/characters/monkey-d-luffy`)).json();
+    const charNoArcs = await (await fetch(`http://localhost:${s.address().port}/api/v1/characters/monkey-d-luffy`)).json();
     s.close();
     assert.equal(charNoArcs.DebutArc, null);
     assert.deepEqual(charNoArcs.DevilFruits, []);
 });
 
-test("GET /api/characters validates query params (400) and 404s when no match", async () => {
+test("GET /api/v1/characters validates query params (400) and 404s when no match", async () => {
     for (const q of ["devilFruit=quizas", "sort=edad", "page=0", "perPage=11"]) {
-        assert.equal((await fetch(`${base}/api/characters?${q}`)).status, 400, q);
+        assert.equal((await fetch(`${base}/api/v1/characters?${q}`)).status, 400, q);
     }
-    assert.equal((await fetch(`${base}/api/characters?name=does-not-exist`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/characters?name=does-not-exist`)).status, 404);
 });
 
-test("GET /api/devil-fruits lists sorted by Name and paginates", async () => {
-    const res = await fetch(`${base}/api/devil-fruits`);
+test("GET /api/v1/devil-fruits lists sorted by Name and paginates", async () => {
+    const res = await fetch(`${base}/api/v1/devil-fruits`);
     const json = await res.json();
     assert.equal(res.status, 200);
     assert.deepEqual(json.devilFruits.map((f) => f.id), ["bara-bara-no-mi", "gomu-gomu-no-mi", "mera-mera-no-mi", "sube-sube-no-mi", "suna-suna-no-mi", "ushi-ushi-no-mi-model-giraffe"]);
@@ -455,14 +455,14 @@ test("GET /api/devil-fruits lists sorted by Name and paginates", async () => {
     assert.equal(json.pages, 1);
     assert.equal(json.currentPage, 1);
 
-    const page2 = await (await fetch(`${base}/api/devil-fruits?perPage=4&page=2`)).json();
+    const page2 = await (await fetch(`${base}/api/v1/devil-fruits?perPage=4&page=2`)).json();
     assert.deepEqual(page2.devilFruits.map((f) => f.id), ["suna-suna-no-mi", "ushi-ushi-no-mi-model-giraffe"]);
     assert.equal(page2.pages, 2);
-    assert.equal((await fetch(`${base}/api/devil-fruits?page=3`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/devil-fruits?page=3`)).status, 404);
 });
 
-test("GET /api/devil-fruits filters by type, subType, name, hasUser and combines them", async () => {
-    const ids = async (query) => (await (await fetch(`${base}/api/devil-fruits?${query}`)).json()).devilFruits.map((f) => f.id);
+test("GET /api/v1/devil-fruits filters by type, subType, name, hasUser and combines them", async () => {
+    const ids = async (query) => (await (await fetch(`${base}/api/v1/devil-fruits?${query}`)).json()).devilFruits.map((f) => f.id);
     assert.deepEqual(await ids("type=zoan"), ["gomu-gomu-no-mi", "ushi-ushi-no-mi-model-giraffe"]);
     assert.deepEqual(await ids("type=LOGIA"), ["mera-mera-no-mi", "suna-suna-no-mi"]);
     assert.deepEqual(await ids("subType=mythical"), ["gomu-gomu-no-mi"]);
@@ -475,13 +475,13 @@ test("GET /api/devil-fruits filters by type, subType, name, hasUser and combines
     assert.deepEqual(await ids("type=Logia&hasUser=true&name=suna"), ["suna-suna-no-mi"]);
 });
 
-test("GET /api/devil-fruits?sort=debut orders by DebutChapter ascending", async () => {
-    const json = await (await fetch(`${base}/api/devil-fruits?sort=debut`)).json();
+test("GET /api/v1/devil-fruits?sort=debut orders by DebutChapter ascending", async () => {
+    const json = await (await fetch(`${base}/api/v1/devil-fruits?sort=debut`)).json();
     assert.deepEqual(json.devilFruits.map((f) => f.DebutChapter), [1, 9, 98, 158, 170, 506]);
 });
 
-test("GET /api/devil-fruits delivers reduced images with the original, and leaves wiki URLs and missing images alone", async () => {
-    const json = await (await fetch(`${base}/api/devil-fruits`)).json();
+test("GET /api/v1/devil-fruits delivers reduced images with the original, and leaves wiki URLs and missing images alone", async () => {
+    const json = await (await fetch(`${base}/api/v1/devil-fruits`)).json();
     const byId = Object.fromEntries(json.devilFruits.map((f) => [f.id, f]));
     const gomu = byId["gomu-gomu-no-mi"];
     assert.equal(gomu.ImageOriginal, "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/gomu-gomu-no-mi.png");
@@ -498,33 +498,167 @@ test("GET /api/devil-fruits delivers reduced images with the original, and leave
     assert.equal("ImageOriginal" in byId["ushi-ushi-no-mi-model-giraffe"], false);
 });
 
-test("GET /api/devil-fruits/:id returns the fruit with its Users in order", async () => {
-    const res = await fetch(`${base}/api/devil-fruits/mera-mera-no-mi`);
+test("GET /api/v1/devil-fruits/:id returns the fruit with its Users in order", async () => {
+    const res = await fetch(`${base}/api/v1/devil-fruits/mera-mera-no-mi`);
     const mera = await res.json();
     assert.equal(res.status, 200);
     assert.equal(mera.Name, "Mera Mera no Mi");
     assert.deepEqual(mera.Users, [{ Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null }]);
     assert.deepEqual(mera.Forms, []);
 
-    const gomu = await (await fetch(`${base}/api/devil-fruits/gomu-gomu-no-mi`)).json();
+    const gomu = await (await fetch(`${base}/api/v1/devil-fruits/gomu-gomu-no-mi`)).json();
     assert.match(gomu.ImageOriginal, /^https:\/\/res\.cloudinary\.com\//);
 });
 
-test("GET /api/devil-fruits validates params (400) and answers 404 for unknown ids and empty filters", async () => {
+test("GET /api/v1/devil-fruits validates params (400) and answers 404 for unknown ids and empty filters", async () => {
     for (const q of ["type=Fuego", "hasUser=quizas", "sort=edad", "page=0", "perPage=11"]) {
-        assert.equal((await fetch(`${base}/api/devil-fruits?${q}`)).status, 400, q);
+        assert.equal((await fetch(`${base}/api/v1/devil-fruits?${q}`)).status, 400, q);
     }
-    assert.equal((await fetch(`${base}/api/devil-fruits/Not_An_Id`)).status, 400);
-    assert.equal((await fetch(`${base}/api/devil-fruits/missing-no-mi`)).status, 404);
-    const empty = await fetch(`${base}/api/devil-fruits?name=does-not-exist`);
+    assert.equal((await fetch(`${base}/api/v1/devil-fruits/Not_An_Id`)).status, 400);
+    assert.equal((await fetch(`${base}/api/v1/devil-fruits/missing-no-mi`)).status, 404);
+    const empty = await fetch(`${base}/api/v1/devil-fruits?name=does-not-exist`);
     assert.equal(empty.status, 404);
     assert.equal((await empty.json()).error, "No items found");
-    assert.equal((await fetch(`${base}/api/devil-fruits?type=Logia&subType=Mythical`)).status, 404);
+    assert.equal((await fetch(`${base}/api/v1/devil-fruits?type=Logia&subType=Mythical`)).status, 404);
 });
 
 test("GET / lists the devil fruit urls", async () => {
     const json = await (await fetch(`${base}/`)).json();
     const urls = json.urls.map((item) => item.url);
-    assert.ok(urls.some((url) => url.endsWith("/api/devil-fruits")));
-    assert.ok(urls.some((url) => url.endsWith("/api/devil-fruits/:id")));
+    assert.ok(urls.some((url) => url.endsWith("/api/v1/devil-fruits")));
+    assert.ok(urls.some((url) => url.endsWith("/api/v1/devil-fruits/:id")));
+});
+
+// ---- versioning, CORS, security headers, health and HTTP cache ----
+
+test("routes are versioned: /api/v1/chapters is 200 and the old /api/chapters is 404", async () => {
+    assert.equal((await fetch(`${base}/api/v1/chapters`)).status, 200);
+    const old = await fetch(`${base}/api/chapters`);
+    assert.equal(old.status, 404);
+    assert.deepEqual(await old.json(), { error: "Route not found" });
+});
+
+test("GET / announces the version", async () => {
+    assert.equal((await (await fetch(`${base}/`)).json()).version, "v1");
+});
+
+test("GET /api/v1/arcs sends CORS and security headers", async () => {
+    const res = await fetch(`${base}/api/v1/arcs`, { headers: { Origin: "https://example.com" } });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("access-control-allow-origin"), "*");
+    assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(res.headers.get("cross-origin-resource-policy"), "cross-origin");
+    assert.equal(res.headers.get("x-powered-by"), null);
+});
+
+test("OPTIONS /api/v1/arcs (preflight) is 204 and only allows reads", async () => {
+    const res = await fetch(`${base}/api/v1/arcs`, {
+        method: "OPTIONS",
+        headers: { Origin: "https://example.com", "Access-Control-Request-Method": "GET" },
+    });
+    assert.equal(res.status, 204);
+    assert.equal(res.headers.get("access-control-allow-origin"), "*");
+    assert.equal(res.headers.get("access-control-allow-methods"), "GET,HEAD,OPTIONS");
+});
+
+test("POST /api/v1/chapters is not opened to other origins", async () => {
+    const res = await post(form({}), { "x-api-key": API_KEY, Origin: "https://example.com" });
+    assert.equal(res.status, 400); // reached the validation, nothing was written
+    assert.equal(res.headers.get("access-control-allow-origin"), null);
+});
+
+test("GET /api/v1/volumes is cacheable and revalidates with the ETag (304)", async () => {
+    const res = await fetch(`${base}/api/v1/volumes`);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("cache-control"), "public, max-age=300, stale-while-revalidate=86400");
+    const etag = res.headers.get("etag");
+    assert.ok(etag);
+    // fetch() adds `Cache-Control: no-cache` to a request with If-None-Match, and Express then never answers 304;
+    // sending our own Cache-Control keeps it out (a browser's HTTP cache revalidates without that header)
+    const again = await fetch(`${base}/api/v1/volumes`, { headers: { "If-None-Match": etag, "Cache-Control": "max-age=0" } });
+    assert.equal(again.status, 304);
+    assert.equal(again.headers.get("cache-control"), "public, max-age=300, stale-while-revalidate=86400");
+});
+
+test("errors, writes and unknown routes are never cached", async () => {
+    const notFoundRes = await fetch(`${base}/api/v1/volumes/999`);
+    assert.equal(notFoundRes.status, 404);
+    assert.equal(notFoundRes.headers.get("cache-control"), "no-store");
+    const badRes = await fetch(`${base}/api/v1/volumes/abc`);
+    assert.equal(badRes.status, 400);
+    assert.equal(badRes.headers.get("cache-control"), "no-store");
+    const postRes = await post(form({}));
+    assert.equal(postRes.status, 400);
+    assert.equal(postRes.headers.get("cache-control"), "no-store");
+    assert.equal((await fetch(`${base}/nope`)).headers.get("cache-control"), "no-store");
+});
+
+test("CACHE_MAX_AGE is configurable through createApp", async () => {
+    await withApp({ cacheMaxAge: 60 }, async (url) => {
+        const res = await fetch(`${url}/api/v1/arcs`);
+        assert.equal(res.headers.get("cache-control"), "public, max-age=60, stale-while-revalidate=86400");
+    });
+});
+
+// starts a throwaway app (sharing the data file of the main one) with overrides, e.g. a fake healthCheck
+async function withApp(overrides, run) {
+    const app = createApp({ ...repositories(dataFile), imageService: fakeImageService, apiKey: API_KEY, ...overrides });
+    const srv = await new Promise((resolve) => { const s = app.listen(0, () => resolve(s)); });
+    try {
+        await run(`http://localhost:${srv.address().port}`);
+    } finally {
+        srv.close();
+    }
+}
+
+test("GET /health is 200 with status, database, integer uptime and version; not cached; CORS open", async () => {
+    await withApp({ healthCheck: async () => {}, healthDatabase: "postgres" }, async (url) => {
+        const res = await fetch(`${url}/health`, { headers: { Origin: "https://example.com" } });
+        assert.equal(res.status, 200);
+        assert.equal(res.headers.get("cache-control"), "no-store");
+        assert.equal(res.headers.get("access-control-allow-origin"), "*");
+        const json = await res.json();
+        assert.deepEqual(Object.keys(json).sort(), ["database", "status", "uptime", "version"]);
+        assert.equal(json.status, "ok");
+        assert.equal(json.database, "postgres");
+        assert.equal(json.version, "v1");
+        assert.ok(Number.isInteger(json.uptime) && json.uptime >= 0);
+    });
+});
+
+test("GET /health is 503 without the error message when the check throws", async () => {
+    const secret = "password authentication failed for user secret_user";
+    const logged = [];
+    const original = console.error;
+    console.error = (...args) => logged.push(args);
+    try {
+        await withApp({ healthCheck: async () => { throw new Error(secret); }, healthDatabase: "postgres" }, async (url) => {
+            const res = await fetch(`${url}/health`);
+            assert.equal(res.status, 503);
+            assert.equal(res.headers.get("cache-control"), "no-store");
+            const text = await res.text();
+            assert.deepEqual(JSON.parse(text), { status: "error", database: "postgres" });
+            assert.ok(!text.includes(secret));
+        });
+    } finally {
+        console.error = original;
+    }
+    assert.ok(logged.length > 0); // the detail went to the server log
+});
+
+test("GET /health is 503 when the check takes longer than the (injected) time limit", async () => {
+    const original = console.error;
+    console.error = () => {};
+    try {
+        const slow = () => new Promise((resolve) => setTimeout(resolve, 2000));
+        await withApp({ healthCheck: slow, healthDatabase: "json", healthTimeoutMs: 20 }, async (url) => {
+            const res = await fetch(`${url}/health`);
+            assert.equal(res.status, 503);
+            const text = await res.text();
+            assert.deepEqual(JSON.parse(text), { status: "error", database: "json" });
+            assert.ok(!text.toLowerCase().includes("timed out"));
+        });
+    } finally {
+        console.error = original;
+    }
 });

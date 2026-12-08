@@ -1,5 +1,7 @@
 import { config } from "./config/env.js";
 import { createApp } from "./app.js";
+import { createJsonHealthCheck } from "./repositories/health.js";
+import { createPgHealthCheck } from "./repositories/postgres/health.js";
 import { createDb } from "./db/connection.js";
 import { createJsonStore } from "./repositories/jsonStore.js";
 import { createChaptersRepository } from "./repositories/chapters.repository.js";
@@ -24,6 +26,8 @@ function buildRepositories() {
             arcsRepository: createPgArcsRepository(db),
             charactersRepository: createPgCharactersRepository(db),
             devilFruitsRepository: createPgDevilFruitsRepository(db),
+            healthCheck: createPgHealthCheck(db),
+            healthDatabase: "postgres",
         };
     }
     console.warn("DATABASE_URL is not set: using data/data.json");
@@ -34,6 +38,8 @@ function buildRepositories() {
         arcsRepository: createArcsRepository(store),
         charactersRepository: createCharactersRepository(store),
         devilFruitsRepository: createDevilFruitsRepository(store),
+        healthCheck: createJsonHealthCheck(store),
+        healthDatabase: "json",
     };
 }
 
@@ -44,10 +50,11 @@ const app = createApp({
     apiKey: config.apiKey,
     uploadMaxBytes: config.uploadMaxBytes,
     coverWidth: config.coverWidth,
+    cacheMaxAge: config.cacheMaxAge,
 });
 
 if (!config.apiKey) {
-    console.warn("API_KEY is not set: POST /api/chapters will answer 503 until you configure it.");
+    console.warn("API_KEY is not set: POST /api/v1/chapters will answer 503 until you configure it.");
 }
 if (!isCloudinaryConfigured()) {
     console.warn("Cloudinary is not configured: uploading covers will answer 503.");

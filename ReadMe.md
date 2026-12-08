@@ -22,7 +22,7 @@ src/
   services/          business logic (chapters, volumes, arcs, characters, image upload)
   repositories/      data access: JSON store repositories, and repositories/postgres/ (PostgreSQL via Kysely)
   db/                PostgreSQL: connection, migrations/, migrate.js, seed.js, rows.js (row <-> object mapping)
-  middlewares/       auth (API key), upload, validation (Joi), error handling
+  middlewares/       security headers and CORS, HTTP cache, auth (API key), upload, validation (Joi), error handling
   schemas/           Joi schemas (query and body validation)
   utils/             pagination, errors, atomic file writes
   scripts/           scraping and one-off scripts (not used by the server)
@@ -67,6 +67,7 @@ Create your environment file and fill it in (see `.env.example`)
 | `PORT` | no | Default `8080`. |
 | `UPLOAD_MAX_BYTES` | no | Max size of an uploaded image. Default 5 MB. |
 | `COVER_WIDTH` | no | Width in px of the covers the API delivers. Default `600`. |
+| `CACHE_MAX_AGE` | no | Seconds that clients may cache the `GET` answers of `/api/v1`. Default `300`. |
 | `DATABASE_URL` | no | PostgreSQL connection of the app (user without DDL permissions). Without it the server uses `data/data.json`. |
 | `DATABASE_MIGRATION_URL` | no | User with DDL permissions, used only by `pnpm db:migrate` and `pnpm db:seed`. Falls back to `DATABASE_URL`. |
 | `TEST_DATABASE_URL` | no | Throwaway database for the PostgreSQL integration tests. Without it they are skipped. |
@@ -190,12 +191,14 @@ What it stores in `data/data.json`:
 - `Volumes`: one entry per volume with `Japan` and `US` editions (`Title`, `ReleaseDate` as `YYYY-MM-DD`, `Pages`, `Isbn`), `CoverCharacters` and the numbers of its `Chapters`.
 
 ## API Reference
+All data endpoints live under `/api/v1`. `/` (welcome) and `/health` have no version.
+
 ### little thing you'll need to know.
 `Cover` is the url of the volume cover on Cloudinary, **reduced** (600 px wide, automatic quality and format: a few KB instead of several MB), so you can use it directly in an `<img>`. `CoverOriginal` is the full size image. Chapters and volumes without a Cloudinary image have neither of the two.
 #### Get all items
 
 ```http
-  GET /api/chapters
+  GET /api/v1/chapters
 ```
 ### query Parameters
 | Parameter | Type     | Description                | optional |min |max |default |pattern |
@@ -209,7 +212,7 @@ What it stores in `data/data.json`:
 #### Get volume
 
 ```http
-  GET /api/chapters/:id
+  GET /api/v1/chapters/:id
 ```
 ### path Parameters
 | Parameter | Type     | Description                       | optional |
@@ -220,7 +223,7 @@ What it stores in `data/data.json`:
 
 Requires the `x-api-key` header (the `API_KEY` of your `.env`). Without it, or with a wrong one, the API answers `401`; if the server has no `API_KEY` configured it answers `503`.
 
- **Endpoint**: /api/chapters
+ **Endpoint**: /api/v1/chapters
  </br>
  **Content-Type**: multipart/form-data
 
@@ -240,7 +243,7 @@ Requires the `x-api-key` header (the `API_KEY` of your `.env`). Without it, or w
 
 #### Request example
 ```bash
-curl -X POST http://localhost:8080/api/chapters \
+curl -X POST http://localhost:8080/api/v1/chapters \
   -H "x-api-key: $API_KEY" \
   -F "Text=Romance Dawn - The Dawn of the Adventure" \
   -F "Chapter=1" -F "Volume=1" -F "TotalPagesPerVolume=216" -F "VolumeTitle=Romance Dawn" \
@@ -279,6 +282,27 @@ curl -X POST http://localhost:8080/api/chapters \
 | `503` | `API_KEY` or Cloudinary not configured |
 
 
+## Health
+
+```http
+  GET /health
+```
+
+Tells whether the API and its data source (PostgreSQL or `data/data.json`) answer. Never cached.
+
+```json
+{ "status": "ok", "database": "postgres", "uptime": 3600, "version": "v1" }
+```
+
+`database` is `postgres` or `json`, `uptime` are the seconds since the server started. If the data source fails or takes more than 2 seconds the answer is `503` with `{ "status": "error", "database": "postgres" }`; the reason is only written to the server log.
+
+## Caching and CORS
+
+- **CORS:** `/api/v1` and `/health` answer with `Access-Control-Allow-Origin: *` for `GET`, `HEAD` and `OPTIONS`, so any website can read the API from the browser. The write endpoint (`POST /api/v1/chapters`) is **not** enabled for other origins.
+- **Security headers:** every response carries the [helmet](https://helmetjs.github.io/) headers (`X-Content-Type-Options: nosniff`, etc.) and `Cross-Origin-Resource-Policy: cross-origin`.
+- **Cache:** successful `GET`/`HEAD` answers of `/api/v1` send `Cache-Control: public, max-age=<CACHE_MAX_AGE>, stale-while-revalidate=86400` (`CACHE_MAX_AGE` defaults to `300` seconds). Errors, writes and `/health` send `Cache-Control: no-store`.
+- **Revalidation:** every answer has an `ETag`; send it back in `If-None-Match` and the API answers `304 Not Modified` without a body.
+
 ## Volumes
 
 Data that the scraper stores in `data/data.json` (`Volumes`), sorted by volume number. The `Cover` is the one its chapters have (`null` if the volume has no cover yet).
@@ -286,7 +310,7 @@ Data that the scraper stores in `data/data.json` (`Volumes`), sorted by volume n
 #### Get all volumes
 
 ```http
-  GET /api/volumes
+  GET /api/v1/volumes
 ```
 | Parameter | Type | Description | optional | min | max | default |
 | :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
@@ -306,7 +330,7 @@ Data that the scraper stores in `data/data.json` (`Volumes`), sorted by volume n
 #### Get a volume
 
 ```http
-  GET /api/volumes/:number
+  GET /api/v1/volumes/:number
 ```
 `number` must be an integer >= 1 (`400` otherwise, `404` if the volume does not exist).
 
@@ -330,16 +354,16 @@ Data that the scraper stores in `data/data.json` (`Volumes`), sorted by volume n
   "Cover": "https://res.cloudinary.com/<cloud>/image/upload/.../volume-1.png"
 }
 ```
-`Chapters` are chapter numbers: get the full chapters with `GET /api/chapters?volume=Volume_1`. Dates are `YYYY-MM-DD` and any field of an edition can be `null` when the wiki doesn't have it yet.
+`Chapters` are chapter numbers: get the full chapters with `GET /api/v1/chapters?volume=Volume_1`. Dates are `YYYY-MM-DD` and any field of an edition can be `null` when the wiki doesn't have it yet.
 
 ## Arcs
 
-Data that `pnpm scrap:arcs` stores in `data/data.json` (`Arcs`), in story order. The arc of a chapter is not saved inside the chapter: it is calculated from the chapter ranges of the arcs, so chapters returned by `/api/chapters` also carry `Arc`, `ArcId` and `Saga`.
+Data that `pnpm scrap:arcs` stores in `data/data.json` (`Arcs`), in story order. The arc of a chapter is not saved inside the chapter: it is calculated from the chapter ranges of the arcs, so chapters returned by `/api/v1/chapters` also carry `Arc`, `ArcId` and `Saga`.
 
 #### Get all arcs
 
 ```http
-  GET /api/arcs
+  GET /api/v1/arcs
 ```
 | Parameter | Type | Description | optional | min | max | default |
 | :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
@@ -352,7 +376,7 @@ Data that `pnpm scrap:arcs` stores in `data/data.json` (`Arcs`), in story order.
 #### Get an arc
 
 ```http
-  GET /api/arcs/:id
+  GET /api/v1/arcs/:id
 ```
 `id` is lowercase words joined by hyphens, e.g. `romance-dawn` (`400` if malformed, `404` if the arc does not exist).
 
@@ -378,10 +402,10 @@ Data that `pnpm scrap:arcs` stores in `data/data.json` (`Arcs`), in story order.
 #### Get the chapters of an arc
 
 ```http
-  GET /api/arcs/:id/chapters
-  GET /api/chapters?arc=:id
+  GET /api/v1/arcs/:id/chapters
+  GET /api/v1/chapters?arc=:id
 ```
-Same answer and same `page` / `perPage` parameters as `GET /api/chapters`. `volume` and `arc` cannot be used together (`400`).
+Same answer and same `page` / `perPage` parameters as `GET /api/v1/chapters`. `volume` and `arc` cannot be used together (`400`).
 
 ## Characters
 
@@ -390,7 +414,7 @@ Data that `pnpm scrap:characters` stores in `data/data.json` (`Characters`), sor
 #### Get all characters
 
 ```http
-  GET /api/characters
+  GET /api/v1/characters
 ```
 | Parameter | Type | Description | optional | min | max | default |
 | :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
@@ -419,7 +443,7 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
 #### Get a character
 
 ```http
-  GET /api/characters/:id
+  GET /api/v1/characters/:id
 ```
 `id` is lowercase words joined by hyphens, e.g. `monkey-d-luffy` (`400` if malformed, `404` if the character does not exist).
 
@@ -476,7 +500,7 @@ Data that `pnpm scrap:fruits` and `pnpm images:fruits` store in `data/data.json`
 #### Get all devil fruits
 
 ```http
-  GET /api/devil-fruits
+  GET /api/v1/devil-fruits
 ```
 | Parameter | Type | Description | optional | min | max | default |
 | :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
@@ -503,7 +527,7 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
 #### Get a devil fruit
 
 ```http
-  GET /api/devil-fruits/:id
+  GET /api/v1/devil-fruits/:id
 ```
 `id` is lowercase words joined by hyphens, e.g. `mera-mera-no-mi` (`400` if malformed, `404` if the fruit does not exist).
 
@@ -530,7 +554,7 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
 ```
 
 - `Users`: everyone who has eaten the fruit, in the order of the wiki. `Current` is `true` for the present user and `false` for previous ones (a fruit can pass from one user to another). `Note` keeps the remark of the wiki (e.g. `Natural`, `Artificial`).
-- `CharacterId`: id of the user in `/api/characters/:id`, or `null` when that user is not in our characters (the `Name` is kept anyway).
+- `CharacterId`: id of the user in `/api/v1/characters/:id`, or `null` when that user is not in our characters (the `Name` is kept anyway).
 - `Forms`: transformation forms of the user (mostly Zoan), each `{ Name, Image, ImageOriginal }` (for example `Beast Form`, `Human-Beast Form`). It is `[]` when there are none.
 - `Image` / `ImageOriginal`: like `Cover` / `CoverOriginal`, `Image` is the Cloudinary image **reduced** (600 px wide, automatic quality and format) and `ImageOriginal` is the full size one. They also apply to each form. A fruit without image has `Image: null` and no `ImageOriginal`; if the images were saved with `--wiki-urls`, `Image` is the URL of the wiki and there is no `ImageOriginal`.
 

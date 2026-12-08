@@ -21,6 +21,8 @@ export const config = {
     dataFile: path.join(rootDir, "data", "data.json"),
     // Width (px) of the covers that the API delivers; the full size is in CoverOriginal
     coverWidth: Number(process.env.COVER_WIDTH) || 600,
+    // Seconds that clients and shared caches may reuse GET answers of /api/v1/v1
+    cacheMaxAge: process.env.CACHE_MAX_AGE && Number.isInteger(Number(process.env.CACHE_MAX_AGE)) && Number(process.env.CACHE_MAX_AGE) >= 0 ? Number(process.env.CACHE_MAX_AGE) : 300,
     uploadMaxBytes: Number(process.env.UPLOAD_MAX_BYTES) || 5 * 1024 * 1024,
     cloudinary: {
         // Either CLOUDINARY_URL (cloudinary://key:secret@cloud) or the three variables below

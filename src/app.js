@@ -9,13 +9,16 @@ import { createVolumesController } from "./controllers/volumes.controller.js";
 import { createArcsController } from "./controllers/arcs.controller.js";
 import { createCharactersController } from "./controllers/characters.controller.js";
 import { createDevilFruitsController } from "./controllers/devilFruits.controller.js";
+import { createHealthController } from "./controllers/health.controller.js";
 import { createRouter } from "./routes/index.js";
 import { requireApiKey } from "./middlewares/auth.js";
 import { createUpload } from "./middlewares/upload.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
+import { securityHeaders, readOnlyCors } from "./middlewares/security.js";
+import { cacheControl } from "./middlewares/cache.js";
 
 // Builds the Express app from its dependencies (no listen, no env access): easy to test.
-export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600 }) {
+export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000 }) {
     const app = express();
 
     const chaptersService = createChaptersService({ chaptersRepository, arcsRepository, imageService, coverWidth });
@@ -29,7 +32,12 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     const devilFruitsService = createDevilFruitsService({ devilFruitsRepository, imageWidth: coverWidth });
     const devilFruitsController = createDevilFruitsController({ devilFruitsService });
 
+    const healthController = createHealthController({ healthCheck, database: healthDatabase, timeoutMs: healthTimeoutMs });
+
     app.disable("x-powered-by");
+    app.use(securityHeaders()); // before everything else, so even errors carry the headers
+    app.use(cacheControl({ maxAge: cacheMaxAge }));
+    app.use(["/api/v1", "/health"], readOnlyCors());
     app.set("json spaces", 2);
     app.use(express.json({ limit: "100kb" }));
     app.use(express.urlencoded({ extended: false }));
@@ -40,6 +48,7 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
         arcsController,
         charactersController,
         devilFruitsController,
+        healthController,
         requireApiKey: requireApiKey(apiKey),
         upload: createUpload({ maxBytes: uploadMaxBytes }),
     }));

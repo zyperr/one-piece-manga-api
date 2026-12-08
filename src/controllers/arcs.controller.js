@@ -9,7 +9,7 @@ export function createArcsController({ arcsService, chaptersService }) {
             res.json(await arcsService.getById(req.valid.params.id));
         },
 
-        // the chapters of the arc: same listing as GET /api/chapters?arc=
+        // the chapters of the arc: same listing as GET /api/v1/chapters?arc=
         async chapters(req, res) {
             res.json(await chaptersService.list({ ...req.valid.query, arc: req.valid.params.id }));
         },

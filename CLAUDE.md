@@ -2,6 +2,11 @@
 
 API REST (Express, JavaScript ESM) con capítulos, volúmenes y arcos del manga de One Piece. Los datos salen de la wiki oficial por su API y se guardan en `data/data.json`.
 
+## API
+- Rutas de datos bajo `/api/v1` (las rutas sin versión responden 404); `/` y `/health` sin versión.
+- CORS abierto solo para `GET`/`HEAD`/`OPTIONS` (los endpoints que escriben no se habilitan); helmet en todo; `Cache-Control` según el código final de la respuesta (`src/middlewares/cache.js`), `CACHE_MAX_AGE` (por defecto 300 s).
+- `GET /health` usa un `healthCheck` inyectado en `createApp` (`select 1` con Postgres, lectura de `Chapters` con JSON) y responde 503 sin el mensaje del error.
+
 ## Comandos
 - `pnpm dev` / `pnpm start`: servidor.
 - `pnpm test`: todos los tests (`node --test`). Es la única verificación del proyecto: no hay linter, typecheck ni build.
