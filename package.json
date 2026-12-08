@@ -32,6 +32,7 @@
     "scrap:arcs": "node src/scripts/scrap/scrapArcs.js",
     "scrap:characters": "node src/scripts/scrap/scrapCharacters.js",
     "scrap:fruits": "node src/scripts/scrap/scrapDevilFruits.js",
+    "images:fruits": "node src/scripts/fruitImages.js",
     "db:migrate": "node src/db/migrate.js",
     "db:seed": "node src/db/seed.js"
   },

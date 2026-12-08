@@ -168,6 +168,20 @@ Fetches every page using `Template:Char Box` from the wiki's official MediaWiki 
 ```
 Run `pnpm scrap:characters` first (it fails otherwise). Fetches every page using `Template:Devil Fruit Box` and stores the manga fruits in `data/data.json` (`DevilFruits`): `id`, `Name`, `JapaneseName`, `EnglishName`, `Meaning`, `Type` (`Paramecia`, `Zoan`, `Logia` or `Unknown`), `SubType` (e.g. `Ancient`, `Mythical`, `Special`, or `null`), `DebutChapter`, `DebutEpisode`, `FruitDebutChapter` and `Users`. Each user is `{ Name, CharacterId, Current, Note }`: `Current` is `true` for the present user and `false` for previous ones (a fruit can pass from one user to another), and `CharacterId` is `null` when the user is not in our characters (the name is kept anyway). Fruits without a manga debut are skipped. It never saves an empty result.
 
+#### Devil Fruit images
+
+```bash
+  pnpm images:fruits --dry-run    # how many images and how many MB; uploads nothing
+  pnpm images:fruits              # uploads the fruits that have no Image yet
+  pnpm images:fruits --replace    # uploads again even if the fruit already has an Image
+  pnpm images:fruits --wiki-urls  # uploads nothing: saves the URLs of the wiki images
+```
+`pnpm scrap:fruits` also keeps the file name of the infobox image of each fruit (`ImageFile`) and of the transformation forms of its user (`FormFiles`). `pnpm images:fruits` looks those files up through the wiki's official API (batches of 50, with a pause), uploads each one to Cloudinary (folder `CLOUDINARY_FRUITS_FOLDER`, default `one-piece-manga-api/devil-fruits`; `public_id` = id of the fruit, and `<id>-<form>` for the forms, at most 3 uploads at once) and saves `Image` and `Forms: [{ Name, Image }]` in `data/data.json`, writing progress every 20 fruits. Run the dry run first: it prints the total size before anything is uploaded.
+
+`pnpm scrap:fruits` keeps the `Image` and `Forms` already uploaded when the wiki file did not change (same fruit `id` and same `ImageFile`/form file); it reports how many it kept and how many are pending for `pnpm images:fruits`. Run `pnpm images:fruits` again only for the pending ones.
+
+Order: `pnpm scrap:fruits` -> `pnpm images:fruits` -> `pnpm db:migrate` -> `pnpm db:seed`.
+
 What it stores in `data/data.json`:
 - `Chapters`: every chapter, now also with `TextJapanese` and `TextRomaji`.
 - `Arcs`: one entry per story arc (see [Arcs](#arcs)).
@@ -454,3 +468,74 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
 - `BountyAtLeast`: `true` when the current bounty is stated as `"At least ..."`.
 - `BountyStars`: number of Cross Guild stars (`★`, 1-5) when applicable, otherwise `null`.
 - `DebutArc`: `{ id, Arc, Saga }` calculated dynamically from `DebutChapter` and the stored `Arcs` (or `null` when arcs are not loaded or no arc matches).
+
+## Devil Fruits
+
+Data that `pnpm scrap:fruits` and `pnpm images:fruits` store in `data/data.json` (`DevilFruits`), sorted alphabetically by `Name` unless `sort=debut` is used.
+
+#### Get all devil fruits
+
+```http
+  GET /api/devil-fruits
+```
+| Parameter | Type | Description | optional | min | max | default |
+| :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
+| `page` | `integer` | select a page | `true` | `1` | - | `1` |
+| `perPage` | `integer` | amount of elements per page | `true` | `1` | `10` | `10` |
+| `type` | `string` | `Paramecia`, `Zoan`, `Logia` or `Unknown` (case-insensitive) | `true` | - | - | - |
+| `subType` | `string` | exact match (case-insensitive) against `SubType` (e.g. `Ancient`, `Mythical`, `Special`) | `true` | - | - | - |
+| `name` | `string` | substring match (case-insensitive) across `Name`, `EnglishName`, `JapaneseName` and `Meaning` | `true` | - | - | - |
+| `hasUser` | `boolean` | `true` for fruits that have a **current** user, `false` for the rest | `true` | - | - | - |
+| `sort` | `string` | `name` (A-Z) or `debut` (by `DebutChapter`, ascending) | `true` | - | - | `name` |
+
+All filters can be combined. Answers `400` on invalid query parameters and `404` (`"No items found"`) if there are no fruits or none match. There is no random endpoint: pick one on the client side.
+
+```json
+{
+  "devilFruits": [ { "...": "see below" } ],
+  "totalItems": 156,
+  "pages": 16,
+  "dataPerPage": 10,
+  "currentPage": 1
+}
+```
+
+#### Get a devil fruit
+
+```http
+  GET /api/devil-fruits/:id
+```
+`id` is lowercase words joined by hyphens, e.g. `mera-mera-no-mi` (`400` if malformed, `404` if the fruit does not exist).
+
+```json
+{
+  "id": "mera-mera-no-mi",
+  "Name": "Mera Mera no Mi",
+  "JapaneseName": "メラメラの実",
+  "EnglishName": "Flame-Flame Fruit",
+  "Meaning": "Sound of fire burning",
+  "Type": "Logia",
+  "SubType": null,
+  "DebutChapter": 158,
+  "DebutEpisode": 94,
+  "FruitDebutChapter": 700,
+  "Image": "https://res.cloudinary.com/<cloud>/image/upload/c_limit,w_600,q_auto,f_auto/.../devil-fruits/mera-mera-no-mi.png",
+  "ImageOriginal": "https://res.cloudinary.com/<cloud>/image/upload/.../devil-fruits/mera-mera-no-mi.png",
+  "Forms": [],
+  "Users": [
+    { "Name": "Sabo", "CharacterId": "sabo", "Current": true, "Note": null },
+    { "Name": "Portgas D. Ace", "CharacterId": "portgas-d-ace", "Current": false, "Note": null }
+  ]
+}
+```
+
+- `Users`: everyone who has eaten the fruit, in the order of the wiki. `Current` is `true` for the present user and `false` for previous ones (a fruit can pass from one user to another). `Note` keeps the remark of the wiki (e.g. `Natural`, `Artificial`).
+- `CharacterId`: id of the user in `/api/characters/:id`, or `null` when that user is not in our characters (the `Name` is kept anyway).
+- `Forms`: transformation forms of the user (mostly Zoan), each `{ Name, Image, ImageOriginal }` (for example `Beast Form`, `Human-Beast Form`). It is `[]` when there are none.
+- `Image` / `ImageOriginal`: like `Cover` / `CoverOriginal`, `Image` is the Cloudinary image **reduced** (600 px wide, automatic quality and format) and `ImageOriginal` is the full size one. They also apply to each form. A fruit without image has `Image: null` and no `ImageOriginal`; if the images were saved with `--wiki-urls`, `Image` is the URL of the wiki and there is no `ImageOriginal`.
+
+## Credits and sources
+
+- The text data (chapters, volumes, arcs, characters, devil fruits) comes from the [One Piece Wiki](https://onepiece.fandom.com) (Fandom). Its content is available under the [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/) license and it is obtained through the wiki's official MediaWiki API.
+- The images (volume covers, devil fruits, chapters) are also obtained from the One Piece Wiki and are the property of Eiichiro Oda / Shueisha.
+- This project is not affiliated with, endorsed by or sponsored by the One Piece Wiki, Fandom, Eiichiro Oda or Shueisha. It is a non-profit project.

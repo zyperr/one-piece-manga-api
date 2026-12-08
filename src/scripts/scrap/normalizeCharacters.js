@@ -62,6 +62,40 @@ export function infoboxFields(infoboxesJson) {
     return fields;
 }
 
+function collectImages(nodes, out) {
+    if (!Array.isArray(nodes)) return;
+    for (const node of nodes) {
+        if (!node || typeof node !== "object") continue;
+        if (node.type === "group") collectImages(node.data?.value, out);
+        if (node.type !== "image") continue;
+        // The wiki gives an array of images per node; tolerate a single object too
+        const images = Array.isArray(node.data) ? node.data : [node.data];
+        for (const image of images) {
+            if (!image || typeof image.name !== "string" || !image.name.trim()) continue;
+            out.push({
+                file: image.name.trim(),
+                url: typeof image.url === "string" ? image.url : null,
+                caption: typeof image.caption === "string" && image.caption.trim() ? image.caption.trim() : null,
+            });
+        }
+    }
+}
+
+// Extracts [{ file, url, caption }] from the image nodes of a MediaWiki pageprops.infoboxes JSON string.
+export function infoboxImages(infoboxesJson) {
+    if (typeof infoboxesJson !== "string" || !infoboxesJson.trim()) return [];
+    let parsed;
+    try {
+        parsed = JSON.parse(infoboxesJson);
+    } catch {
+        return [];
+    }
+    if (!Array.isArray(parsed)) return [];
+    const images = [];
+    for (const box of parsed) collectImages(box?.data, images);
+    return images;
+}
+
 // Reads the first line containing a bounty amount (including Cross Guild star headers above it).
 export function parseBounty(text) {
     const empty = { Bounty: null, BountyAtLeast: false, BountyStars: null };

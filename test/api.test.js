@@ -9,6 +9,7 @@ import { createChaptersRepository } from "../src/repositories/chapters.repositor
 import { createVolumesRepository } from "../src/repositories/volumes.repository.js";
 import { createArcsRepository } from "../src/repositories/arcs.repository.js";
 import { createCharactersRepository } from "../src/repositories/characters.repository.js";
+import { createDevilFruitsRepository } from "../src/repositories/devilFruits.repository.js";
 
 // the repositories of a data file, as src/server.js wires them
 const repositories = (file) => {
@@ -18,6 +19,7 @@ const repositories = (file) => {
         volumesRepository: createVolumesRepository(store),
         arcsRepository: createArcsRepository(store),
         charactersRepository: createCharactersRepository(store),
+        devilFruitsRepository: createDevilFruitsRepository(store),
     };
 };
 
@@ -102,11 +104,12 @@ const characters = [
     char("alvida", "Alvida", { Bounty: 5000000, DevilFruits: [{ Name: "Sube Sube no Mi", EnglishName: null, Meaning: null, Type: "Paramecia" }], Affiliations: ["Alvida Pirates", "Cross Guild"], DebutChapter: 2 }),
 ];
 const devilFruits = [
-    { id: "gomu-gomu-no-mi", Name: "Gomu Gomu no Mi", JapaneseName: null, EnglishName: "Gum-Gum Fruit", Meaning: "Rubber", Type: "Zoan", SubType: "Mythical", DebutChapter: 1, DebutEpisode: 4, FruitDebutChapter: 1, Users: [{ Name: "Monkey D. Luffy", CharacterId: "monkey-d-luffy", Current: true, Note: null }] },
+    { id: "gomu-gomu-no-mi", Name: "Gomu Gomu no Mi", JapaneseName: null, EnglishName: "Gum-Gum Fruit", Meaning: "Rubber", Type: "Zoan", SubType: "Mythical", DebutChapter: 1, DebutEpisode: 4, FruitDebutChapter: 1, Image: "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/gomu-gomu-no-mi.png", Forms: [{ Name: "Gear Fifth", Image: "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/gomu-gomu-no-mi-gear-fifth.png" }, { Name: "No Image Form", Image: null }], Users: [{ Name: "Monkey D. Luffy", CharacterId: "monkey-d-luffy", Current: true, Note: null }] },
     { id: "mera-mera-no-mi", Name: "Mera Mera no Mi", JapaneseName: null, EnglishName: "Flame-Flame Fruit", Meaning: "Sound of fire burning", Type: "Logia", SubType: null, DebutChapter: 158, DebutEpisode: 94, FruitDebutChapter: 700, Users: [{ Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null }] },
     { id: "bara-bara-no-mi", Name: "Bara Bara no Mi", JapaneseName: null, EnglishName: null, Meaning: null, Type: "Paramecia", SubType: null, DebutChapter: 9, DebutEpisode: 5, FruitDebutChapter: null, Users: [{ Name: "Buggy", CharacterId: "buggy", Current: true, Note: null }] },
     { id: "suna-suna-no-mi", Name: "Suna Suna no Mi", JapaneseName: null, EnglishName: null, Meaning: null, Type: "Logia", SubType: null, DebutChapter: 170, DebutEpisode: 103, FruitDebutChapter: null, Users: [{ Name: "Crocodile", CharacterId: "crocodile", Current: true, Note: null }] },
     { id: "sube-sube-no-mi", Name: "Sube Sube no Mi", JapaneseName: null, EnglishName: null, Meaning: null, Type: "Paramecia", SubType: null, DebutChapter: 98, DebutEpisode: 45, FruitDebutChapter: null, Users: [{ Name: "Alvida", CharacterId: "alvida", Current: true, Note: null }] },
+    { id: "ushi-ushi-no-mi-model-giraffe", Name: "Ushi Ushi no Mi, Model: Giraffe", JapaneseName: "ウシウシの実 モデル\"キリン\"", EnglishName: null, Meaning: null, Type: "Zoan", SubType: null, DebutChapter: 506, DebutEpisode: null, FruitDebutChapter: null, Image: "https://static.wikia.nocookie.net/onepiece/images/giraffe.png", Forms: [], Users: [] },
 ];
 
 let server, base, dataFile, uploads;
@@ -441,4 +444,87 @@ test("GET /api/characters validates query params (400) and 404s when no match", 
         assert.equal((await fetch(`${base}/api/characters?${q}`)).status, 400, q);
     }
     assert.equal((await fetch(`${base}/api/characters?name=does-not-exist`)).status, 404);
+});
+
+test("GET /api/devil-fruits lists sorted by Name and paginates", async () => {
+    const res = await fetch(`${base}/api/devil-fruits`);
+    const json = await res.json();
+    assert.equal(res.status, 200);
+    assert.deepEqual(json.devilFruits.map((f) => f.id), ["bara-bara-no-mi", "gomu-gomu-no-mi", "mera-mera-no-mi", "sube-sube-no-mi", "suna-suna-no-mi", "ushi-ushi-no-mi-model-giraffe"]);
+    assert.equal(json.totalItems, 6);
+    assert.equal(json.pages, 1);
+    assert.equal(json.currentPage, 1);
+
+    const page2 = await (await fetch(`${base}/api/devil-fruits?perPage=4&page=2`)).json();
+    assert.deepEqual(page2.devilFruits.map((f) => f.id), ["suna-suna-no-mi", "ushi-ushi-no-mi-model-giraffe"]);
+    assert.equal(page2.pages, 2);
+    assert.equal((await fetch(`${base}/api/devil-fruits?page=3`)).status, 404);
+});
+
+test("GET /api/devil-fruits filters by type, subType, name, hasUser and combines them", async () => {
+    const ids = async (query) => (await (await fetch(`${base}/api/devil-fruits?${query}`)).json()).devilFruits.map((f) => f.id);
+    assert.deepEqual(await ids("type=zoan"), ["gomu-gomu-no-mi", "ushi-ushi-no-mi-model-giraffe"]);
+    assert.deepEqual(await ids("type=LOGIA"), ["mera-mera-no-mi", "suna-suna-no-mi"]);
+    assert.deepEqual(await ids("subType=mythical"), ["gomu-gomu-no-mi"]);
+    assert.deepEqual(await ids("name=gum-gum"), ["gomu-gomu-no-mi"]); // EnglishName
+    assert.deepEqual(await ids("name=rubber"), ["gomu-gomu-no-mi"]); // Meaning
+    assert.deepEqual(await ids("name=" + encodeURIComponent("キリン")), ["ushi-ushi-no-mi-model-giraffe"]); // JapaneseName
+    assert.deepEqual(await ids("name=bara"), ["bara-bara-no-mi"]); // Name
+    assert.deepEqual(await ids("hasUser=true"), ["bara-bara-no-mi", "gomu-gomu-no-mi", "sube-sube-no-mi", "suna-suna-no-mi"]);
+    assert.deepEqual(await ids("hasUser=false"), ["mera-mera-no-mi", "ushi-ushi-no-mi-model-giraffe"]); // Ace is a previous user
+    assert.deepEqual(await ids("type=Logia&hasUser=true&name=suna"), ["suna-suna-no-mi"]);
+});
+
+test("GET /api/devil-fruits?sort=debut orders by DebutChapter ascending", async () => {
+    const json = await (await fetch(`${base}/api/devil-fruits?sort=debut`)).json();
+    assert.deepEqual(json.devilFruits.map((f) => f.DebutChapter), [1, 9, 98, 158, 170, 506]);
+});
+
+test("GET /api/devil-fruits delivers reduced images with the original, and leaves wiki URLs and missing images alone", async () => {
+    const json = await (await fetch(`${base}/api/devil-fruits`)).json();
+    const byId = Object.fromEntries(json.devilFruits.map((f) => [f.id, f]));
+    const gomu = byId["gomu-gomu-no-mi"];
+    assert.equal(gomu.ImageOriginal, "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/gomu-gomu-no-mi.png");
+    assert.equal(gomu.Image, "https://res.cloudinary.com/demo/image/upload/c_limit,w_600,q_auto,f_auto/v1/devil-fruits/gomu-gomu-no-mi.png");
+    assert.deepEqual(gomu.Forms[0], {
+        Name: "Gear Fifth",
+        Image: "https://res.cloudinary.com/demo/image/upload/c_limit,w_600,q_auto,f_auto/v1/devil-fruits/gomu-gomu-no-mi-gear-fifth.png",
+        ImageOriginal: "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/gomu-gomu-no-mi-gear-fifth.png",
+    });
+    assert.deepEqual(gomu.Forms[1], { Name: "No Image Form", Image: null });
+    assert.equal(byId["mera-mera-no-mi"].Image, null);
+    assert.equal("ImageOriginal" in byId["mera-mera-no-mi"], false);
+    assert.equal(byId["ushi-ushi-no-mi-model-giraffe"].Image, "https://static.wikia.nocookie.net/onepiece/images/giraffe.png");
+    assert.equal("ImageOriginal" in byId["ushi-ushi-no-mi-model-giraffe"], false);
+});
+
+test("GET /api/devil-fruits/:id returns the fruit with its Users in order", async () => {
+    const res = await fetch(`${base}/api/devil-fruits/mera-mera-no-mi`);
+    const mera = await res.json();
+    assert.equal(res.status, 200);
+    assert.equal(mera.Name, "Mera Mera no Mi");
+    assert.deepEqual(mera.Users, [{ Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null }]);
+    assert.deepEqual(mera.Forms, []);
+
+    const gomu = await (await fetch(`${base}/api/devil-fruits/gomu-gomu-no-mi`)).json();
+    assert.match(gomu.ImageOriginal, /^https:\/\/res\.cloudinary\.com\//);
+});
+
+test("GET /api/devil-fruits validates params (400) and answers 404 for unknown ids and empty filters", async () => {
+    for (const q of ["type=Fuego", "hasUser=quizas", "sort=edad", "page=0", "perPage=11"]) {
+        assert.equal((await fetch(`${base}/api/devil-fruits?${q}`)).status, 400, q);
+    }
+    assert.equal((await fetch(`${base}/api/devil-fruits/Not_An_Id`)).status, 400);
+    assert.equal((await fetch(`${base}/api/devil-fruits/missing-no-mi`)).status, 404);
+    const empty = await fetch(`${base}/api/devil-fruits?name=does-not-exist`);
+    assert.equal(empty.status, 404);
+    assert.equal((await empty.json()).error, "No items found");
+    assert.equal((await fetch(`${base}/api/devil-fruits?type=Logia&subType=Mythical`)).status, 404);
+});
+
+test("GET / lists the devil fruit urls", async () => {
+    const json = await (await fetch(`${base}/`)).json();
+    const urls = json.urls.map((item) => item.url);
+    assert.ok(urls.some((url) => url.endsWith("/api/devil-fruits")));
+    assert.ok(urls.some((url) => url.endsWith("/api/devil-fruits/:id")));
 });

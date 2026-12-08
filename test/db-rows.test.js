@@ -127,6 +127,8 @@ test("fruitToRow / rowToFruit and fruitUserToRow / rowToFruitUser round-trip", (
         DebutChapter: 158,
         DebutEpisode: 94,
         FruitDebutChapter: null,
+        Image: "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/mera-mera-no-mi.png",
+        Forms: [{ Name: "Beast Form", Image: "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/mera-beast-form.png" }],
         Users: [
             { Name: "Sabo", CharacterId: "sabo", Current: true, Note: null },
             { Name: "A certain doctor", CharacterId: null, Current: false, Note: "former" },
@@ -135,4 +137,15 @@ test("fruitToRow / rowToFruit and fruitUserToRow / rowToFruitUser round-trip", (
     const userRows = fruit.Users.map((u, i) => fruitUserToRow(fruit.id, u, i));
     assert.deepEqual(userRows.map(rowToFruitUser), fruit.Users);
     assert.deepEqual(rowToFruit(fruitToRow(fruit), userRows), fruit);
+});
+
+test("fruitToRow stores Forms as JSON text and defaults a fruit without images; ImageFile and FormFiles stay out", () => {
+    const row = fruitToRow({ id: "x", Name: "X", DebutChapter: 1, ImageFile: "X.png", FormFiles: [{ Name: "A", File: "A.png" }] });
+    assert.equal(row.image, null);
+    assert.equal(row.forms, "[]");
+    assert.equal("ImageFile" in row || "FormFiles" in row || "image_file" in row, false);
+    const fruit = rowToFruit({ id: "x", name: "X", debut_chapter: 1, image: null, forms: [{ Name: "A", Image: "u" }] });
+    assert.deepEqual(fruit.Forms, [{ Name: "A", Image: "u" }]);
+    assert.equal(fruit.Image, null);
+    assert.deepEqual(rowToFruit({ id: "x", name: "X", debut_chapter: 1 }).Forms, []);
 });

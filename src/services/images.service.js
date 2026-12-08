@@ -4,16 +4,16 @@ import { httpError } from "../utils/httpError.js";
 
 export const coverPublicId = (volume) => `volume-${volume}`;
 
-// Uploads the cover of a volume to Cloudinary and returns its public URL.
-// `source` is a Buffer (HTTP upload) or a file path (migration script).
-export async function uploadVolumeCover(source, volume, { overwrite = true } = {}) {
+// Uploads an image to Cloudinary and returns its public URL.
+// `source` is a Buffer (HTTP upload), a file path or a remote URL (scripts).
+export async function uploadImage(source, { folder, publicId, overwrite = true }) {
     const cloudinary = getCloudinary();
     const options = {
-        folder: config.cloudinary.folder,
-        public_id: coverPublicId(volume),
+        folder,
+        public_id: publicId,
         resource_type: "image",
         overwrite,
-        invalidate: overwrite, // refresh the CDN cache when a cover is replaced
+        invalidate: overwrite, // refresh the CDN cache when an image is replaced
     };
     try {
         const result = Buffer.isBuffer(source)
@@ -27,3 +27,7 @@ export async function uploadVolumeCover(source, volume, { overwrite = true } = {
         throw httpError(502, "Image upload failed");
     }
 }
+
+// Uploads the cover of a volume to Cloudinary and returns its public URL.
+export const uploadVolumeCover = (source, volume, { overwrite = true } = {}) =>
+    uploadImage(source, { folder: config.cloudinary.folder, publicId: coverPublicId(volume), overwrite });

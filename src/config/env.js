@@ -29,5 +29,7 @@ export const config = {
         apiKey: process.env.CLOUDINARY_API_KEY || "",
         apiSecret: process.env.CLOUDINARY_API_SECRET || "",
         folder: process.env.CLOUDINARY_FOLDER || "one-piece-manga-api/volumes",
+        // Devil Fruit images (pnpm images:fruits)
+        fruitsFolder: process.env.CLOUDINARY_FRUITS_FOLDER || "one-piece-manga-api/devil-fruits",
     },
 };

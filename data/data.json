@@ -43588,6 +43588,8 @@
       "DebutChapter": 1085,
       "DebutEpisode": 1119,
       "FruitDebutChapter": null,
+      "ImageFile": "Akuma no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Nerona Imu",
@@ -43595,7 +43597,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693741/one-piece-manga-api/devil-fruits/akuma-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "aro-aro-no-mi",
@@ -43608,6 +43612,8 @@
       "DebutChapter": 1135,
       "DebutEpisode": 1165,
       "FruitDebutChapter": null,
+      "ImageFile": "Aro Aro no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Manmayer Gunko",
@@ -43615,7 +43621,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693741/one-piece-manga-api/devil-fruits/aro-aro-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "artificial-devil-fruit",
@@ -43628,6 +43636,8 @@
       "DebutChapter": 684,
       "DebutEpisode": 610,
       "FruitDebutChapter": 685,
+      "ImageFile": "Artificial Devil Fruit Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kouzuki Momonosuke",
@@ -43647,7 +43657,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693741/one-piece-manga-api/devil-fruits/artificial-devil-fruit.webp",
+      "Forms": []
     },
     {
       "id": "ato-ato-no-mi",
@@ -43660,6 +43672,8 @@
       "DebutChapter": 714,
       "DebutEpisode": 635,
       "FruitDebutChapter": null,
+      "ImageFile": "Ato Ato no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Giolla",
@@ -43667,7 +43681,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693742/one-piece-manga-api/devil-fruits/ato-ato-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "awa-awa-no-mi",
@@ -43680,6 +43696,8 @@
       "DebutChapter": 408,
       "DebutEpisode": 293,
       "FruitDebutChapter": 379,
+      "ImageFile": "Awa Awa no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kalifa",
@@ -43687,7 +43705,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693742/one-piece-manga-api/devil-fruits/awa-awa-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "baku-baku-no-mi",
@@ -43700,6 +43720,8 @@
       "DebutChapter": 131,
       "DebutEpisode": 79,
       "FruitDebutChapter": null,
+      "ImageFile": "Baku Baku no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Wapol",
@@ -43707,7 +43729,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693742/one-piece-manga-api/devil-fruits/baku-baku-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "bane-bane-no-mi",
@@ -43720,6 +43744,8 @@
       "DebutChapter": 231,
       "DebutEpisode": 150,
       "FruitDebutChapter": null,
+      "ImageFile": "Bane Bane no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Bellamy",
@@ -43727,7 +43753,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693742/one-piece-manga-api/devil-fruits/bane-bane-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "bara-bara-no-mi",
@@ -43740,6 +43768,8 @@
       "DebutChapter": 9,
       "DebutEpisode": 5,
       "FruitDebutChapter": 19,
+      "ImageFile": "Bara Bara no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Buggy",
@@ -43747,7 +43777,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693742/one-piece-manga-api/devil-fruits/bara-bara-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "bari-bari-no-mi",
@@ -43760,6 +43792,8 @@
       "DebutChapter": 708,
       "DebutEpisode": 637,
       "FruitDebutChapter": null,
+      "ImageFile": "Bari Bari no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Bartolomeo",
@@ -43773,7 +43807,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693742/one-piece-manga-api/devil-fruits/bari-bari-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "bata-bata-no-mi",
@@ -43786,6 +43822,8 @@
       "DebutChapter": 846,
       "DebutEpisode": 811,
       "FruitDebutChapter": null,
+      "ImageFile": "Bata Bata no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Galette",
@@ -43793,7 +43831,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693743/one-piece-manga-api/devil-fruits/bata-bata-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "batto-batto-no-mi",
@@ -43806,6 +43846,8 @@
       "DebutChapter": 1072,
       "DebutEpisode": 1104,
       "FruitDebutChapter": null,
+      "ImageFile": "Batto Batto no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Stussy",
@@ -43813,7 +43855,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693743/one-piece-manga-api/devil-fruits/batto-batto-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "beri-beri-no-mi",
@@ -43826,6 +43870,8 @@
       "DebutChapter": 426,
       "DebutEpisode": 309,
       "FruitDebutChapter": null,
+      "ImageFile": "Beri Beri no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Very Good",
@@ -43833,7 +43879,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693743/one-piece-manga-api/devil-fruits/beri-beri-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "beta-beta-no-mi",
@@ -43846,6 +43894,8 @@
       "DebutChapter": 700,
       "DebutEpisode": 629,
       "FruitDebutChapter": null,
+      "ImageFile": "Beta Beta no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Trebol",
@@ -43853,7 +43903,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693744/one-piece-manga-api/devil-fruits/beta-beta-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "bisu-bisu-no-mi",
@@ -43866,6 +43918,8 @@
       "DebutChapter": 835,
       "DebutEpisode": 796,
       "FruitDebutChapter": null,
+      "ImageFile": "Bisu Bisu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Cracker",
@@ -43873,7 +43927,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693744/one-piece-manga-api/devil-fruits/bisu-bisu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "bomu-bomu-no-mi",
@@ -43886,6 +43942,8 @@
       "DebutChapter": 110,
       "DebutEpisode": 65,
       "FruitDebutChapter": null,
+      "ImageFile": "Bomu Bomu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Gem",
@@ -43899,7 +43957,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693744/one-piece-manga-api/devil-fruits/bomu-bomu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "buki-buki-no-mi",
@@ -43912,6 +43972,8 @@
       "DebutChapter": 682,
       "DebutEpisode": 608,
       "FruitDebutChapter": null,
+      "ImageFile": "Buki Buki no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Baby 5",
@@ -43919,7 +43981,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693744/one-piece-manga-api/devil-fruits/buki-buki-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "buku-buku-no-mi",
@@ -43932,6 +43996,8 @@
       "DebutChapter": 846,
       "DebutEpisode": 810,
       "FruitDebutChapter": null,
+      "ImageFile": "Buku Buku no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Mont-d'Or",
@@ -43939,7 +44005,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693744/one-piece-manga-api/devil-fruits/buku-buku-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "chiyu-chiyu-no-mi",
@@ -43952,6 +44020,8 @@
       "DebutChapter": 774,
       "DebutEpisode": 714,
       "FruitDebutChapter": null,
+      "ImageFile": "Chiyu Chiyu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Mansherry",
@@ -43959,7 +44029,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693745/one-piece-manga-api/devil-fruits/chiyu-chiyu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "choki-choki-no-mi",
@@ -43972,6 +44044,8 @@
       "DebutChapter": 540,
       "DebutEpisode": 442,
       "FruitDebutChapter": null,
+      "ImageFile": "Choki Choki no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Inazuma",
@@ -43979,7 +44053,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693745/one-piece-manga-api/devil-fruits/choki-choki-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "deka-deka-no-mi",
@@ -43992,6 +44068,8 @@
       "DebutChapter": 575,
       "DebutEpisode": 484,
       "FruitDebutChapter": null,
+      "ImageFile": "Deka Deka no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Sanjuan Wolf",
@@ -43999,7 +44077,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693745/one-piece-manga-api/devil-fruits/deka-deka-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "dero-dero-no-mi",
@@ -44012,6 +44092,8 @@
       "DebutChapter": 3,
       "DebutEpisode": null,
       "FruitDebutChapter": null,
+      "ImageFile": "NoPicAvailable.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Artur Bacca",
@@ -44019,7 +44101,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693745/one-piece-manga-api/devil-fruits/dero-dero-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "doa-doa-no-mi",
@@ -44032,6 +44116,8 @@
       "DebutChapter": 326,
       "DebutEpisode": 231,
       "FruitDebutChapter": null,
+      "ImageFile": "Doa Doa no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Blueno",
@@ -44039,7 +44125,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693746/one-piece-manga-api/devil-fruits/doa-doa-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "doku-doku-no-mi",
@@ -44052,14 +44140,24 @@
       "DebutChapter": 528,
       "DebutEpisode": 425,
       "FruitDebutChapter": null,
+      "ImageFile": "Doku Doku no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Magellan",
           "CharacterId": "magellan",
           "Current": true,
           "Note": null
+        },
+        {
+          "Name": "S-Wani",
+          "CharacterId": null,
+          "Current": true,
+          "Note": "Artificial"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693746/one-piece-manga-api/devil-fruits/doku-doku-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "doru-doru-no-mi",
@@ -44072,6 +44170,8 @@
       "DebutChapter": 118,
       "DebutEpisode": 71,
       "FruitDebutChapter": null,
+      "ImageFile": "Doru Doru no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Galdino",
@@ -44079,7 +44179,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693746/one-piece-manga-api/devil-fruits/doru-doru-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "fude-fude-no-mi",
@@ -44092,6 +44194,8 @@
       "DebutChapter": 754,
       "DebutEpisode": 691,
       "FruitDebutChapter": 974,
+      "ImageFile": "Fude Fude no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kurozumi Kanjuro",
@@ -44099,7 +44203,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693746/one-piece-manga-api/devil-fruits/fude-fude-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "fuku-fuku-no-mi",
@@ -44112,6 +44218,8 @@
       "DebutChapter": 663,
       "DebutEpisode": 588,
       "FruitDebutChapter": null,
+      "ImageFile": "Fuku Fuku no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kin'emon",
@@ -44119,7 +44227,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693747/one-piece-manga-api/devil-fruits/fuku-fuku-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "fuwa-fuwa-no-mi",
@@ -44132,6 +44242,8 @@
       "DebutChapter": 0,
       "DebutEpisode": 426,
       "FruitDebutChapter": null,
+      "ImageFile": "Fuwa Fuwa no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Shiki",
@@ -44139,7 +44251,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693747/one-piece-manga-api/devil-fruits/fuwa-fuwa-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "gabu-gabu-no-mi",
@@ -44152,6 +44266,8 @@
       "DebutChapter": 1087,
       "DebutEpisode": 1121,
       "FruitDebutChapter": null,
+      "ImageFile": "Shot Spits Fire at Garp.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Vasco Shot",
@@ -44159,7 +44275,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693747/one-piece-manga-api/devil-fruits/gabu-gabu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "gasu-gasu-no-mi",
@@ -44172,6 +44290,8 @@
       "DebutChapter": 658,
       "DebutEpisode": 581,
       "FruitDebutChapter": null,
+      "ImageFile": "Gasu Gasu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Caesar Clown",
@@ -44179,7 +44299,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693747/one-piece-manga-api/devil-fruits/gasu-gasu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "gemu-gemu-no-mi",
@@ -44192,6 +44314,8 @@
       "DebutChapter": 5,
       "DebutEpisode": null,
       "FruitDebutChapter": null,
+      "ImageFile": "Gemu Gemu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Dama's tablet",
@@ -44199,7 +44323,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693748/one-piece-manga-api/devil-fruits/gemu-gemu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "giro-giro-no-mi",
@@ -44212,6 +44338,8 @@
       "DebutChapter": 712,
       "DebutEpisode": 640,
       "FruitDebutChapter": null,
+      "ImageFile": "Giro Giro no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Viola",
@@ -44219,7 +44347,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693748/one-piece-manga-api/devil-fruits/giro-giro-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "gocha-gocha-no-mi",
@@ -44232,6 +44362,8 @@
       "DebutChapter": 900,
       "DebutEpisode": 875,
       "FruitDebutChapter": null,
+      "ImageFile": "Gocha Gocha no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Newshi",
@@ -44239,7 +44371,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693748/one-piece-manga-api/devil-fruits/gocha-gocha-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "gomu-gomu-no-mi",
@@ -44252,6 +44386,8 @@
       "DebutChapter": 1,
       "DebutEpisode": 1,
       "FruitDebutChapter": 1,
+      "ImageFile": "Gomu Gomu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Monkey D. Luffy",
@@ -44265,7 +44401,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693748/one-piece-manga-api/devil-fruits/gomu-gomu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "goro-goro-no-mi",
@@ -44278,6 +44416,8 @@
       "DebutChapter": 241,
       "DebutEpisode": 155,
       "FruitDebutChapter": null,
+      "ImageFile": "Goro Goro no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Enel",
@@ -44285,7 +44425,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693749/one-piece-manga-api/devil-fruits/goro-goro-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "gunyo-gunyo-no-mi",
@@ -44298,6 +44440,8 @@
       "DebutChapter": 966,
       "DebutEpisode": 1090,
       "FruitDebutChapter": null,
+      "ImageFile": "Gunyo Gunyo no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Prince Grus",
@@ -44305,7 +44449,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693749/one-piece-manga-api/devil-fruits/gunyo-gunyo-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "gura-gura-no-mi",
@@ -44318,6 +44464,8 @@
       "DebutChapter": 552,
       "DebutEpisode": 461,
       "FruitDebutChapter": null,
+      "ImageFile": "Gura Gura no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Marshall D. Teach",
@@ -44331,7 +44479,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693749/one-piece-manga-api/devil-fruits/gura-gura-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "guru-guru-no-mi",
@@ -44344,6 +44494,8 @@
       "DebutChapter": 692,
       "DebutEpisode": 618,
       "FruitDebutChapter": null,
+      "ImageFile": "Guru Guru no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Buffalo",
@@ -44351,7 +44503,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693749/one-piece-manga-api/devil-fruits/guru-guru-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "hana-hana-no-mi",
@@ -44364,6 +44518,8 @@
       "DebutChapter": 114,
       "DebutEpisode": 67,
       "FruitDebutChapter": null,
+      "ImageFile": "Hana Hana no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Nico Robin",
@@ -44371,7 +44527,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693750/one-piece-manga-api/devil-fruits/hana-hana-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "hebi-hebi-no-mi-model-anaconda",
@@ -44384,6 +44542,8 @@
       "DebutChapter": 518,
       "DebutEpisode": 412,
       "FruitDebutChapter": null,
+      "ImageFile": "Hebi Hebi no Mi, Model Anaconda Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Boa Sandersonia",
@@ -44391,7 +44551,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693749/one-piece-manga-api/devil-fruits/hebi-hebi-no-mi-model-anaconda.webp",
+      "Forms": []
     },
     {
       "id": "hebi-hebi-no-mi-model-king-cobra",
@@ -44404,6 +44566,8 @@
       "DebutChapter": 518,
       "DebutEpisode": 412,
       "FruitDebutChapter": null,
+      "ImageFile": "Hebi Hebi no Mi, Model King Cobra Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Boa Marigold",
@@ -44411,7 +44575,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693750/one-piece-manga-api/devil-fruits/hebi-hebi-no-mi-model-king-cobra.webp",
+      "Forms": []
     },
     {
       "id": "hebi-hebi-no-mi-model-yamata-no-orochi",
@@ -44424,6 +44590,8 @@
       "DebutChapter": 927,
       "DebutEpisode": 921,
       "FruitDebutChapter": 965,
+      "ImageFile": "Hebi Hebi no Mi, Model Yamata no Orochi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kurozumi Orochi",
@@ -44431,7 +44599,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693750/one-piece-manga-api/devil-fruits/hebi-hebi-no-mi-model-yamata-no-orochi.webp",
+      "Forms": []
     },
     {
       "id": "hie-hie-no-mi",
@@ -44444,6 +44614,8 @@
       "DebutChapter": 303,
       "DebutEpisode": 225,
       "FruitDebutChapter": null,
+      "ImageFile": "Hie Hie no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kuzan",
@@ -44451,7 +44623,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693750/one-piece-manga-api/devil-fruits/hie-hie-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "hira-hira-no-mi",
@@ -44464,6 +44638,8 @@
       "DebutChapter": 736,
       "DebutEpisode": 668,
       "FruitDebutChapter": null,
+      "ImageFile": "Hira Hira no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Diamante",
@@ -44471,7 +44647,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693751/one-piece-manga-api/devil-fruits/hira-hira-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "hito-hito-no-mi",
@@ -44484,6 +44662,8 @@
       "DebutChapter": 138,
       "DebutEpisode": 83,
       "FruitDebutChapter": null,
+      "ImageFile": "Hito Hito no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Tony Tony Chopper",
@@ -44491,7 +44671,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693751/one-piece-manga-api/devil-fruits/hito-hito-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "hito-hito-no-mi-model-daibutsu",
@@ -44504,6 +44686,8 @@
       "DebutChapter": 571,
       "DebutEpisode": 480,
       "FruitDebutChapter": null,
+      "ImageFile": "Hito Hito no Mi, Model Daibutsu Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Sengoku",
@@ -44511,7 +44695,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693751/one-piece-manga-api/devil-fruits/hito-hito-no-mi-model-daibutsu.webp",
+      "Forms": []
     },
     {
       "id": "hito-hito-no-mi-model-onyudo",
@@ -44524,6 +44710,8 @@
       "DebutChapter": 936,
       "DebutEpisode": 932,
       "FruitDebutChapter": null,
+      "ImageFile": "Onimaru as Gyukimaru.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Onimaru",
@@ -44531,7 +44719,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693751/one-piece-manga-api/devil-fruits/hito-hito-no-mi-model-onyudo.webp",
+      "Forms": []
     },
     {
       "id": "hobi-hobi-no-mi",
@@ -44544,6 +44734,8 @@
       "DebutChapter": 701,
       "DebutEpisode": 630,
       "FruitDebutChapter": null,
+      "ImageFile": "Hobi Hobi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Sugar",
@@ -44551,7 +44743,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693751/one-piece-manga-api/devil-fruits/hobi-hobi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "horo-horo-no-mi",
@@ -44564,6 +44758,8 @@
       "DebutChapter": 442,
       "DebutEpisode": 337,
       "FruitDebutChapter": null,
+      "ImageFile": "Horo Horo no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Perona",
@@ -44577,7 +44773,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693752/one-piece-manga-api/devil-fruits/horo-horo-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "horu-horu-no-mi",
@@ -44590,6 +44788,8 @@
       "DebutChapter": 537,
       "DebutEpisode": 439,
       "FruitDebutChapter": null,
+      "ImageFile": "Horu Horu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Emporio Ivankov",
@@ -44597,7 +44797,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693752/one-piece-manga-api/devil-fruits/horu-horu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "hoya-hoya-no-mi",
@@ -44610,6 +44812,8 @@
       "DebutChapter": 864,
       "DebutEpisode": 826,
       "FruitDebutChapter": null,
+      "ImageFile": "Hoya Hoya no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Daifuku",
@@ -44617,7 +44821,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693752/one-piece-manga-api/devil-fruits/hoya-hoya-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "iba-iba-no-mi",
@@ -44630,6 +44836,8 @@
       "DebutChapter": 1143,
       "DebutEpisode": 1173,
       "FruitDebutChapter": null,
+      "ImageFile": "Iba Iba no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Shepherd Sommers",
@@ -44637,7 +44845,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693752/one-piece-manga-api/devil-fruits/iba-iba-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "iku-iku-no-mi",
@@ -44650,6 +44860,8 @@
       "DebutChapter": 1134,
       "DebutEpisode": 1164,
       "FruitDebutChapter": null,
+      "ImageFile": "Iku Iku no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Biblo",
@@ -44657,7 +44869,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693753/one-piece-manga-api/devil-fruits/iku-iku-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "inu-inu-no-mi-model-dachshund",
@@ -44670,6 +44884,8 @@
       "DebutChapter": 184,
       "DebutEpisode": 113,
       "FruitDebutChapter": null,
+      "ImageFile": "Inu Inu no Mi, Model Dachshund Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Lassoo",
@@ -44677,7 +44893,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693753/one-piece-manga-api/devil-fruits/inu-inu-no-mi-model-dachshund.webp",
+      "Forms": []
     },
     {
       "id": "inu-inu-no-mi-model-jackal",
@@ -44690,6 +44908,8 @@
       "DebutChapter": 196,
       "DebutEpisode": 120,
       "FruitDebutChapter": null,
+      "ImageFile": "Inu Inu no Mi, Model Jackal Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Chaka",
@@ -44697,7 +44917,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693753/one-piece-manga-api/devil-fruits/inu-inu-no-mi-model-jackal.webp",
+      "Forms": []
     },
     {
       "id": "inu-inu-no-mi-model-kyubi-no-kitsune",
@@ -44710,6 +44932,8 @@
       "DebutChapter": 925,
       "DebutEpisode": 917,
       "FruitDebutChapter": null,
+      "ImageFile": "Inu Inu no Mi, Model Kyubi no Kitsune Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Catarina Devon",
@@ -44717,7 +44941,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693753/one-piece-manga-api/devil-fruits/inu-inu-no-mi-model-kyubi-no-kitsune.webp",
+      "Forms": []
     },
     {
       "id": "inu-inu-no-mi-model-okuchi-no-makami",
@@ -44730,6 +44956,8 @@
       "DebutChapter": 996,
       "DebutEpisode": 1009,
       "FruitDebutChapter": 1070,
+      "ImageFile": "Inu Inu no Mi, Model Okuchi no Makami Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Yamato",
@@ -44737,7 +44965,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693753/one-piece-manga-api/devil-fruits/inu-inu-no-mi-model-okuchi-no-makami.webp",
+      "Forms": []
     },
     {
       "id": "inu-inu-no-mi-model-tanuki",
@@ -44750,6 +44980,8 @@
       "DebutChapter": 911,
       "DebutEpisode": 894,
       "FruitDebutChapter": null,
+      "ImageFile": "Bunbuku Manga Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Bunbuku",
@@ -44757,7 +44989,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693754/one-piece-manga-api/devil-fruits/inu-inu-no-mi-model-tanuki.webp",
+      "Forms": []
     },
     {
       "id": "inu-inu-no-mi-model-wolf",
@@ -44770,12 +45004,26 @@
       "DebutChapter": 379,
       "DebutEpisode": 266,
       "FruitDebutChapter": null,
+      "ImageFile": "Full-Beast Form of Jabra's fruit.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Inu Inu no Mi, Model Wolf Hybrid Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Jabra",
           "CharacterId": "jabra",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693754/one-piece-manga-api/devil-fruits/inu-inu-no-mi-model-wolf.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693755/one-piece-manga-api/devil-fruits/inu-inu-no-mi-model-wolf-human-beast-form.webp"
         }
       ]
     },
@@ -44790,6 +45038,8 @@
       "DebutChapter": 736,
       "DebutEpisode": 669,
       "FruitDebutChapter": null,
+      "ImageFile": "Ishi Ishi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Pica",
@@ -44797,7 +45047,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693754/one-piece-manga-api/devil-fruits/ishi-ishi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "ito-ito-no-mi",
@@ -44810,14 +45062,24 @@
       "DebutChapter": 234,
       "DebutEpisode": 151,
       "FruitDebutChapter": 782,
+      "ImageFile": "Ito Ito no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Donquixote Doflamingo",
           "CharacterId": "donquixote-doflamingo",
           "Current": true,
           "Note": null
+        },
+        {
+          "Name": "S-Flamingo",
+          "CharacterId": null,
+          "Current": true,
+          "Note": "Artificial"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693754/one-piece-manga-api/devil-fruits/ito-ito-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "jake-jake-no-mi",
@@ -44830,6 +45092,8 @@
       "DebutChapter": 715,
       "DebutEpisode": 645,
       "FruitDebutChapter": null,
+      "ImageFile": "Jake Jake no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kelly Funk",
@@ -44837,7 +45101,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693755/one-piece-manga-api/devil-fruits/jake-jake-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "jiki-jiki-no-mi",
@@ -44850,6 +45116,8 @@
       "DebutChapter": 504,
       "DebutEpisode": 398,
       "FruitDebutChapter": null,
+      "ImageFile": "Jiki Jiki no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Eustass Kid",
@@ -44863,7 +45131,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693755/one-piece-manga-api/devil-fruits/jiki-jiki-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "juku-juku-no-mi",
@@ -44876,6 +45146,8 @@
       "DebutChapter": 924,
       "DebutEpisode": 916,
       "FruitDebutChapter": null,
+      "ImageFile": "Juku Juku no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Shinobu",
@@ -44883,7 +45155,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693755/one-piece-manga-api/devil-fruits/juku-juku-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "kage-kage-no-mi",
@@ -44896,6 +45170,8 @@
       "DebutChapter": 443,
       "DebutEpisode": 338,
       "FruitDebutChapter": null,
+      "ImageFile": "Kage Kage no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Gecko Moria",
@@ -44903,7 +45179,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693756/one-piece-manga-api/devil-fruits/kage-kage-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "kame-kame-no-mi",
@@ -44916,6 +45194,8 @@
       "DebutChapter": 652,
       "DebutEpisode": 572,
       "FruitDebutChapter": null,
+      "ImageFile": "Kame Kame no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Pekoms",
@@ -44923,7 +45203,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693756/one-piece-manga-api/devil-fruits/kame-kame-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "kibi-kibi-no-mi",
@@ -44936,6 +45218,8 @@
       "DebutChapter": 911,
       "DebutEpisode": 893,
       "FruitDebutChapter": null,
+      "ImageFile": "Kibi Kibi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kurozumi Tama",
@@ -44943,7 +45227,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693756/one-piece-manga-api/devil-fruits/kibi-kibi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "kira-kira-no-mi",
@@ -44956,6 +45242,8 @@
       "DebutChapter": 553,
       "DebutEpisode": 463,
       "FruitDebutChapter": null,
+      "ImageFile": "Kira Kira no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Jozu",
@@ -44963,7 +45251,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693756/one-piece-manga-api/devil-fruits/kira-kira-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "kiro-kiro-no-mi",
@@ -44976,6 +45266,8 @@
       "DebutChapter": 112,
       "DebutEpisode": 66,
       "FruitDebutChapter": null,
+      "ImageFile": "Kiro Kiro no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Mikita",
@@ -44983,7 +45275,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693756/one-piece-manga-api/devil-fruits/kiro-kiro-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "kobu-kobu-no-mi",
@@ -44996,6 +45290,8 @@
       "DebutChapter": 904,
       "DebutEpisode": 880,
       "FruitDebutChapter": null,
+      "ImageFile": "Kobu Kobu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Belo Betty",
@@ -45003,7 +45299,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693757/one-piece-manga-api/devil-fruits/kobu-kobu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "kuku-kuku-no-mi",
@@ -45016,6 +45314,8 @@
       "DebutChapter": 868,
       "DebutEpisode": 832,
       "FruitDebutChapter": null,
+      "ImageFile": "Kuku Kuku no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Streusen",
@@ -45023,7 +45323,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693757/one-piece-manga-api/devil-fruits/kuku-kuku-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "kumo-kumo-no-mi-model-rosamygale-grauvogeli",
@@ -45036,6 +45338,8 @@
       "DebutChapter": 997,
       "DebutEpisode": 1011,
       "FruitDebutChapter": null,
+      "ImageFile": "Kumo Kumo no Mi Model Rosamygale Grauvogeli Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Black Maria",
@@ -45043,7 +45347,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693757/one-piece-manga-api/devil-fruits/kumo-kumo-no-mi-model-rosamygale-grauvogeli.webp",
+      "Forms": []
     },
     {
       "id": "kuri-kuri-no-mi",
@@ -45056,6 +45362,8 @@
       "DebutChapter": 846,
       "DebutEpisode": 810,
       "FruitDebutChapter": null,
+      "ImageFile": "Kuri Kuri no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Opera",
@@ -45063,7 +45371,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693758/one-piece-manga-api/devil-fruits/kuri-kuri-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "kyara-kyara-no-mi",
@@ -45076,6 +45386,8 @@
       "DebutChapter": 10,
       "DebutEpisode": null,
       "FruitDebutChapter": 9,
+      "ImageFile": "Kyara Kyara no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Lip Shark",
@@ -45083,7 +45395,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693757/one-piece-manga-api/devil-fruits/kyara-kyara-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "magu-magu-no-mi",
@@ -45096,6 +45410,8 @@
       "DebutChapter": 554,
       "DebutEpisode": 463,
       "FruitDebutChapter": null,
+      "ImageFile": "Magu Magu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Sakazuki",
@@ -45103,7 +45419,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693758/one-piece-manga-api/devil-fruits/magu-magu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "maki-maki-no-mi",
@@ -45116,6 +45434,8 @@
       "DebutChapter": 817,
       "DebutEpisode": 768,
       "FruitDebutChapter": null,
+      "ImageFile": "Maki Maki no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Raizo",
@@ -45123,7 +45443,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693758/one-piece-manga-api/devil-fruits/maki-maki-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "mane-mane-no-mi",
@@ -45136,6 +45458,8 @@
       "DebutChapter": 156,
       "DebutEpisode": 92,
       "FruitDebutChapter": null,
+      "ImageFile": "Mane Mane no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Bentham",
@@ -45149,7 +45473,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693758/one-piece-manga-api/devil-fruits/mane-mane-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "mato-mato-no-mi",
@@ -45162,6 +45488,8 @@
       "DebutChapter": 613,
       "DebutEpisode": 532,
       "FruitDebutChapter": null,
+      "ImageFile": "Mato Mato no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Vander Decken IX",
@@ -45169,7 +45497,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693759/one-piece-manga-api/devil-fruits/mato-mato-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "memo-memo-no-mi",
@@ -45182,6 +45512,8 @@
       "DebutChapter": 851,
       "DebutEpisode": 818,
       "FruitDebutChapter": null,
+      "ImageFile": "Memo Memo no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Pudding",
@@ -45189,7 +45521,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693759/one-piece-manga-api/devil-fruits/memo-memo-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "mera-mera-no-mi",
@@ -45202,6 +45536,8 @@
       "DebutChapter": 158,
       "DebutEpisode": 94,
       "FruitDebutChapter": 700,
+      "ImageFile": "Mera Mera no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Sabo",
@@ -45215,7 +45551,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693759/one-piece-manga-api/devil-fruits/mera-mera-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "mero-mero-no-mi",
@@ -45228,6 +45566,8 @@
       "DebutChapter": 516,
       "DebutEpisode": 410,
       "FruitDebutChapter": null,
+      "ImageFile": "Mero Mero no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Boa Hancock",
@@ -45241,7 +45581,9 @@
           "Current": true,
           "Note": "Artificial"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693759/one-piece-manga-api/devil-fruits/mero-mero-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "mira-mira-no-mi",
@@ -45254,6 +45596,8 @@
       "DebutChapter": 831,
       "DebutEpisode": 790,
       "FruitDebutChapter": null,
+      "ImageFile": "Mira Mira no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Brûlée",
@@ -45261,7 +45605,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693759/one-piece-manga-api/devil-fruits/mira-mira-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "mochi-mochi-no-mi",
@@ -45274,6 +45620,8 @@
       "DebutChapter": 863,
       "DebutEpisode": 833,
       "FruitDebutChapter": null,
+      "ImageFile": "Mochi Mochi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Katakuri",
@@ -45281,7 +45629,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693760/one-piece-manga-api/devil-fruits/mochi-mochi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "mogu-mogu-no-mi",
@@ -45294,6 +45644,8 @@
       "DebutChapter": 184,
       "DebutEpisode": 113,
       "FruitDebutChapter": null,
+      "ImageFile": "Mogu Mogu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Drophy",
@@ -45301,7 +45653,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693760/one-piece-manga-api/devil-fruits/mogu-mogu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "moku-moku-no-mi",
@@ -45314,6 +45668,8 @@
       "DebutChapter": 100,
       "DebutEpisode": 48,
       "FruitDebutChapter": null,
+      "ImageFile": "Moku Moku no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Smoker",
@@ -45321,7 +45677,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693760/one-piece-manga-api/devil-fruits/moku-moku-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "mori-mori-no-mi",
@@ -45334,6 +45692,8 @@
       "DebutChapter": 1052,
       "DebutEpisode": 1079,
       "FruitDebutChapter": null,
+      "ImageFile": "Mori Mori no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Aramaki",
@@ -45341,7 +45701,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693760/one-piece-manga-api/devil-fruits/mori-mori-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "muchi-muchi-no-mi",
@@ -45354,6 +45716,8 @@
       "DebutChapter": 1080,
       "DebutEpisode": 1113,
       "FruitDebutChapter": null,
+      "ImageFile": "Muchi Muchi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kujaku",
@@ -45361,7 +45725,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693761/one-piece-manga-api/devil-fruits/muchi-muchi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "mushi-mushi-no-mi-model-kabutomushi",
@@ -45374,6 +45740,8 @@
       "DebutChapter": 718,
       "DebutEpisode": 648,
       "FruitDebutChapter": null,
+      "ImageFile": "Mushi Mushi no Mi, Model Kabutomushi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kabu",
@@ -45381,7 +45749,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693761/one-piece-manga-api/devil-fruits/mushi-mushi-no-mi-model-kabutomushi.webp",
+      "Forms": []
     },
     {
       "id": "mushi-mushi-no-mi-model-suzumebachi",
@@ -45394,6 +45764,8 @@
       "DebutChapter": 718,
       "DebutEpisode": 648,
       "FruitDebutChapter": null,
+      "ImageFile": "Mushi Mushi no Mi, Model Suzumebachi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Bian",
@@ -45401,7 +45773,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693761/one-piece-manga-api/devil-fruits/mushi-mushi-no-mi-model-suzumebachi.webp",
+      "Forms": []
     },
     {
       "id": "nagi-nagi-no-mi",
@@ -45414,6 +45788,8 @@
       "DebutChapter": 764,
       "DebutEpisode": 703,
       "FruitDebutChapter": null,
+      "ImageFile": "Nagi Nagi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Donquixote Rosinante",
@@ -45421,7 +45797,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693761/one-piece-manga-api/devil-fruits/nagi-nagi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "neko-neko-no-mi-model-leopard",
@@ -45434,6 +45812,8 @@
       "DebutChapter": 348,
       "DebutEpisode": 245,
       "FruitDebutChapter": null,
+      "ImageFile": "Neko Neko no Mi, Model Leopard Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Rob Lucci",
@@ -45441,7 +45821,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693761/one-piece-manga-api/devil-fruits/neko-neko-no-mi-model-leopard.webp",
+      "Forms": []
     },
     {
       "id": "neko-neko-no-mi-model-saber-tiger",
@@ -45454,12 +45836,26 @@
       "DebutChapter": 998,
       "DebutEpisode": 1012,
       "FruitDebutChapter": null,
+      "ImageFile": "Neko Neko no Mi, Model Saber Tiger Beast Form.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Neko Neko no Mi, Model Saber Tiger Human-Beast Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Who's-Who",
           "CharacterId": "who-s-who",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693762/one-piece-manga-api/devil-fruits/neko-neko-no-mi-model-saber-tiger.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693762/one-piece-manga-api/devil-fruits/neko-neko-no-mi-model-saber-tiger-human-beast-form.webp"
         }
       ]
     },
@@ -45474,6 +45870,8 @@
       "DebutChapter": 864,
       "DebutEpisode": 827,
       "FruitDebutChapter": null,
+      "ImageFile": "Netsu Netsu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Oven",
@@ -45481,7 +45879,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693762/one-piece-manga-api/devil-fruits/netsu-netsu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "nikyu-nikyu-no-mi",
@@ -45494,6 +45894,8 @@
       "DebutChapter": 473,
       "DebutEpisode": 368,
       "FruitDebutChapter": 1096,
+      "ImageFile": "Nikyu Nikyu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Bartholomew Kuma",
@@ -45507,7 +45909,9 @@
           "Current": true,
           "Note": "Artificial"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693762/one-piece-manga-api/devil-fruits/nikyu-nikyu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "nomi-nomi-no-mi",
@@ -45520,6 +45924,8 @@
       "DebutChapter": 1066,
       "DebutEpisode": 1096,
       "FruitDebutChapter": null,
+      "ImageFile": "Nomi Nomi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Vegapunk",
@@ -45527,7 +45933,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693763/one-piece-manga-api/devil-fruits/nomi-nomi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "nori-nori-no-mi",
@@ -45540,6 +45948,8 @@
       "DebutChapter": 1094,
       "DebutEpisode": 1128,
       "FruitDebutChapter": null,
+      "ImageFile": "Nori Nori no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Bluegrass",
@@ -45547,7 +45957,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693763/one-piece-manga-api/devil-fruits/nori-nori-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "noro-noro-no-mi",
@@ -45560,6 +45972,8 @@
       "DebutChapter": 308,
       "DebutEpisode": 210,
       "FruitDebutChapter": null,
+      "ImageFile": "Noro Noro no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Foxy",
@@ -45567,7 +45981,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693763/one-piece-manga-api/devil-fruits/noro-noro-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "nui-nui-no-mi",
@@ -45580,6 +45996,8 @@
       "DebutChapter": 711,
       "DebutEpisode": 641,
       "FruitDebutChapter": null,
+      "ImageFile": "Nui Nui no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Leo",
@@ -45587,7 +46005,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693763/one-piece-manga-api/devil-fruits/nui-nui-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "numa-numa-no-mi",
@@ -45600,6 +46020,8 @@
       "DebutChapter": 603,
       "DebutEpisode": 521,
       "FruitDebutChapter": null,
+      "ImageFile": "Numa Numa no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Caribou",
@@ -45607,7 +46029,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693764/one-piece-manga-api/devil-fruits/numa-numa-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "ope-ope-no-mi",
@@ -45620,6 +46044,8 @@
       "DebutChapter": 504,
       "DebutEpisode": 398,
       "FruitDebutChapter": 765,
+      "ImageFile": "Ope Ope no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Trafalgar D. Water Law",
@@ -45633,7 +46059,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693764/one-piece-manga-api/devil-fruits/ope-ope-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "ori-ori-no-mi",
@@ -45646,6 +46074,8 @@
       "DebutChapter": 217,
       "DebutEpisode": 130,
       "FruitDebutChapter": null,
+      "ImageFile": "Ori Ori no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Hina",
@@ -45653,7 +46083,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693764/one-piece-manga-api/devil-fruits/ori-ori-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "oshi-oshi-no-mi",
@@ -45666,6 +46098,8 @@
       "DebutChapter": 904,
       "DebutEpisode": 880,
       "FruitDebutChapter": null,
+      "ImageFile": "Oshi Oshi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Morley",
@@ -45673,7 +46107,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693764/one-piece-manga-api/devil-fruits/oshi-oshi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "oto-oto-no-mi",
@@ -45686,6 +46122,8 @@
       "DebutChapter": 509,
       "DebutEpisode": 402,
       "FruitDebutChapter": null,
+      "ImageFile": "Oto Oto no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Scratchmen Apoo",
@@ -45693,7 +46131,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693764/one-piece-manga-api/devil-fruits/oto-oto-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "pamu-pamu-no-mi",
@@ -45706,6 +46146,8 @@
       "DebutChapter": 723,
       "DebutEpisode": 653,
       "FruitDebutChapter": null,
+      "ImageFile": "Pamu Pamu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Gladius",
@@ -45713,7 +46155,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693765/one-piece-manga-api/devil-fruits/pamu-pamu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "peke-peke-no-mi",
@@ -45726,6 +46170,8 @@
       "DebutChapter": 2,
       "DebutEpisode": null,
       "FruitDebutChapter": 2,
+      "ImageFile": "Peke Peke no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Peketan",
@@ -45733,7 +46179,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693765/one-piece-manga-api/devil-fruits/peke-peke-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "pero-pero-no-mi",
@@ -45746,6 +46194,8 @@
       "DebutChapter": 834,
       "DebutEpisode": 795,
       "FruitDebutChapter": null,
+      "ImageFile": "Pero Pero no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Perospero",
@@ -45753,7 +46203,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693765/one-piece-manga-api/devil-fruits/pero-pero-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "pika-pika-no-mi",
@@ -45766,6 +46218,8 @@
       "DebutChapter": 506,
       "DebutEpisode": 400,
       "FruitDebutChapter": null,
+      "ImageFile": "Pika Pika no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Borsalino",
@@ -45773,7 +46227,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693765/one-piece-manga-api/devil-fruits/pika-pika-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "poke-poke-no-mi",
@@ -45786,6 +46242,8 @@
       "DebutChapter": 553,
       "DebutEpisode": 461,
       "FruitDebutChapter": null,
+      "ImageFile": "Poke Poke no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Blamenco",
@@ -45793,7 +46251,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693765/one-piece-manga-api/devil-fruits/poke-poke-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "rako-rako-no-mi",
@@ -45806,6 +46266,8 @@
       "DebutChapter": 1094,
       "DebutEpisode": 1128,
       "FruitDebutChapter": null,
+      "ImageFile": "Rako Rako no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Pomsky",
@@ -45813,7 +46275,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693766/one-piece-manga-api/devil-fruits/rako-rako-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "riki-riki-no-mi",
@@ -45826,6 +46290,8 @@
       "DebutChapter": 1063,
       "DebutEpisode": 1093,
       "FruitDebutChapter": null,
+      "ImageFile": "Riki Riki no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Jesus Burgess",
@@ -45833,7 +46299,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693766/one-piece-manga-api/devil-fruits/riki-riki-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "risu-risu-no-mi-model-ratatoskr",
@@ -45846,12 +46314,26 @@
       "DebutChapter": 1170,
       "DebutEpisode": null,
       "FruitDebutChapter": null,
+      "ImageFile": "Ragnir Manga Infobox.png",
+      "FormFiles": [
+        {
+          "Name": "Object-Beast Form",
+          "File": "Ragnir Hybrid Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Ragnir",
           "CharacterId": "ragnir",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693766/one-piece-manga-api/devil-fruits/risu-risu-no-mi-model-ratatoskr.webp",
+      "Forms": [
+        {
+          "Name": "Object-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693767/one-piece-manga-api/devil-fruits/risu-risu-no-mi-model-ratatoskr-object-beast-form.webp"
         }
       ]
     },
@@ -45866,12 +46348,26 @@
       "DebutChapter": 509,
       "DebutEpisode": 402,
       "FruitDebutChapter": null,
+      "ImageFile": "Ryu Ryu no Mi, Model Allosaurus Beast Form.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Ryu Ryu no Mi, Model Allosaurus Human-Beast Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "X Drake",
           "CharacterId": "x-drake",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693767/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-allosaurus.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693767/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-allosaurus-human-beast-form.webp"
         }
       ]
     },
@@ -45886,12 +46382,26 @@
       "DebutChapter": 945,
       "DebutEpisode": 944,
       "FruitDebutChapter": null,
+      "ImageFile": "Ryu Ryu no Mi, Model Brachiosaurus Beast Form.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Ryu Ryu no Mi, Model Brachiosaurus Human-Beast Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Queen",
           "CharacterId": "queen",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693767/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-brachiosaurus.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693768/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-brachiosaurus-human-beast-form.webp"
         }
       ]
     },
@@ -45906,6 +46416,8 @@
       "DebutChapter": 1140,
       "DebutEpisode": 1170,
       "FruitDebutChapter": null,
+      "ImageFile": "Rimoshifu Killingham Manga Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Rimoshifu Killingham",
@@ -45913,7 +46425,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693767/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-kirin.webp",
+      "Forms": []
     },
     {
       "id": "ryu-ryu-no-mi-model-nidh-ggr",
@@ -45926,6 +46440,8 @@
       "DebutChapter": 1170,
       "DebutEpisode": null,
       "FruitDebutChapter": 1170,
+      "ImageFile": "Ryu Ryu no Mi, Model Nidhöggr Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Loki",
@@ -45939,7 +46455,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693768/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-nidh-ggr.webp",
+      "Forms": []
     },
     {
       "id": "ryu-ryu-no-mi-model-pachycephalosaurus",
@@ -45952,12 +46470,26 @@
       "DebutChapter": 983,
       "DebutEpisode": 990,
       "FruitDebutChapter": null,
+      "ImageFile": "Ryu Ryu no Mi, Model Pachycephalosaurus Beast Form.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Ryu Ryu no Mi, Model Pachycephalosaurus Human-Beast Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Ulti",
           "CharacterId": "ulti",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693768/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-pachycephalosaurus.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693769/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-pachycephalosaurus-human-beast-form.webp"
         }
       ]
     },
@@ -45972,12 +46504,26 @@
       "DebutChapter": 930,
       "DebutEpisode": 924,
       "FruitDebutChapter": null,
+      "ImageFile": "Ryu Ryu no Mi, Model Pteranodon Beast Form.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Ryu Ryu no Mi, Model Pteranodon Hybrid Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "King",
           "CharacterId": "king",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693768/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-pteranodon.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693769/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-pteranodon-human-beast-form.webp"
         }
       ]
     },
@@ -45992,12 +46538,26 @@
       "DebutChapter": 929,
       "DebutEpisode": 923,
       "FruitDebutChapter": null,
+      "ImageFile": "Ryu Ryu no Mi, Model Spinosaurus Beast Form.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Ryu Ryu no Mi, Model Spinosaurus Human-Beast Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Page One",
           "CharacterId": "page-one",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693769/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-spinosaurus.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693769/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-spinosaurus-human-beast-form.webp"
         }
       ]
     },
@@ -46012,12 +46572,26 @@
       "DebutChapter": 998,
       "DebutEpisode": 1012,
       "FruitDebutChapter": null,
+      "ImageFile": "Ryu Ryu no Mi, Model Triceratops Beast Form.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Ryu Ryu no Mi, Model Triceratops Human-Beast Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Sasaki",
           "CharacterId": "sasaki",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693769/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-triceratops.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693770/one-piece-manga-api/devil-fruits/ryu-ryu-no-mi-model-triceratops-human-beast-form.webp"
         }
       ]
     },
@@ -46032,6 +46606,8 @@
       "DebutChapter": 426,
       "DebutEpisode": 309,
       "FruitDebutChapter": null,
+      "ImageFile": "Sabi Sabi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Shu",
@@ -46039,7 +46615,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693770/one-piece-manga-api/devil-fruits/sabi-sabi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "sara-sara-no-mi-model-axolotl",
@@ -46052,6 +46630,8 @@
       "DebutChapter": 668,
       "DebutEpisode": 594,
       "FruitDebutChapter": 676,
+      "ImageFile": "Sara Sara no Mi, Model Axolotl Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Smiley",
@@ -46059,7 +46639,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693770/one-piece-manga-api/devil-fruits/sara-sara-no-mi-model-axolotl.webp",
+      "Forms": []
     },
     {
       "id": "shari-shari-no-mi",
@@ -46072,6 +46654,8 @@
       "DebutChapter": 428,
       "DebutEpisode": null,
       "FruitDebutChapter": null,
+      "ImageFile": "Sharinguru Manga Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Sharinguru",
@@ -46079,7 +46663,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693770/one-piece-manga-api/devil-fruits/shari-shari-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "shibo-shibo-no-mi",
@@ -46092,6 +46678,8 @@
       "DebutChapter": 846,
       "DebutEpisode": 812,
       "FruitDebutChapter": null,
+      "ImageFile": "Shibo Shibo no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Smoothie",
@@ -46099,7 +46687,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693770/one-piece-manga-api/devil-fruits/shibo-shibo-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "shiku-shiku-no-mi",
@@ -46112,6 +46702,8 @@
       "DebutChapter": 1063,
       "DebutEpisode": 1093,
       "FruitDebutChapter": null,
+      "ImageFile": "Shiku Shiku no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Doc Q",
@@ -46119,7 +46711,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693771/one-piece-manga-api/devil-fruits/shiku-shiku-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "shima-shima-no-mi",
@@ -46132,6 +46726,8 @@
       "DebutChapter": 1080,
       "DebutEpisode": 1113,
       "FruitDebutChapter": null,
+      "ImageFile": "Shima Shima no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Avalo Pizarro",
@@ -46139,7 +46735,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693771/one-piece-manga-api/devil-fruits/shima-shima-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "shiro-shiro-no-mi",
@@ -46152,6 +46750,8 @@
       "DebutChapter": 508,
       "DebutEpisode": 401,
       "FruitDebutChapter": null,
+      "ImageFile": "Shiro Shiro no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Capone Bege",
@@ -46159,7 +46759,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693771/one-piece-manga-api/devil-fruits/shiro-shiro-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "smile",
@@ -46172,6 +46774,8 @@
       "DebutChapter": 689,
       "DebutEpisode": 615,
       "FruitDebutChapter": 689,
+      "ImageFile": "SMILE Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Gifters",
@@ -46185,7 +46789,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693772/one-piece-manga-api/devil-fruits/smile.webp",
+      "Forms": []
     },
     {
       "id": "soru-soru-no-mi",
@@ -46198,6 +46804,8 @@
       "DebutChapter": 651,
       "DebutEpisode": 571,
       "FruitDebutChapter": null,
+      "ImageFile": "Soru Soru no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Charlotte Linlin",
@@ -46211,7 +46819,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693772/one-piece-manga-api/devil-fruits/soru-soru-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "sube-sube-no-mi",
@@ -46224,6 +46834,8 @@
       "DebutChapter": 51,
       "DebutEpisode": 46,
       "FruitDebutChapter": null,
+      "ImageFile": "Sube Sube no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Alvida",
@@ -46231,7 +46843,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693772/one-piece-manga-api/devil-fruits/sube-sube-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "sui-sui-no-mi",
@@ -46244,6 +46858,8 @@
       "DebutChapter": 732,
       "DebutEpisode": 664,
       "FruitDebutChapter": null,
+      "ImageFile": "Sui Sui no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Senor Pink",
@@ -46257,7 +46873,9 @@
           "Current": true,
           "Note": "Artificial"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693772/one-piece-manga-api/devil-fruits/sui-sui-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "suke-suke-no-mi",
@@ -46270,6 +46888,8 @@
       "DebutChapter": 444,
       "DebutEpisode": 339,
       "FruitDebutChapter": null,
+      "ImageFile": "Suke Suke no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Shiryu",
@@ -46283,7 +46903,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693772/one-piece-manga-api/devil-fruits/suke-suke-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "suna-suna-no-mi",
@@ -46296,6 +46918,8 @@
       "DebutChapter": 127,
       "DebutEpisode": 77,
       "FruitDebutChapter": null,
+      "ImageFile": "Suna Suna no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Crocodile",
@@ -46303,7 +46927,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693773/one-piece-manga-api/devil-fruits/suna-suna-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "supa-supa-no-mi",
@@ -46316,6 +46942,8 @@
       "DebutChapter": 160,
       "DebutEpisode": 103,
       "FruitDebutChapter": null,
+      "ImageFile": "Supa Supa no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Daz Bonez",
@@ -46329,7 +46957,9 @@
           "Current": true,
           "Note": "Artificial"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693773/one-piece-manga-api/devil-fruits/supa-supa-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "susu-susu-no-mi",
@@ -46342,6 +46972,8 @@
       "DebutChapter": 593,
       "DebutEpisode": 510,
       "FruitDebutChapter": null,
+      "ImageFile": "Susu Susu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Karasu",
@@ -46349,7 +46981,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693773/one-piece-manga-api/devil-fruits/susu-susu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "tama-tama-no-mi",
@@ -46362,6 +46996,8 @@
       "DebutChapter": 651,
       "DebutEpisode": 570,
       "FruitDebutChapter": null,
+      "ImageFile": "Tama Tama no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Tamago",
@@ -46369,7 +47005,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693774/one-piece-manga-api/devil-fruits/tama-tama-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "toge-toge-no-mi",
@@ -46382,6 +47020,8 @@
       "DebutChapter": 190,
       "DebutEpisode": 117,
       "FruitDebutChapter": null,
+      "ImageFile": "Toge Toge no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Zala",
@@ -46389,7 +47029,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693774/one-piece-manga-api/devil-fruits/toge-toge-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "toki-toki-no-mi",
@@ -46402,6 +47044,8 @@
       "DebutChapter": 920,
       "DebutEpisode": 910,
       "FruitDebutChapter": null,
+      "ImageFile": "Toki Toki no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kouzuki Toki",
@@ -46409,7 +47053,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693774/one-piece-manga-api/devil-fruits/toki-toki-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "ton-ton-no-mi",
@@ -46422,6 +47068,8 @@
       "DebutChapter": 735,
       "DebutEpisode": 667,
       "FruitDebutChapter": null,
+      "ImageFile": "Ton Ton no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Machvise",
@@ -46429,7 +47077,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693774/one-piece-manga-api/devil-fruits/ton-ton-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "tori-tori-no-mi-model-albatross",
@@ -46442,6 +47092,8 @@
       "DebutChapter": 860,
       "DebutEpisode": 830,
       "FruitDebutChapter": null,
+      "ImageFile": "Morgans Anime Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Morgans",
@@ -46449,7 +47101,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693774/one-piece-manga-api/devil-fruits/tori-tori-no-mi-model-albatross.webp",
+      "Forms": []
     },
     {
       "id": "tori-tori-no-mi-model-falcon",
@@ -46462,12 +47116,26 @@
       "DebutChapter": 169,
       "DebutEpisode": 106,
       "FruitDebutChapter": null,
+      "ImageFile": "Tori Tori no Mi, Model Falcon Beast Form.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Tori Tori no Mi, Model Falcon Human-Beast Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Pell",
           "CharacterId": "pell",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693775/one-piece-manga-api/devil-fruits/tori-tori-no-mi-model-falcon.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693775/one-piece-manga-api/devil-fruits/tori-tori-no-mi-model-falcon-human-beast-form.webp"
         }
       ]
     },
@@ -46482,6 +47150,8 @@
       "DebutChapter": 553,
       "DebutEpisode": 463,
       "FruitDebutChapter": null,
+      "ImageFile": "Tori Tori no Mi, Model Phoenix Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Polo Marco",
@@ -46489,7 +47159,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693775/one-piece-manga-api/devil-fruits/tori-tori-no-mi-model-phoenix.webp",
+      "Forms": []
     },
     {
       "id": "toshi-toshi-no-mi",
@@ -46502,6 +47174,8 @@
       "DebutChapter": 499,
       "DebutEpisode": 393,
       "FruitDebutChapter": null,
+      "ImageFile": "Toshi Toshi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Jewelry Bonney",
@@ -46509,7 +47183,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693775/one-piece-manga-api/devil-fruits/toshi-toshi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "tsutsu-tsutsu-no-mi",
@@ -46522,6 +47198,8 @@
       "DebutChapter": 1095,
       "DebutEpisode": 1129,
       "FruitDebutChapter": null,
+      "ImageFile": "Tsutsu Tsutsu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Urban",
@@ -46529,7 +47207,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693776/one-piece-manga-api/devil-fruits/tsutsu-tsutsu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "uma-uma-no-mi",
@@ -46542,6 +47222,8 @@
       "DebutChapter": 238,
       "DebutEpisode": 153,
       "FruitDebutChapter": null,
+      "ImageFile": "Uma Uma no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Pierre",
@@ -46549,7 +47231,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693776/one-piece-manga-api/devil-fruits/uma-uma-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "uma-uma-no-mi-model-pegasus",
@@ -46562,6 +47246,8 @@
       "DebutChapter": 1063,
       "DebutEpisode": 1092,
       "FruitDebutChapter": null,
+      "ImageFile": "Uma Uma no Mi, Model Pegasus Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Stronger",
@@ -46569,7 +47255,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693776/one-piece-manga-api/devil-fruits/uma-uma-no-mi-model-pegasus.webp",
+      "Forms": []
     },
     {
       "id": "uo-uo-no-mi-model-seiryu",
@@ -46582,6 +47270,8 @@
       "DebutChapter": 921,
       "DebutEpisode": 912,
       "FruitDebutChapter": 1070,
+      "ImageFile": "Uo Uo no Mi, Model Seiryu Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kaidou",
@@ -46595,7 +47285,9 @@
           "Current": true,
           "Note": "Artificial"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693776/one-piece-manga-api/devil-fruits/uo-uo-no-mi-model-seiryu.webp",
+      "Forms": []
     },
     {
       "id": "ushi-ushi-no-mi-model-bison",
@@ -46608,6 +47300,8 @@
       "DebutChapter": 135,
       "DebutEpisode": 81,
       "FruitDebutChapter": 1070,
+      "ImageFile": "Ushi Ushi no Mi, Model Bison Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Dalton",
@@ -46615,7 +47309,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693776/one-piece-manga-api/devil-fruits/ushi-ushi-no-mi-model-bison.webp",
+      "Forms": []
     },
     {
       "id": "ushi-ushi-no-mi-model-giraffe",
@@ -46628,6 +47324,8 @@
       "DebutChapter": 401,
       "DebutEpisode": 286,
       "FruitDebutChapter": 379,
+      "ImageFile": "Ushi Ushi no Mi, Model Giraffe Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Kaku",
@@ -46635,7 +47333,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693777/one-piece-manga-api/devil-fruits/ushi-ushi-no-mi-model-giraffe.webp",
+      "Forms": []
     },
     {
       "id": "wapu-wapu-no-mi",
@@ -46648,6 +47348,8 @@
       "DebutChapter": 1063,
       "DebutEpisode": 1093,
       "FruitDebutChapter": null,
+      "ImageFile": "Wapu Wapu no Mi.gif",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Van Augur",
@@ -46655,7 +47357,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693777/one-piece-manga-api/devil-fruits/wapu-wapu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "wara-wara-no-mi",
@@ -46668,6 +47372,8 @@
       "DebutChapter": 508,
       "DebutEpisode": 401,
       "FruitDebutChapter": null,
+      "ImageFile": "Wara Wara no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Basil Hawkins",
@@ -46675,7 +47381,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693777/one-piece-manga-api/devil-fruits/wara-wara-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "woshu-woshu-no-mi",
@@ -46688,6 +47396,8 @@
       "DebutChapter": 556,
       "DebutEpisode": 465,
       "FruitDebutChapter": null,
+      "ImageFile": "Woshu Woshu no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Tsuru",
@@ -46695,7 +47405,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693777/one-piece-manga-api/devil-fruits/woshu-woshu-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "yami-yami-no-mi",
@@ -46708,6 +47420,8 @@
       "DebutChapter": 440,
       "DebutEpisode": 325,
       "FruitDebutChapter": 440,
+      "ImageFile": "Yami Yami no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Marshall D. Teach",
@@ -46715,7 +47429,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693778/one-piece-manga-api/devil-fruits/yami-yami-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "yomi-yomi-no-mi",
@@ -46728,6 +47444,8 @@
       "DebutChapter": 442,
       "DebutEpisode": 337,
       "FruitDebutChapter": null,
+      "ImageFile": "Yomi Yomi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Brook",
@@ -46735,7 +47453,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693778/one-piece-manga-api/devil-fruits/yomi-yomi-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "yuki-yuki-no-mi",
@@ -46748,6 +47468,8 @@
       "DebutChapter": 681,
       "DebutEpisode": 607,
       "FruitDebutChapter": null,
+      "ImageFile": "Yuki Yuki no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Monet",
@@ -46755,7 +47477,9 @@
           "Current": false,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693778/one-piece-manga-api/devil-fruits/yuki-yuki-no-mi.webp",
+      "Forms": []
     },
     {
       "id": "zou-zou-no-mi",
@@ -46768,12 +47492,26 @@
       "DebutChapter": 400,
       "DebutEpisode": 285,
       "FruitDebutChapter": null,
+      "ImageFile": "Funkfreed Anime Infobox.png",
+      "FormFiles": [
+        {
+          "Name": "Object-Beast Form",
+          "File": "Zou Zou no Mi Infobox.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Funkfreed",
           "CharacterId": "funkfreed",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693778/one-piece-manga-api/devil-fruits/zou-zou-no-mi.webp",
+      "Forms": [
+        {
+          "Name": "Object-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693779/one-piece-manga-api/devil-fruits/zou-zou-no-mi-object-beast-form.webp"
         }
       ]
     },
@@ -46788,12 +47526,26 @@
       "DebutChapter": 807,
       "DebutEpisode": 757,
       "FruitDebutChapter": null,
+      "ImageFile": "Zou Zou no Mi, Model Mammoth Beast Form.png",
+      "FormFiles": [
+        {
+          "Name": "Human-Beast Form",
+          "File": "Zou Zou no Mi, Model Mammoth Hybrid Form.png"
+        }
+      ],
       "Users": [
         {
           "Name": "Jack",
           "CharacterId": "jack",
           "Current": true,
           "Note": null
+        }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693778/one-piece-manga-api/devil-fruits/zou-zou-no-mi-model-mammoth.webp",
+      "Forms": [
+        {
+          "Name": "Human-Beast Form",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693779/one-piece-manga-api/devil-fruits/zou-zou-no-mi-model-mammoth-human-beast-form.webp"
         }
       ]
     },
@@ -46808,6 +47560,8 @@
       "DebutChapter": 701,
       "DebutEpisode": 631,
       "FruitDebutChapter": null,
+      "ImageFile": "Zushi Zushi no Mi Infobox.png",
+      "FormFiles": [],
       "Users": [
         {
           "Name": "Issho",
@@ -46815,7 +47569,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796693779/one-piece-manga-api/devil-fruits/zushi-zushi-no-mi.webp",
+      "Forms": []
     }
   ]
 }

@@ -3,6 +3,7 @@ import { createChaptersRouter } from "./chapters.routes.js";
 import { createVolumesRouter } from "./volumes.routes.js";
 import { createArcsRouter } from "./arcs.routes.js";
 import { createCharactersRouter } from "./characters.routes.js";
+import { createDevilFruitsRouter } from "./devilFruits.routes.js";
 
 export function createRouter(deps) {
     const router = Router();
@@ -23,6 +24,8 @@ export function createRouter(deps) {
                 { url: `${baseUrl}/api/arcs/:id/chapters`, description: "Get the chapters of an arc", method: "Get" },
                 { url: `${baseUrl}/api/characters`, description: "Get all manga characters with bounties", method: "Get" },
                 { url: `${baseUrl}/api/characters/:id`, description: "Get a specific character", method: "Get" },
+                { url: `${baseUrl}/api/devil-fruits`, description: "Get all manga Devil Fruits", method: "Get" },
+                { url: `${baseUrl}/api/devil-fruits/:id`, description: "Get a specific Devil Fruit", method: "Get" },
             ],
         });
     });
@@ -31,5 +34,6 @@ export function createRouter(deps) {
     router.use("/api/volumes", createVolumesRouter(deps));
     router.use("/api/arcs", createArcsRouter(deps));
     router.use("/api/characters", createCharactersRouter(deps));
+    router.use("/api/devil-fruits", createDevilFruitsRouter(deps));
     return router;
 }

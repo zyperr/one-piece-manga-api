@@ -152,6 +152,9 @@ export function fruitToRow(fruit) {
         debut_chapter: fruit.DebutChapter,
         debut_episode: fruit.DebutEpisode ?? null,
         fruit_debut_chapter: fruit.FruitDebutChapter ?? null,
+        image: fruit.Image ?? null,
+        // pg would send a JS array as a Postgres array: jsonb needs the JSON text
+        forms: JSON.stringify(fruit.Forms ?? []),
     };
 }
 
@@ -187,6 +190,8 @@ export function rowToFruit(row, users = []) {
         DebutChapter: row.debut_chapter,
         DebutEpisode: row.debut_episode ?? null,
         FruitDebutChapter: row.fruit_debut_chapter ?? null,
+        Image: row.image ?? null,
+        Forms: typeof row.forms === "string" ? JSON.parse(row.forms) : (row.forms ?? []),
         Users: users.map((user) => ("is_current" in user ? rowToFruitUser(user) : user)),
     };
 }

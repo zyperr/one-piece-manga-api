@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fetchInfoboxPages } from "../src/scripts/scrap/fetchCharacters.js";
-import { parseFruitType, parseFruitEnglishName, normalizeDevilFruits } from "../src/scripts/scrap/normalizeDevilFruits.js";
+import { infoboxImages } from "../src/scripts/scrap/normalizeCharacters.js";
+import { parseFruitType, parseFruitEnglishName, parseFruitImages, normalizeDevilFruits, mergeFruitImages } from "../src/scripts/scrap/normalizeDevilFruits.js";
 
 const page = (title, data) => ({ title, pageprops: { infoboxes: JSON.stringify([{ data }]) } });
 const field = (source, value) => ({ type: "data", data: { source, value } });
@@ -86,6 +87,8 @@ test("normalizeDevilFruits links current and previous users, keeps notes and tra
         DebutChapter: 158,
         DebutEpisode: 94,
         FruitDebutChapter: 700,
+        ImageFile: null,
+        FormFiles: [],
         Users: [
             { Name: "Sabo", CharacterId: "sabo", Current: true, Note: null },
             { Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null },
@@ -142,4 +145,77 @@ test("normalizeDevilFruits drops Non-Canon users without listing them as unmatch
     const { fruits, unmatchedUsers } = normalizeDevilFruits([fruit], [{ id: "kaku", Name: "Kaku" }]);
     assert.deepEqual(fruits[0].Users, [{ Name: "Kaku", CharacterId: "kaku", Current: true, Note: null }]);
     assert.deepEqual(unmatchedUsers, []);
+});
+
+const imageNode = (...images) => ({ type: "image", data: images });
+
+test("infoboxImages lists images from nodes and groups, ignoring bad JSON", () => {
+    const json = JSON.stringify([
+        { data: [imageNode({ name: "A.png", url: "https://x/a.png", caption: "" }), { type: "group", data: { value: [imageNode({ name: "B.png", url: "https://x/b.png", caption: "Beast Form" })] } }] },
+    ]);
+    assert.deepEqual(infoboxImages(json), [
+        { file: "A.png", url: "https://x/a.png", caption: null },
+        { file: "B.png", url: "https://x/b.png", caption: "Beast Form" },
+    ]);
+    assert.deepEqual(infoboxImages("not json"), []);
+    assert.deepEqual(infoboxImages(undefined), []);
+});
+
+test("normalizeDevilFruits keeps the image file and the transformation form files", () => {
+    const fruit = page("Ushi Ushi no Mi, Model: Giraffe", [
+        field("first", "Chapter 506"),
+        imageNode(
+            { name: "Ushi Ushi no Mi Model Giraffe Beast Form.png", url: "https://x/1.png", caption: "Beast Form" },
+            { name: "Ushi Ushi no Mi Model Giraffe Infobox.png", url: "https://x/2.png", caption: "" },
+            { name: "Ushi Ushi no Mi Model Giraffe Human-Beast Form.png", url: "https://x/3.png", caption: "Human-Beast Form" }
+        ),
+    ]);
+    const { fruits } = normalizeDevilFruits([fruit]);
+    assert.equal(fruits[0].ImageFile, "Ushi Ushi no Mi Model Giraffe Infobox.png");
+    assert.deepEqual(fruits[0].FormFiles, [
+        { Name: "Beast Form", File: "Ushi Ushi no Mi Model Giraffe Beast Form.png" },
+        { Name: "Human-Beast Form", File: "Ushi Ushi no Mi Model Giraffe Human-Beast Form.png" },
+    ]);
+});
+
+test("parseFruitImages uses the first image when all have caption, and null when none", () => {
+    assert.deepEqual(parseFruitImages([{ file: "A.png", url: null, caption: "X" }, { file: "B.png", url: null, caption: "Y" }]), {
+        ImageFile: "A.png",
+        FormFiles: [{ Name: "Y", File: "B.png" }],
+    });
+    assert.deepEqual(parseFruitImages([]), { ImageFile: null, FormFiles: [] });
+});
+
+const fruitWith = (id, ImageFile, FormFiles = []) => ({ id, Name: id, ImageFile, FormFiles });
+
+test("mergeFruitImages keeps the Image when the file did not change", () => {
+    const stored = [{ ...fruitWith("a", "A.png"), Image: "https://c/a.png" }];
+    const [fruit] = mergeFruitImages([fruitWith("a", "A.png")], stored);
+    assert.equal(fruit.Image, "https://c/a.png");
+});
+
+test("mergeFruitImages drops the Image when the wiki file changed", () => {
+    const stored = [{ ...fruitWith("a", "Old.png"), Image: "https://c/a.png" }];
+    const [fruit] = mergeFruitImages([fruitWith("a", "New.png")], stored);
+    assert.equal("Image" in fruit, false);
+});
+
+test("mergeFruitImages keeps matching forms and leaves new forms without image", () => {
+    const stored = [{
+        ...fruitWith("a", "A.png", [{ Name: "Beast", File: "B.png" }, { Name: "Hybrid", File: "H-old.png" }]),
+        Image: "https://c/a.png",
+        Forms: [{ Name: "Beast", Image: "https://c/b.png" }, { Name: "Hybrid", Image: "https://c/h.png" }],
+    }];
+    const [fruit] = mergeFruitImages(
+        [fruitWith("a", "A.png", [{ Name: "Beast", File: "B.png" }, { Name: "Hybrid", File: "H-new.png" }, { Name: "Full", File: "F.png" }])],
+        stored
+    );
+    assert.deepEqual(fruit.Forms, [{ Name: "Beast", Image: "https://c/b.png" }]);
+});
+
+test("mergeFruitImages leaves a new fruit without image and tolerates missing stored data", () => {
+    const [fruit] = mergeFruitImages([fruitWith("n", "N.png")], [{ id: "other", Image: "x" }]);
+    assert.equal("Image" in fruit, false);
+    assert.equal("Forms" in fruit, false);
+    assert.equal(mergeFruitImages([fruitWith("n", "N.png")], undefined).length, 1);
 });

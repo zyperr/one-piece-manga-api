@@ -17,3 +17,9 @@ export function withDeliveryCover(item, width) {
     if (!isCloudinaryUrl(item.Cover)) return item;
     return { ...item, Cover: reducedCoverUrl(item.Cover, width), CoverOriginal: item.Cover };
 }
+
+// { Image: original } -> { Image: reduced, ImageOriginal: original }. Same rules as the covers: only Cloudinary images change.
+export function withDeliveryImage(item, width) {
+    if (!isCloudinaryUrl(item.Image)) return item;
+    return { ...item, Image: reducedCoverUrl(item.Image, width), ImageOriginal: item.Image };
+}

@@ -12,10 +12,12 @@ import { createChaptersRepository as createJsonChapters } from "../src/repositor
 import { createVolumesRepository as createJsonVolumes } from "../src/repositories/volumes.repository.js";
 import { createArcsRepository as createJsonArcs } from "../src/repositories/arcs.repository.js";
 import { createCharactersRepository as createJsonCharacters } from "../src/repositories/characters.repository.js";
+import { createDevilFruitsRepository as createJsonDevilFruits } from "../src/repositories/devilFruits.repository.js";
 import { createChaptersRepository as createPgChapters } from "../src/repositories/postgres/chapters.repository.js";
 import { createVolumesRepository as createPgVolumes } from "../src/repositories/postgres/volumes.repository.js";
 import { createArcsRepository as createPgArcs } from "../src/repositories/postgres/arcs.repository.js";
 import { createCharactersRepository as createPgCharacters } from "../src/repositories/postgres/characters.repository.js";
+import { createDevilFruitsRepository as createPgDevilFruits } from "../src/repositories/postgres/devilFruits.repository.js";
 
 const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL;
 const skip = !TEST_DATABASE_URL;
@@ -178,6 +180,9 @@ const fixture = {
             DebutChapter: 158,
             DebutEpisode: 94,
             FruitDebutChapter: 700,
+            Image: "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/mera-mera-no-mi.png",
+            Forms: [],
+            ImageFile: "Mera Mera no Mi Infobox.png", // scraper leftover: must not reach the repositories
             Users: [
                 { Name: "Sabo", CharacterId: "sabo", Current: true, Note: null },
                 { Name: "Portgas D. Ace", CharacterId: "portgas-d-ace", Current: false, Note: null },
@@ -195,6 +200,8 @@ const fixture = {
             DebutChapter: 1,
             DebutEpisode: 4,
             FruitDebutChapter: 1,
+            Image: null,
+            Forms: [{ Name: "Gear Fifth", Image: "https://res.cloudinary.com/demo/image/upload/v1/devil-fruits/gomu-gomu-no-mi-gear-fifth.png" }],
             Users: [
                 { Name: "Monkey D. Luffy", CharacterId: "monkey-d-luffy", Current: true, Note: null },
             ],
@@ -223,12 +230,14 @@ before(async () => {
         volumes: createJsonVolumes(store),
         arcs: createJsonArcs(store),
         characters: createJsonCharacters(store),
+        devilFruits: createJsonDevilFruits(store),
     };
     pgRepos = {
         chapters: createPgChapters(db),
         volumes: createPgVolumes(db),
         arcs: createPgArcs(db),
         characters: createPgCharacters(db),
+        devilFruits: createPgDevilFruits(db),
     };
 });
 
@@ -291,6 +300,14 @@ test("postgres characters repository matches JSON repository including DevilFrui
     assert.deepEqual(await pgRepos.characters.findById("sabo"), await jsonRepos.characters.findById("sabo"));
     assert.deepEqual(await pgRepos.characters.findById("portgas-d-ace"), await jsonRepos.characters.findById("portgas-d-ace"));
     assert.equal(await pgRepos.characters.findById("missing"), undefined);
+});
+
+test("postgres devil fruits repository matches JSON repository (Users in order, Image and Forms)", { skip }, async () => {
+    assert.deepEqual(await pgRepos.devilFruits.findAll(), await jsonRepos.devilFruits.findAll());
+    assert.deepEqual(await pgRepos.devilFruits.findById("mera-mera-no-mi"), await jsonRepos.devilFruits.findById("mera-mera-no-mi"));
+    assert.deepEqual(await pgRepos.devilFruits.findById("gomu-gomu-no-mi"), await jsonRepos.devilFruits.findById("gomu-gomu-no-mi"));
+    assert.equal(await pgRepos.devilFruits.findById("missing"), undefined);
+    assert.equal(await pgRepos.devilFruits.findById("x'; DROP TABLE devil_fruits; --"), undefined);
 });
 
 test("seed keeps the existing id when a chapter created by POST reappears in the document with another id", { skip }, async () => {

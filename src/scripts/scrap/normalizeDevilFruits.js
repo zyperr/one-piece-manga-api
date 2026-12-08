@@ -1,5 +1,6 @@
 import {
     infoboxFields,
+    infoboxImages,
     htmlToText,
     parseDebut,
     splitList,
@@ -70,6 +71,16 @@ function parseFruitUsers(fields, characterByName) {
     return users;
 }
 
+// The image without caption is the fruit; captioned ones are the user's transformation forms
+export function parseFruitImages(images) {
+    const plain = images.find((image) => image.caption === null) ?? images[0];
+    const forms = images.filter((image) => image.caption !== null && image !== plain);
+    return {
+        ImageFile: plain?.file ?? null,
+        FormFiles: forms.map((image) => ({ Name: image.caption, File: image.file })),
+    };
+}
+
 // Normalizes raw MediaWiki Devil Fruit pages into { fruits, unmatchedUsers, skipped }.
 export function normalizeDevilFruits(pages, characters = []) {
     const characterByName = new Map(characters.map((c) => [c.Name, c.id]));
@@ -106,6 +117,7 @@ export function normalizeDevilFruits(pages, characters = []) {
             DebutChapter: debut.chapter,
             DebutEpisode: debut.episode,
             FruitDebutChapter: fruitDebut.chapter,
+            ...parseFruitImages(infoboxImages(page?.pageprops?.infoboxes)),
             Users: users,
         });
     }
@@ -115,4 +127,24 @@ export function normalizeDevilFruits(pages, characters = []) {
 
     fruits.sort((a, b) => a.Name.localeCompare(b.Name));
     return { fruits, unmatchedUsers, skipped };
+}
+
+// Keeps the uploaded images of the previous run (Image, Forms) when the wiki file did not change.
+// Forms only store { Name, Image }, so the file is checked against the stored FormFiles.
+export function mergeFruitImages(newFruits, storedFruits = []) {
+    const stored = new Map((Array.isArray(storedFruits) ? storedFruits : []).map((fruit) => [fruit.id, fruit]));
+    return newFruits.map((fruit) => {
+        const previous = stored.get(fruit.id);
+        if (!previous) return fruit;
+        const merged = { ...fruit };
+        if (previous.Image && fruit.ImageFile && previous.ImageFile === fruit.ImageFile) merged.Image = previous.Image;
+        const forms = [];
+        for (const form of fruit.FormFiles ?? []) {
+            const sameFile = (previous.FormFiles ?? []).some((old) => old.Name === form.Name && old.File === form.File);
+            const uploaded = (previous.Forms ?? []).find((old) => old.Name === form.Name && old.Image);
+            if (sameFile && uploaded) forms.push({ Name: uploaded.Name, Image: uploaded.Image });
+        }
+        if (forms.length > 0) merged.Forms = forms;
+        return merged;
+    });
 }

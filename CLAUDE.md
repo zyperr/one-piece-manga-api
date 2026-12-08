@@ -6,6 +6,7 @@ API REST (Express, JavaScript ESM) con capítulos, volúmenes y arcos del manga 
 - `pnpm dev` / `pnpm start`: servidor.
 - `pnpm test`: todos los tests (`node --test`). Es la única verificación del proyecto: no hay linter, typecheck ni build.
 - `pnpm scrap`, `pnpm scrap:chapters`, `pnpm scrap:arcs`, `pnpm scrap:characters`, `pnpm scrap:fruits`, `pnpm covers:missing`, `pnpm migrate:images`: scripts de datos (el usuario los corre; todos tienen `--dry-run`). `scrap:fruits` exige haber corrido antes `scrap:characters`.
+- `pnpm images:fruits` (`--dry-run` informa cantidad y MB sin subir nada; `--replace` vuelve a subir; `--wiki-urls` guarda las URL de la wiki sin subir): imágenes de las frutas a Cloudinary. Orden: `scrap:fruits` -> `images:fruits` -> `db:migrate` -> `db:seed`.
 - Base de datos (opcional, el usuario la levanta): `docker compose up -d`, `pnpm db:migrate` (`--down` revierte la última), `pnpm db:seed` (carga `data/data.json`). Sin `DATABASE_URL` el servidor usa `data/data.json`. Migración y semilla usan `DATABASE_MIGRATION_URL`. Integración: `TEST_DATABASE_URL=... pnpm test` (sin ella se saltea). Reglas obligatorias: `.agent/rules/04-base-de-datos.md`.
 
 ## Reglas
@@ -23,3 +24,7 @@ Las reglas completas están en `.agent/rules/` (proyecto y capas, estilo y tests
 2. Antigravity (implementador) las ejecuta (skill `.agent/skills/implementar`) y las marca `[x]`.
 3. Claude audita el diff con el checklist de la skill `.agent/skills/auditar` y propone el mensaje de commit.
 4. El usuario hace el commit antes de empezar la ronda siguiente, para que `git diff` muestre solo una ronda.
+
+## Comandos de Claude Code
+- `/implementar [tareas]`: ejecuta las tareas pendientes de `TASKS.md` en un subagente aparte con Sonnet (`.claude/skills/implementar`).
+- `/auditar`: audita la ronda con el checklist de `.agent/skills/auditar` (`.claude/skills/auditar`).
