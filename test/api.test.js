@@ -13,6 +13,7 @@ import { createDevilFruitsRepository } from "../src/repositories/devilFruits.rep
 import { createOrganizationsRepository } from "../src/repositories/organizations.repository.js";
 import { buildAuthConfig } from "../src/config/env.js";
 import { createMemoryAuthRepositories, createTestApiKey } from "./helpers/memoryAuthRepositories.js";
+import { HIGH_LIMITS } from "./helpers/rateLimits.js";
 
 // the repositories of a data file, as src/server.js wires them
 const repositories = (file) => {
@@ -180,6 +181,7 @@ before(async () => {
     ADMIN_KEY = (await createTestApiKey(memoryAuth, PEPPER, { githubId: 1, role: "admin" })).key;
     USER_KEY = (await createTestApiKey(memoryAuth, PEPPER, { githubId: 2 })).key;
     const app = createApp({
+        rateLimits: HIGH_LIMITS,
         ...repositories(dataFile),
         ...keyDeps,
         imageService: fakeImageService,
@@ -300,7 +302,7 @@ test("malformed JSON body is 400", async () => {
 });
 
 test("without API key repositories or pepper: a key header is 503, no header on a write is 401 (writes stay closed)", async () => {
-    const app = createApp({ ...repositories(dataFile), imageService: fakeImageService });
+    const app = createApp({ rateLimits: HIGH_LIMITS, ...repositories(dataFile), imageService: fakeImageService });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const url = `http://localhost:${s.address().port}/api/v1/chapters`;
     const withKey = await fetch(url, { method: "POST", body: form(valid(300)), headers: { "x-api-key": ADMIN_KEY } });
@@ -401,7 +403,7 @@ test("without arcs in the file the endpoints answer 404 and chapters have no arc
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-noarcs-"));
     const file = path.join(dir, "data.json");
     await writeFile(file, JSON.stringify({ Chapters: chapters }));
-    const app = createApp({ ...repositories(file), imageService: fakeImageService, ...keyDeps });
+    const app = createApp({ rateLimits: HIGH_LIMITS, ...repositories(file), imageService: fakeImageService, ...keyDeps });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const url = `http://localhost:${s.address().port}`;
     const arcsRes = await fetch(`${url}/api/v1/arcs`);
@@ -526,7 +528,7 @@ test("GET /api/v1/arcs/:id/characters answers 404 No items found for an arc with
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-arcchars-"));
     const file = path.join(dir, "data.json");
     await writeFile(file, JSON.stringify({ Arcs: arcs, Characters: [characters[1]] }));
-    const app = createApp({ ...repositories(file), imageService: fakeImageService, ...keyDeps });
+    const app = createApp({ rateLimits: HIGH_LIMITS, ...repositories(file), imageService: fakeImageService, ...keyDeps });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const res = await fetch(`http://localhost:${s.address().port}/api/v1/arcs/third/characters`);
     s.close();
@@ -549,7 +551,7 @@ test("GET /api/v1/characters/:id returns character with DebutArc, and DebutArc i
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-chars-noarcs-"));
     const file = path.join(dir, "data.json");
     await writeFile(file, JSON.stringify({ Characters: [characters[1]] }));
-    const app = createApp({ ...repositories(file), imageService: fakeImageService, ...keyDeps });
+    const app = createApp({ rateLimits: HIGH_LIMITS, ...repositories(file), imageService: fakeImageService, ...keyDeps });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const charNoArcs = await (await fetch(`http://localhost:${s.address().port}/api/v1/characters/monkey-d-luffy`)).json();
     s.close();
@@ -815,7 +817,7 @@ test("a data file without Organizations gives 404 on the organization endpoints 
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-orgs-empty-"));
     const file = path.join(dir, "data.json");
     await writeFile(file, JSON.stringify({ Characters: [characters[1]] }));
-    const app = createApp({ ...repositories(file), imageService: fakeImageService, ...keyDeps });
+    const app = createApp({ rateLimits: HIGH_LIMITS, ...repositories(file), imageService: fakeImageService, ...keyDeps });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const url = `http://localhost:${s.address().port}`;
     const list = await fetch(`${url}/api/v1/organizations`);
@@ -916,7 +918,7 @@ test("CACHE_MAX_AGE is configurable through createApp", async () => {
 
 // starts a throwaway app (sharing the data file of the main one) with overrides, e.g. a fake healthCheck
 async function withApp(overrides, run) {
-    const app = createApp({ ...repositories(dataFile), imageService: fakeImageService, ...keyDeps, ...overrides });
+    const app = createApp({ rateLimits: HIGH_LIMITS, ...repositories(dataFile), imageService: fakeImageService, ...keyDeps, ...overrides });
     const srv = await new Promise((resolve) => { const s = app.listen(0, () => resolve(s)); });
     try {
         await run(`http://localhost:${srv.address().port}`);
@@ -925,14 +927,14 @@ async function withApp(overrides, run) {
     }
 }
 
-test("GET /health is 200 with status, database, integer uptime and version; not cached; CORS open", async () => {
+test("GET /health is 200 with status, database, rateLimit, integer uptime and version; not cached; CORS open", async () => {
     await withApp({ healthCheck: async () => {}, healthDatabase: "postgres" }, async (url) => {
         const res = await fetch(`${url}/health`, { headers: { Origin: "https://example.com" } });
         assert.equal(res.status, 200);
         assert.equal(res.headers.get("cache-control"), "no-store");
         assert.equal(res.headers.get("access-control-allow-origin"), "*");
         const json = await res.json();
-        assert.deepEqual(Object.keys(json).sort(), ["database", "status", "uptime", "version"]);
+        assert.deepEqual(Object.keys(json).sort(), ["database", "rateLimit", "status", "uptime", "version"]);
         assert.equal(json.status, "ok");
         assert.equal(json.database, "postgres");
         assert.equal(json.version, "v1");
@@ -975,6 +977,62 @@ test("GET /health is 503 when the check takes longer than the (injected) time li
     } finally {
         console.error = original;
     }
+});
+
+test("GET /health keeps its result: 100 requests in the same period run the check once; after the period it runs again", async () => {
+    let clock = 1_000_000;
+    let calls = 0;
+    await withApp({ healthCheck: async () => { calls += 1; }, now: () => new Date(clock), rateLimits: { ...HIGH_LIMITS, healthCacheSeconds: 5 } }, async (url) => {
+        const responses = await Promise.all(Array.from({ length: 100 }, () => fetch(`${url}/health`)));
+        assert.ok(responses.every((res) => res.status === 200));
+        assert.equal(calls, 1);
+        clock += 4_999;
+        assert.equal((await fetch(`${url}/health`)).status, 200);
+        assert.equal(calls, 1);
+        clock += 2; // 5 s since the check finished
+        assert.equal((await fetch(`${url}/health`)).status, 200);
+        assert.equal(calls, 2);
+    });
+});
+
+test("GET /health also keeps a failed result for the period, without logging it again", async () => {
+    let clock = 1_000_000;
+    let calls = 0;
+    let logged = 0;
+    const original = console.error;
+    console.error = () => { logged += 1; };
+    try {
+        await withApp({ healthCheck: async () => { calls += 1; throw new Error("down"); }, now: () => new Date(clock), rateLimits: HIGH_LIMITS }, async (url) => {
+            for (let i = 0; i < 5; i++) assert.equal((await fetch(`${url}/health`)).status, 503);
+            assert.equal(calls, 1);
+            assert.equal(logged, 1);
+            clock += 5_001;
+            assert.equal((await fetch(`${url}/health`)).status, 503);
+            assert.equal(calls, 2);
+        });
+    } finally {
+        console.error = original;
+    }
+});
+
+test("GET /health: requests that arrive while a check is running share it", async () => {
+    let calls = 0;
+    const slow = () => { calls += 1; return new Promise((resolve) => setTimeout(resolve, 50)); };
+    await withApp({ healthCheck: slow, rateLimits: HIGH_LIMITS }, async (url) => {
+        const responses = await Promise.all(Array.from({ length: 20 }, () => fetch(`${url}/health`)));
+        assert.ok(responses.every((res) => res.status === 200));
+        assert.equal(calls, 1);
+    });
+});
+
+test("GET /health says which rate limit store answered last: memory by default, redis when the store says so", async () => {
+    await withApp({ healthCheck: async () => {}, rateLimits: HIGH_LIMITS }, async (url) => {
+        assert.equal((await (await fetch(`${url}/health`)).json()).rateLimit, "memory");
+    });
+    const store = { mode: () => "redis", hit: async (name, limit) => ({ allowed: true, limit, remaining: limit - 1, resetSeconds: 1 }) };
+    await withApp({ healthCheck: async () => {}, rateLimitStore: store, rateLimits: HIGH_LIMITS }, async (url) => {
+        assert.equal((await (await fetch(`${url}/health`)).json()).rateLimit, "redis");
+    });
 });
 
 // ---- GET /api/v1/search ----

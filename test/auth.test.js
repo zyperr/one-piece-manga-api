@@ -5,6 +5,7 @@ import { buildAuthConfig, parseAdminGithubIds } from "../src/config/env.js";
 import { pkceChallenge, randomToken, safeEqual, sha256Hex } from "../src/utils/authCrypto.js";
 import { createGithubClient } from "../src/services/github.client.js";
 import { createMemoryAuthRepositories, createTestApiKey } from "./helpers/memoryAuthRepositories.js";
+import { HIGH_LIMITS } from "./helpers/rateLimits.js";
 import { hashApiKey } from "../src/utils/apiKeys.js";
 import { readFile } from "node:fs/promises";
 
@@ -216,6 +217,7 @@ function fakeGithubFetch() {
 function buildApp(overrides = {}) {
     const stubs = Object.fromEntries(["chaptersRepository", "volumesRepository", "arcsRepository", "charactersRepository", "devilFruitsRepository", "organizationsRepository"].map((name) => [name, {}]));
     return createApp({
+        rateLimits: HIGH_LIMITS,
         ...stubs,
         imageService: {},
         authConfig: buildAuthConfig({

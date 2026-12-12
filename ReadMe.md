@@ -22,13 +22,14 @@ src/
   services/          business logic (chapters, volumes, arcs, characters, devil fruits, organizations, search, image upload)
   repositories/      data access: JSON store repositories, and repositories/postgres/ (PostgreSQL via Kysely)
   db/                PostgreSQL: connection, migrations/, migrate.js, seed.js, rows.js (row <-> object mapping)
-  middlewares/       security headers and CORS, HTTP cache, auth (session, API keys), upload, validation (Joi), error handling
+  middlewares/       security headers and CORS, HTTP cache, rate limit, auth (session, API keys), upload, validation (Joi), error handling
+  rateLimit/         rate limit stores: memory, Redis (sliding window, Lua script) and the fallback between them
   schemas/           Joi schemas (query and body validation)
   utils/             pagination, errors, atomic file writes, text search (search.js)
   scripts/           scraping and one-off scripts (not used by the server)
 data/data.json       chapters, volumes, arcs, characters, devil fruits and organizations (also the seed for PostgreSQL)
 docker/postgres/     init.sql: creates the limited user onepiece_app (dev only)
-docker-compose.yml   local PostgreSQL 17
+docker-compose.yml   local PostgreSQL 17 and Redis 7
 test/                node:test tests
 ```
 
@@ -77,6 +78,16 @@ Create your environment file and fill it in (see `.env.example`)
 | `APP_ORIGIN` | for login | Public origin of the app without trailing slash, e.g. `http://localhost:8080`. With `https://` the cookies are `Secure`. |
 | `ADMIN_GITHUB_IDS` | no | Numeric GitHub ids, comma separated, that get the `admin` role when they log in. Other values are ignored with a warning. |
 | `SESSION_TTL_DAYS` | no | Days a login session lasts. Default `7`. |
+| `RATE_LIMIT_WINDOW_SECONDS` | no | Seconds of the rate limit window. Default `60`. |
+| `RATE_LIMIT_ANONYMOUS` | no | Requests per window without an API key, per IP. Default `30`. |
+| `RATE_LIMIT_API_KEY` | no | Requests per window with an API key, per key. Default `120`. |
+| `RATE_LIMIT_IP` | no | Requests per window from one IP to any route (in-memory shield). Default `300`. |
+| `RATE_LIMIT_AUTH` | no | Requests per window to the login flow (`/auth/github` and its callback, per IP) and to account changes (keys and `DELETE /account`, per user). Default `10`. |
+| `REDIS_URL` | no | Redis for the per-key and per-IP counters (`redis://localhost:6379` locally, `rediss://` with TLS in production). It may contain a password: never commit it. Without it the counters are kept in memory. |
+| `TRUST_PROXY` | no | Number of proxies in front of the server (integer >= 1). Leave it unset without a proxy. See [Rate limits](#rate-limits). |
+| `TEST_REDIS_URL` | no | Throwaway Redis for the Redis integration tests. Without it they are skipped. |
+
+Rate limit values that are not positive integers fall back to the default (with a warning).
 
 In production both URLs must end with `?sslmode=require` and `DATABASE_URL` must belong to a user that only has `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
 
@@ -92,7 +103,7 @@ and run the tests with `pnpm test`.
 Without `DATABASE_URL` the server reads and writes `data/data.json` and prints `DATABASE_URL is not set: using data/data.json`; `pnpm test` needs no database. With `DATABASE_URL` it uses PostgreSQL (the API answers the same).
 
 ```bash
-  docker compose up -d      # PostgreSQL 17 on localhost:5432 (owner onepiece, limited user onepiece_app)
+  docker compose up -d      # PostgreSQL 17 on 127.0.0.1:5432 (owner onepiece, limited user onepiece_app)
   pnpm scrap:characters     # 1. characters into data/data.json
   pnpm scrap:fruits         # 2. devil fruits into data/data.json
   pnpm scrap:organizations  # 3. crews and organizations into data/data.json
@@ -113,6 +124,14 @@ Integration tests (compare the PostgreSQL repositories with the JSON ones, dupli
 
 ```bash
   TEST_DATABASE_URL=postgres://onepiece:onepiece@localhost:5432/onepiece pnpm test
+```
+
+### Redis (optional)
+
+`docker compose up -d` also starts Redis 7 on `127.0.0.1:6379` (no persistence: the counters do not need to survive a restart). Postgres and Redis are published only on `127.0.0.1`: otherwise anyone on your network could connect to them (Redis has no password). To use it, set `REDIS_URL=redis://localhost:6379` in `.env`. Without `REDIS_URL` the server starts and limits requests in memory (it prints a warning). Integration tests of the Redis store (they only use keys with their own prefix and delete them at the end):
+
+```bash
+  TEST_REDIS_URL=redis://localhost:6379 pnpm test
 ```
 
 ### Moving the covers to Cloudinary (one time)
@@ -322,10 +341,10 @@ curl -X POST http://localhost:8080/api/v1/chapters \
 Tells whether the API and its data source (PostgreSQL or `data/data.json`) answer. Never cached.
 
 ```json
-{ "status": "ok", "database": "postgres", "uptime": 3600, "version": "v1" }
+{ "status": "ok", "database": "postgres", "rateLimit": "redis", "uptime": 3600, "version": "v1" }
 ```
 
-`database` is `postgres` or `json`, `uptime` are the seconds since the server started. If the data source fails or takes more than 2 seconds the answer is `503` with `{ "status": "error", "database": "postgres" }`; the reason is only written to the server log.
+`database` is `postgres` or `json`, `rateLimit` is `redis` or `memory` (which store answered the last rate limit check, see [Rate limits](#rate-limits)), `uptime` are the seconds since the server started. The result is **kept for 5 seconds, failures too**: after the database recovers `/health` can keep answering `503` for up to 5 seconds. However many requests arrive, the database is checked at most once every 5 seconds, and requests that arrive during a check share it. If the data source fails or takes more than 2 seconds the answer is `503` with `{ "status": "error", "database": "postgres" }`; the reason is only written to the server log.
 
 ## Caching and CORS
 
@@ -333,6 +352,38 @@ Tells whether the API and its data source (PostgreSQL or `data/data.json`) answe
 - **Security headers:** every response carries the [helmet](https://helmetjs.github.io/) headers (`X-Content-Type-Options: nosniff`, etc.) and `Cross-Origin-Resource-Policy: cross-origin`.
 - **Cache:** successful `GET`/`HEAD` answers of `/api/v1` send `Cache-Control: public, max-age=<CACHE_MAX_AGE>, stale-while-revalidate=86400` (`CACHE_MAX_AGE` defaults to `300` seconds). Errors, writes and `/health` send `Cache-Control: no-store`.
 - **Revalidation:** every answer has an `ETag`; send it back in `If-None-Match` and the API answers `304 Not Modified` without a body.
+
+## Rate limits
+
+Every request is counted in two layers. Past the limit the answer is `429`.
+
+| Layer | Counts | Default | Variable | Store |
+| :---- | :----- | :------ | :------- | :---- |
+| IP shield | every route (`/`, `/health`, `/api/v1`, `/auth`, ...) per IP, before the API key is checked | 300 per minute | `RATE_LIMIT_IP` | memory (fixed window) |
+| Login | `GET /auth/github` and `GET /auth/github/callback`, per IP | 10 per minute | `RATE_LIMIT_AUTH` | Redis (memory if it fails) |
+| Account changes | `POST /account/keys`, `DELETE /account/keys/:id` and `DELETE /account`, per user | 10 per minute | `RATE_LIMIT_AUTH` | Redis (memory if it fails) |
+| `/api/v1` with `x-api-key` | per key | 120 per minute | `RATE_LIMIT_API_KEY` | Redis (memory if it fails) |
+| `/api/v1` without a key | per IP | 30 per minute | `RATE_LIMIT_ANONYMOUS` | Redis (memory if it fails) |
+
+The window is `RATE_LIMIT_WINDOW_SECONDS` (default 60). `/` and `/health` do not use the per-key / per-IP layer, but the shield counts them. CORS preflights (`OPTIONS`) do not count in the per-key / per-IP layer. An invalid key answers `401` and still counts in the shield. `GET /auth/me` and `POST /auth/logout` only have the shield (the `/account` page calls `/auth/me` on every load), and the account counter is per user (`account:<userId>`, checked after the session), so two people behind the same IP do not share it.
+
+**Why two layers.** The shield is in memory, so whoever goes past it gets a `429` without touching Redis or the database. It stops someone from trying keys, rotating keys or accounts to multiply the limit, downloading everything at once, hammering the expensive endpoints and spending the free Redis quota (the limiter uses Redis commands even when it answers `429`). The second layer is the fair limit of each client: the key's name in Redis is its id (never the key or its hash), and without a key it is the IP.
+
+**Sliding window.** Redis keeps two counters per client (current and previous window) and estimates the use as `previous * (time left in the window) / window + current`. Reading, estimating and incrementing happen in one Lua script, so two simultaneous requests cannot both pass the limit; a rejected request does not increment. The counters expire after two windows.
+
+**Headers.** Limited answers carry `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset` (seconds until the window ends). With the sliding window `Retry-After` is an approximate lower bound: it is the time to the end of the current window, and if the counter is already full the next request can be rejected again (with a new `Retry-After`). The shield's `429` also carries the CORS headers on `/api/v1` and `/health`, so a page from another origin can read it. A `429` also has `Retry-After` (seconds), `Cache-Control: no-store` and the body `{ "error": "Too many requests" }`.
+
+**If Redis fails.** The API does not stop: when Redis errors or takes more than 100 ms, that request is counted by an in-memory fixed window of the process (counters are not shared between processes) and a warning is logged, at most once a minute and without the URL. After a failure Redis is not tried again for 10 seconds (every request is counted in memory meanwhile); then one request tries it again. `GET /health` shows `"rateLimit": "memory"` while that happens. The server also starts if Redis is down and keeps reconnecting (waiting up to 5 seconds between tries).
+
+**Per process.** The shield and the in-memory fallback live in the memory of each process: with several instances every one counts on its own, so the effective limit is multiplied by the number of instances (with a single instance it does not matter). When Redis comes back, the memory and Redis counters are not synchronised. When the memory store is full (50 000 names) it drops the least recently used ones.
+
+**IPv6.** IPv6 clients are counted per `/64` network (the usual size of a home or a server), and IPv4-mapped addresses (`::ffff:1.2.3.4`) count as that IPv4.
+
+**Not covered.** This does not stop a distributed attack (many IPs or many networks): that is solved at the host or with a CDN.
+
+### TRUST_PROXY
+
+The limiter uses the IP that Express sees. Behind a proxy (e.g. Render) that is the proxy's IP unless you set `TRUST_PROXY` to the **exact** number of proxies in front of the server (an integer >= 1; `true` is not accepted). The risk goes both ways: with a number higher than the real one, or with `TRUST_PROXY` set when there is no proxy, anyone can fake their IP with the `X-Forwarded-For` header and skip the rate limit; with it unset behind a proxy, every client shares the proxy's IP and the limit is hit by everyone together. Leave it unset in local development, and in production check your host's documentation and which IP the server sees.
 
 ## Login with GitHub
 

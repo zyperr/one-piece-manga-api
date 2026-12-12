@@ -1,5 +1,6 @@
 import path from "path";
 import { fileURLToPath } from "url";
+import { RATE_LIMIT_DEFAULTS } from "../rateLimit/slidingWindow.js";
 
 // Loads ./.env when it exists (built into Node >= 20.12, no extra dependency)
 try {
@@ -44,6 +45,45 @@ export function buildAuthConfig(env) {
     };
 }
 
+// Positive integer from an env value; anything else falls back to the default (the warning never prints the value)
+function positiveIntegerOr(raw, fallback, name) {
+    if (raw === undefined || raw === "") return fallback;
+    const value = Number(raw);
+    if (!/^\d+$/.test(String(raw).trim()) || !Number.isSafeInteger(value) || value <= 0) {
+        console.warn(`${name} must be a positive integer: using the default (${fallback})`);
+        return fallback;
+    }
+    return value;
+}
+
+// Rate limit settings, read from an env-like object (pure: easy to test)
+export function buildRateLimitConfig(env) {
+    const defaults = RATE_LIMIT_DEFAULTS;
+    return {
+        windowSeconds: positiveIntegerOr(env.RATE_LIMIT_WINDOW_SECONDS, defaults.windowSeconds, "RATE_LIMIT_WINDOW_SECONDS"),
+        anonymous: positiveIntegerOr(env.RATE_LIMIT_ANONYMOUS, defaults.anonymous, "RATE_LIMIT_ANONYMOUS"),
+        apiKey: positiveIntegerOr(env.RATE_LIMIT_API_KEY, defaults.apiKey, "RATE_LIMIT_API_KEY"),
+        ip: positiveIntegerOr(env.RATE_LIMIT_IP, defaults.ip, "RATE_LIMIT_IP"),
+        auth: positiveIntegerOr(env.RATE_LIMIT_AUTH, defaults.auth, "RATE_LIMIT_AUTH"),
+        // Optional; may hold a password, so it is never logged
+        redisUrl: env.REDIS_URL || "",
+        redisTimeoutMs: defaults.redisTimeoutMs,
+        healthCacheSeconds: defaults.healthCacheSeconds,
+    };
+}
+
+// TRUST_PROXY: how many proxies sit in front of the server. Only an integer >= 1 is accepted; never `true`
+// (that would trust any number of proxies and let clients fake their IP with X-Forwarded-For).
+export function parseTrustProxy(raw) {
+    if (raw === undefined || raw === "") return false;
+    const value = Number(raw);
+    if (!/^\d+$/.test(String(raw).trim()) || !Number.isSafeInteger(value) || value < 1) {
+        console.warn("TRUST_PROXY must be an integer >= 1 (the exact number of proxies): ignored, the direct IP is used");
+        return false;
+    }
+    return value;
+}
+
 export const config = {
     rootDir,
     port: Number(process.env.PORT) || 8080,
@@ -57,6 +97,8 @@ export const config = {
     cacheMaxAge: process.env.CACHE_MAX_AGE && Number.isInteger(Number(process.env.CACHE_MAX_AGE)) && Number(process.env.CACHE_MAX_AGE) >= 0 ? Number(process.env.CACHE_MAX_AGE) : 300,
     uploadMaxBytes: Number(process.env.UPLOAD_MAX_BYTES) || 5 * 1024 * 1024,
     auth: buildAuthConfig(process.env),
+    rateLimit: buildRateLimitConfig(process.env),
+    trustProxy: parseTrustProxy(process.env.TRUST_PROXY),
     cloudinary: {
         // Either CLOUDINARY_URL (cloudinary://key:secret@cloud) or the three variables below
         url: process.env.CLOUDINARY_URL || "",

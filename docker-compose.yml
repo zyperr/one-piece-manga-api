@@ -3,7 +3,7 @@ services:
     image: postgres:17
     restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432" # local only: reachable from this machine, not from the network
     environment:
       POSTGRES_USER: onepiece
       POSTGRES_PASSWORD: onepiece
@@ -12,6 +12,14 @@ services:
       - pgdata:/var/lib/postgresql/data
       # Creates the limited user onepiece_app (runs only the first time the volume is created)
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379" # local only: Redis has no password
+    # No persistence: the rate limit counters do not need to survive a restart
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
 
 volumes:
   pgdata:

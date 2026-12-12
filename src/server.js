@@ -1,3 +1,4 @@
+import { createClient } from "redis";
 import { config } from "./config/env.js";
 import { createApp } from "./app.js";
 import { createJsonHealthCheck } from "./repositories/health.js";
@@ -22,6 +23,42 @@ import { createApiKeysRepository as createPgApiKeysRepository } from "./reposito
 import { createGithubClient } from "./services/github.client.js";
 import { uploadVolumeCover } from "./services/images.service.js";
 import { isCloudinaryConfigured } from "./config/cloudinary.js";
+import { createMemoryStore } from "./rateLimit/memoryStore.js";
+import { createRedisStore } from "./rateLimit/redisStore.js";
+import { createFallbackStore } from "./rateLimit/fallbackStore.js";
+
+const REDIS_CONNECT_TIMEOUT_MS = 2000;
+const REDIS_MAX_RECONNECT_WAIT_MS = 5000;
+const REDIS_ERROR_LOG_EVERY_MS = 60_000;
+
+// Counters of the identity layer: Redis when REDIS_URL is set, with the in-memory store as the fallback.
+// The server never waits for Redis: if it is down at the start it begins in memory mode and the client keeps retrying.
+function buildRateLimitStore() {
+    const fallback = createMemoryStore();
+    const { redisUrl, redisTimeoutMs } = config.rateLimit;
+    if (!redisUrl) {
+        console.warn("REDIS_URL is not set: the per-key and per-IP rate limit is kept in memory (per process).");
+        return createFallbackStore({ fallback });
+    }
+    const client = createClient({
+        url: redisUrl,
+        // commands fail at once while it is disconnected (no waiting queue): the fallback answers instead
+        disableOfflineQueue: true,
+        socket: {
+            connectTimeout: REDIS_CONNECT_TIMEOUT_MS,
+            reconnectStrategy: (retries) => Math.min(100 * 2 ** retries, REDIS_MAX_RECONNECT_WAIT_MS),
+        },
+    });
+    // fixed message, at most once a minute: the error text could carry the URL (and its password)
+    let lastErrorLogAt = -Infinity;
+    client.on("error", () => {
+        if (Date.now() - lastErrorLogAt < REDIS_ERROR_LOG_EVERY_MS) return;
+        lastErrorLogAt = Date.now();
+        console.warn("Redis client error: reconnecting (the rate limit uses memory meanwhile)");
+    });
+    client.connect().catch(() => console.warn("Redis connection could not be started: the rate limit uses memory"));
+    return createFallbackStore({ primary: createRedisStore({ client, timeoutMs: redisTimeoutMs }), fallback });
+}
 
 function buildRepositories() {
     if (config.databaseUrl) {
@@ -89,6 +126,16 @@ const app = createApp({
     uploadMaxBytes: config.uploadMaxBytes,
     coverWidth: config.coverWidth,
     cacheMaxAge: config.cacheMaxAge,
+    trustProxy: config.trustProxy,
+    rateLimitStore: buildRateLimitStore(),
+    rateLimits: {
+        windowSeconds: config.rateLimit.windowSeconds,
+        anonymous: config.rateLimit.anonymous,
+        apiKey: config.rateLimit.apiKey,
+        ip: config.rateLimit.ip,
+        auth: config.rateLimit.auth,
+        healthCacheSeconds: config.rateLimit.healthCacheSeconds,
+    },
 });
 
 if (!config.databaseUrl) {

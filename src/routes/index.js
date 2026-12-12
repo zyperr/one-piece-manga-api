@@ -45,7 +45,8 @@ export function createRouter(deps) {
     router.use("/auth", deps.authAvailable ? createAuthRouter(deps) : deps.authUnavailable);
     router.use("/account", deps.authAvailable ? createAccountRouter(deps) : deps.authUnavailable);
     // who sends the request (x-api-key), before any /api/v1 route; CORS preflights were answered before reaching it
-    router.use("/api/v1", deps.apiKeyAuth);
+    // then the limit of whoever it is: their key, or their IP when anonymous
+    router.use("/api/v1", deps.apiKeyAuth, ...deps.identityRateLimit);
     router.use("/api/v1/chapters", createChaptersRouter(deps));
     router.use("/api/v1/volumes", createVolumesRouter(deps));
     router.use("/api/v1/arcs", createArcsRouter(deps));

@@ -29,14 +29,36 @@ import { securityHeaders, readOnlyCors } from "./middlewares/security.js";
 import { cacheControl } from "./middlewares/cache.js";
 import { loadSession } from "./middlewares/session.js";
 import { requireSameOrigin } from "./middlewares/sameOrigin.js";
+import { rateLimit, clientIp } from "./middlewares/rateLimit.js";
+import { createMemoryStore } from "./rateLimit/memoryStore.js";
+import { createFallbackStore } from "./rateLimit/fallbackStore.js";
+import { RATE_LIMIT_DEFAULTS } from "./rateLimit/slidingWindow.js";
 import { httpError } from "./utils/httpError.js";
 
 // The static /account page (HTML, JS and CSS written by hand, no build step)
 const accountDir = fileURLToPath(new URL("../public/account", import.meta.url));
 
 // Builds the Express app from its dependencies (no listen, no env access): easy to test.
-export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000, authConfig, usersRepository, sessionsRepository, apiKeysRepository, githubClient, now = () => new Date() }) {
+export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000, authConfig, usersRepository, sessionsRepository, apiKeysRepository, githubClient, now = () => new Date(), trustProxy = false, rateLimitStore, ipShieldStore, rateLimits = {} }) {
     const app = express();
+    // Only a number of proxies (never `true`): see TRUST_PROXY in the README
+    if (typeof trustProxy === "number") app.set("trust proxy", trustProxy);
+
+    // Rate limit: the shield counts per IP in memory on every route (before the key is checked); the identity layer
+    // (key or IP) and /auth use `rateLimitStore` (Redis with in-memory fallback). Tests inject small limits and fake clocks.
+    const limits = { ...RATE_LIMIT_DEFAULTS, ...rateLimits };
+    const windowMs = limits.windowSeconds * 1000;
+    const identityStore = rateLimitStore ?? createFallbackStore({ fallback: createMemoryStore() });
+    const shieldStore = ipShieldStore ?? createMemoryStore();
+    const ipShield = rateLimit({ store: shieldStore, limit: limits.ip, windowMs, nameFor: (req) => `ip-shield:${clientIp(req)}` });
+    // login flow only (GET /auth/github and its callback), per IP; /auth/me and logout only have the shield
+    const authLimit = rateLimit({ store: identityStore, limit: limits.auth, windowMs, nameFor: (req) => `auth:ip:${clientIp(req)}` });
+    // actions that change the account (keys, delete account), per user: two users behind the same IP do not share it. After requireUser
+    const accountLimit = rateLimit({ store: identityStore, limit: limits.auth, windowMs, nameFor: (req) => `account:${req.user.id}` });
+    // CORS preflights (OPTIONS) do not count in the identity layer; a request is either with a key or without it
+    const isPreflight = (req) => req.method === "OPTIONS";
+    const keyLimit = rateLimit({ store: identityStore, limit: limits.apiKey, windowMs, nameFor: (req) => `key:${req.auth.keyId}`, skip: (req) => isPreflight(req) || !req.auth });
+    const anonymousLimit = rateLimit({ store: identityStore, limit: limits.anonymous, windowMs, nameFor: (req) => `ip:${clientIp(req)}`, skip: (req) => isPreflight(req) || Boolean(req.auth) });
 
     const chaptersService = createChaptersService({ chaptersRepository, arcsRepository, imageService, coverWidth });
     const chaptersController = createChaptersController({ chaptersService });
@@ -54,7 +76,7 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     const searchService = createSearchService({ charactersRepository, devilFruitsRepository, organizationsRepository, arcsRepository, chaptersRepository, volumesRepository, imageWidth: coverWidth });
     const searchController = createSearchController({ searchService });
 
-    const healthController = createHealthController({ healthCheck, database: healthDatabase, timeoutMs: healthTimeoutMs });
+    const healthController = createHealthController({ healthCheck, database: healthDatabase, timeoutMs: healthTimeoutMs, cacheMs: limits.healthCacheSeconds * 1000, now: () => now().getTime(), rateLimitMode: () => identityStore.mode() });
 
     // Login needs PostgreSQL (users and sessions) and the GitHub settings: without them /auth and /account answer 503
     const authAvailable = Boolean(authConfig?.enabled && usersRepository && sessionsRepository && githubClient);
@@ -75,7 +97,9 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     app.disable("x-powered-by");
     app.use(securityHeaders()); // before everything else, so even errors carry the headers
     app.use(cacheControl({ maxAge: cacheMaxAge }));
+    // CORS goes first so that a page from another origin can also read the shield's 429 and its Retry-After
     app.use(["/api/v1", "/health"], readOnlyCors()); // /auth and /account get no CORS on purpose (cookies; no-store comes from cacheControl)
+    app.use(ipShield); // every route, before cookies, the key lookup and the body: whoever passes the limit costs almost nothing
     app.use(["/auth", "/account"], cookieParser()); // no secret: no signed cookies, session ids are looked up by hash
     app.set("json spaces", 2);
     app.use(express.json({ limit: "100kb" }));
@@ -96,6 +120,9 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
         accountController,
         loadSession: authLoadSession,
         requireSameOrigin: authSameOrigin,
+        authRateLimit: authLimit,
+        accountRateLimit: accountLimit,
+        identityRateLimit: [keyLimit, anonymousLimit],
         apiKeyAuth: apiKeyAuth({ apiKeysRepository, pepper: apiKeyPepper, now }),
         requireAdmin,
         upload: createUpload({ maxBytes: uploadMaxBytes }),
