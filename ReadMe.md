@@ -19,12 +19,12 @@ src/
   config/            environment variables and Cloudinary setup
   routes/            URL -> controller
   controllers/       read the request / write the response
-  services/          business logic (chapters, volumes, arcs, characters, devil fruits, organizations, image upload)
+  services/          business logic (chapters, volumes, arcs, characters, devil fruits, organizations, search, image upload)
   repositories/      data access: JSON store repositories, and repositories/postgres/ (PostgreSQL via Kysely)
   db/                PostgreSQL: connection, migrations/, migrate.js, seed.js, rows.js (row <-> object mapping)
   middlewares/       security headers and CORS, HTTP cache, auth (API key), upload, validation (Joi), error handling
   schemas/           Joi schemas (query and body validation)
-  utils/             pagination, errors, atomic file writes
+  utils/             pagination, errors, atomic file writes, text search (search.js)
   scripts/           scraping and one-off scripts (not used by the server)
 data/data.json       chapters, volumes, arcs, characters, devil fruits and organizations (also the seed for PostgreSQL)
 docker/postgres/     init.sql: creates the limited user onepiece_app (dev only)
@@ -64,6 +64,7 @@ Create your environment file and fill it in (see `.env.example`)
 | `API_KEY` | for POST | Secret that protects the write endpoints. Without it they answer `503`. |
 | `CLOUDINARY_URL` | for uploads | `cloudinary://<key>:<secret>@<cloud>` from your Cloudinary dashboard. Or use `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. |
 | `CLOUDINARY_FOLDER` | no | Folder for the covers. Default `one-piece-manga-api/volumes`. |
+| `CLOUDINARY_ORGANIZATIONS_FOLDER` | no | Folder for the images of the crews and organizations (`pnpm images:organizations`). Default `one-piece-manga-api/organizations`. |
 | `PORT` | no | Default `8080`. |
 | `UPLOAD_MAX_BYTES` | no | Max size of an uploaded image. Default 5 MB. |
 | `COVER_WIDTH` | no | Width in px of the covers the API delivers. Default `600`. |
@@ -90,9 +91,10 @@ Without `DATABASE_URL` the server reads and writes `data/data.json` and prints `
   pnpm scrap:characters     # 1. characters into data/data.json
   pnpm scrap:fruits         # 2. devil fruits into data/data.json
   pnpm scrap:organizations  # 3. crews and organizations into data/data.json
-  pnpm db:migrate           # 4. creates the tables (pnpm db:migrate --down reverts the last migration)
-  pnpm db:seed              # 5. loads data/data.json into PostgreSQL (idempotent, never deletes)
-  pnpm dev                  # 6. server (with DATABASE_URL set in .env)
+  pnpm images:organizations # 4. images of the groups to Cloudinary (see Organizations)
+  pnpm db:migrate           # 5. creates the tables (pnpm db:migrate --down reverts the last migration)
+  pnpm db:seed              # 6. loads data/data.json into PostgreSQL (idempotent, never deletes)
+  pnpm dev                  # 7. server (with DATABASE_URL set in .env)
 ```
 Local values for `.env` (dev-only passwords, from `docker/postgres/init.sql`):
 
@@ -192,7 +194,18 @@ Order: `pnpm scrap:fruits` -> `pnpm images:fruits` -> `pnpm db:migrate` -> `pnpm
 ```
 Run `pnpm scrap:characters` first (it fails otherwise). Fetches the pages that use `Template:Crew Box` (`crew`), `Template:Organization Box` (`organization`) and `Template:Simple Box` (`organization`, only the pages of the categories `Antagonist Groups`, `Former Groups`, `Pirate Groups`, `Marine Groups`, `World Government Groups` and `Underworld Groups`: that template is also used for concepts like Belly), plus the pages of those categories (`list=categorymembers`) and the redirects of the affiliation names (`action=query&redirects=1`), all through the wiki's official API. Only groups with a manga debut (`Chapter <n>`) are kept. The fields are read by their label on the wiki (`Captain`, `Leader(s)`, `Fleet Admiral`, `Affiliation`, `Total Bounty`, `Main Ship`...), because the infobox has generic field names. The members come from the `Affiliations` of each character. It prints the totals per `Kind`, the linked memberships and how many affiliations have no group, and it never saves an empty result.
 
-Order for the groups: `pnpm scrap:characters` -> `pnpm scrap:organizations` -> `pnpm db:migrate` -> `pnpm db:seed`.
+The infoboxes also give the image of each group. `pnpm scrap:organizations` keeps the file names in `ImageFile` and `OtherImageFiles` (`NoPicAvailable.png`, the wiki's "no picture" placeholder, is discarded: such a group has `ImageFile: null`), and keeps the `Image` and `OtherImages` already uploaded when the wiki file did not change (same group `id` and same file; it reports how many it kept and how many are pending).
+
+```bash
+  pnpm images:organizations --dry-run    # how many images and how many MB; uploads nothing
+  pnpm images:organizations              # uploads the groups that have no Image yet
+  pnpm images:organizations --replace    # uploads again even if the group already has an Image
+  pnpm images:organizations --wiki-urls  # uploads nothing: saves the URLs of the wiki images
+```
+
+`pnpm images:organizations` looks the files up through the wiki's official API (batches of 50, with a pause), uploads each one to Cloudinary (folder `CLOUDINARY_ORGANIZATIONS_FOLDER`, default `one-piece-manga-api/organizations`; `public_id` = id of the group, and `<id>-<caption>` for the other images, at most 3 uploads at once) and saves `Image` and `OtherImages: [{ Caption, Image }]` in `data/data.json`, writing progress every 20 groups. Run the dry run first: it prints the total size before anything is uploaded.
+
+Order for the groups: `pnpm scrap:characters` -> `pnpm scrap:organizations` -> `pnpm images:organizations` -> `pnpm db:migrate` -> `pnpm db:seed`.
 
 What it stores in `data/data.json`:
 - `Chapters`: every chapter, now also with `TextJapanese` and `TextRomaji`.
@@ -652,6 +665,9 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
   "Residency": null,
   "TotalBounty": 871000000,
   "TotalBountyAtLeast": true,
+  "Image": "https://res.cloudinary.com/<cloud>/image/upload/c_limit,w_600,q_auto,f_auto/v1/one-piece-manga-api/organizations/seven-warlords-of-the-sea.png",
+  "ImageOriginal": "https://res.cloudinary.com/<cloud>/image/upload/v1/one-piece-manga-api/organizations/seven-warlords-of-the-sea.png",
+  "OtherImages": [],
   "Ships": [],
   "Leaders": [],
   "Affiliations": [
@@ -666,6 +682,8 @@ All filters can be combined. Answers `400` on invalid query parameters and `404`
 - `Kind`: `crew` (pages of `Template:Crew Box`) or `organization` (`Template:Organization Box`, and the groups of `Template:Simple Box`).
 - `Status`: the one on the wiki; `Disbanded` when the wiki lists the group as a former one and has no status; otherwise `null`.
 - `TotalBounty` / `TotalBountyAtLeast`: first amount of the total bounty of the group (`TotalBountyAtLeast` is `true` when it is stated as `"At least ..."`), or `null`.
+- `Image` / `ImageOriginal`: the image of the group in the infobox of its wiki page, reduced for delivery (width `COVER_WIDTH`, 600 by default) and the original size. It is not always the flag, and that is why the field is not called `Flag`: it may be the Jolly Roger, the infobox picture or a portrait of the group. When the infobox has several images, `Image` is the one captioned `Current ...`, or the first one. A group without an image has `Image: null` (and no `ImageOriginal`). An image that is not on Cloudinary (`--wiki-urls`) is delivered as is, without `ImageOriginal`.
+- `OtherImages`: `[{ Caption, Image, ImageOriginal }]`, the remaining images of the infobox (e.g. the `Former Jolly Roger`); `[]` if none. Each one is reduced and has its original like `Image`.
 - `Leaders`: `{ Name, CharacterId, Role, Current }`. `Role` is the title on the wiki (`Captain`, `Leader(s)`, `Fleet Admiral`...); `Current` is `false` for former leaders (the Marines list Sakazuki as current and Sengoku as former). `CharacterId` is `null` when the leader is not in our characters.
 - `Affiliations`: `{ Name, OrganizationId, Current }`, the groups this one belongs to. `OrganizationId` is `null` when the name is not a group of ours (the text is kept anyway, e.g. `Vinsmoke Family, Germa Kingdom`).
 - `MemberCount` / `CurrentMemberCount`: all members (current and former) and only the current ones. The list itself is in `/members`.
@@ -705,8 +723,57 @@ Each character has `Organizations: [{ id, Name, Kind, Current }]` (current first
 
 `GET /api/v1/characters?organization=<id>` returns the members (current and former) of a group and can be combined with the other filters (see [Characters](#characters)).
 
+## Search
+
+One request to look for a text in every entity at once. Results are light (name, the field that matched and a link to the full entity) and grouped by type.
+
+```http
+  GET /api/v1/search?q=luffy
+```
+| Parameter | Type | Description | optional | min | max | default |
+| :-------- | :--- | :---------- | :------- | :-- | :-- | :------ |
+| `q` | `string` | text to look for (at least 2 letters or numbers once normalized) | `false` | `2` | `100` | - |
+| `types` | `string` | comma separated list of `characters`, `devil-fruits`, `organizations`, `arcs`, `chapters`, `volumes` | `true` | - | - | all |
+| `limit` | `integer` | maximum results **per type** | `true` | `1` | `20` | `5` |
+
+Fields searched by type:
+
+| `types` | Key in `results` | Fields | `Name` of the result | `url` |
+| :------ | :--------------- | :----- | :------------------- | :---- |
+| `characters` | `characters` | `Name`, `Epithet`, `Alias` (each one), `JapaneseName`, `RomanizedName` | `Name` | `/api/v1/characters/<id>` |
+| `devil-fruits` | `devilFruits` | `Name`, `EnglishName`, `JapaneseName`, `Meaning` | `Name` | `/api/v1/devil-fruits/<id>` |
+| `organizations` | `organizations` | `Name`, `EnglishName`, `JapaneseName`, `RomanizedName` | `Name` | `/api/v1/organizations/<id>` |
+| `arcs` | `arcs` | `Arc`, `Saga` | `Arc` | `/api/v1/arcs/<id>` |
+| `chapters` | `chapters` | `Text`, `TextRomaji`, `TextJapanese` | `Text` | `/api/v1/chapters/<id>` |
+| `volumes` | `volumes` | `Japan.Title`, `US.Title` | `US.Title` or `Japan.Title` | `/api/v1/volumes/<Volume>` |
+
+- **Normalization:** text and query are compared without accents or capitals and with punctuation as spaces (`Ōka Shichibukai` is `oka shichibukai`, `Monkey D. Luffy` is `monkey d luffy`). Japanese characters are kept.
+- **Order inside each type:** best match first (equal, starts with the query, a word starts with it, contains it in another position), then the priority of the field that matched (the order of the `Fields` column above: the first one is the main field, so a match in `Name` goes before an equal match in an `Alias`), then shorter `Name`, then alphabetical. The best field of the entity counts, and it is reported in `match` (with the same score in several fields, the one with the highest priority). The typo search uses the same order, with the distance instead of the score.
+- **Typos:** only when the normal search finds nothing in any of the requested types, it is repeated tolerating typos (1 error for queries of 4 to 7 characters, 2 for 8 or more, none for shorter ones) and the answer has `"fuzzy": true`. `fuzzy` is `true` whenever that second pass ran, even if it found nothing either (the lists are then empty). With any normal match, `fuzzy` is `false` and typos are not considered.
+- `total` is the amount of matches of the type before `limit` is applied. `Image` (reduced, as in the other endpoints) is only present for devil fruits and organizations that have one. No results is `200` with empty lists; invalid `q`, `types` or `limit` is `400`.
+
+```json
+{
+  "query": "ace",
+  "fuzzy": false,
+  "results": {
+    "characters": {
+      "total": 2,
+      "items": [
+        { "type": "characters", "id": "portgas-d-ace", "Name": "Portgas D. Ace", "match": "Name", "url": "/api/v1/characters/portgas-d-ace" }
+      ]
+    },
+    "devilFruits": { "total": 0, "items": [] },
+    "organizations": { "total": 0, "items": [] },
+    "arcs": { "total": 0, "items": [] },
+    "chapters": { "total": 0, "items": [] },
+    "volumes": { "total": 0, "items": [] }
+  }
+}
+```
+
 ## Credits and sources
 
 - The text data (chapters, volumes, arcs, characters, devil fruits, crews and organizations) comes from the [One Piece Wiki](https://onepiece.fandom.com) (Fandom). Its content is available under the [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/) license and it is obtained through the wiki's official MediaWiki API.
-- The images (volume covers, devil fruits, chapters) are also obtained from the One Piece Wiki and are the property of Eiichiro Oda / Shueisha.
+- The images (volume covers, devil fruits, crews and organizations, chapters) are also obtained from the One Piece Wiki and are the property of Eiichiro Oda / Shueisha.
 - This project is not affiliated with, endorsed by or sponsored by the One Piece Wiki, Fandom, Eiichiro Oda or Shueisha. It is a non-profit project.

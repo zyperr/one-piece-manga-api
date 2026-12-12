@@ -224,6 +224,10 @@ const fixture = {
             Residency: null,
             TotalBounty: null,
             TotalBountyAtLeast: false,
+            Image: "https://res.cloudinary.com/demo/image/upload/v1/organizations/revolutionary-army.png",
+            ImageFile: "Revolutionary Army Flag.png", // scraper leftover: must not reach the repositories
+            OtherImageFiles: [{ Caption: "Former Flag", File: "Former Flag.png" }],
+            OtherImages: [{ Caption: "Former Flag", Image: "https://res.cloudinary.com/demo/image/upload/v1/organizations/revolutionary-army-former-flag.png" }],
             Ships: [],
             Leaders: [{ Name: "Monkey D. Dragon", CharacterId: null, Role: "Leader", Current: true }],
             Affiliations: [],
@@ -385,6 +389,13 @@ test("postgres organizations repository matches JSON repository (counts without 
     assert.equal(army.MemberCount, 2);
     assert.equal(army.CurrentMemberCount, 1);
     assert.equal("Members" in army, false);
+    // Image and OtherImages travel through the database; the scraper files do not
+    assert.equal(army.Image, "https://res.cloudinary.com/demo/image/upload/v1/organizations/revolutionary-army.png");
+    assert.deepEqual(army.OtherImages, [{ Caption: "Former Flag", Image: "https://res.cloudinary.com/demo/image/upload/v1/organizations/revolutionary-army-former-flag.png" }]);
+    assert.equal("ImageFile" in army || "OtherImageFiles" in army, false);
+    const noImage = await pgRepos.organizations.findById("straw-hat-pirates");
+    assert.equal(noImage.Image, null);
+    assert.deepEqual(noImage.OtherImages, []);
     assert.equal(await pgRepos.organizations.findById("missing"), undefined);
     assert.equal(await pgRepos.organizations.findById("x'; DROP TABLE organizations; --"), undefined);
 });

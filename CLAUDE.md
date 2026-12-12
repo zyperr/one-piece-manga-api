@@ -6,12 +6,14 @@ API REST (Express, JavaScript ESM) con capítulos, volúmenes y arcos del manga 
 - Rutas de datos bajo `/api/v1` (las rutas sin versión responden 404); `/` y `/health` sin versión.
 - CORS abierto solo para `GET`/`HEAD`/`OPTIONS` (los endpoints que escriben no se habilitan); helmet en todo; `Cache-Control` según el código final de la respuesta (`src/middlewares/cache.js`), `CACHE_MAX_AGE` (por defecto 300 s).
 - `GET /health` usa un `healthCheck` inyectado en `createApp` (`select 1` con Postgres, lectura de `Chapters` con JSON) y responde 503 sin el mensaje del error.
+- `GET /api/v1/search?q=&types=&limit=`: búsqueda global en memoria (sin SQL) sobre los `findAll` de los repositorios; lógica pura en `src/utils/search.js`, servicio en `src/services/search.service.js`. Difusa (`fuzzy: true`) solo si la búsqueda normal no halla nada en ningún tipo.
 
 ## Comandos
 - `pnpm dev` / `pnpm start`: servidor.
 - `pnpm test`: todos los tests (`node --test`). Es la única verificación del proyecto: no hay linter, typecheck ni build.
 - `pnpm scrap`, `pnpm scrap:chapters`, `pnpm scrap:arcs`, `pnpm scrap:characters`, `pnpm scrap:fruits`, `pnpm scrap:organizations`, `pnpm covers:missing`, `pnpm migrate:images`: scripts de datos (el usuario los corre; todos tienen `--dry-run`). `scrap:fruits` y `scrap:organizations` exigen haber corrido antes `scrap:characters`. Orden de las organizaciones: `scrap:characters` -> `scrap:organizations` -> `db:migrate` -> `db:seed`.
 - `pnpm images:fruits` (`--dry-run` informa cantidad y MB sin subir nada; `--replace` vuelve a subir; `--wiki-urls` guarda las URL de la wiki sin subir): imágenes de las frutas a Cloudinary. Orden: `scrap:fruits` -> `images:fruits` -> `db:migrate` -> `db:seed`.
+- `pnpm images:organizations` (mismos flags): imágenes de los grupos (`Image`, `OtherImages`) a Cloudinary; la lógica común está en `src/scripts/images/collectionImagesCore.js`. Orden: `scrap:organizations` -> `images:organizations` -> `db:migrate` -> `db:seed`.
 - Base de datos (opcional, el usuario la levanta): `docker compose up -d`, `pnpm db:migrate` (`--down` revierte la última), `pnpm db:seed` (carga `data/data.json`). Sin `DATABASE_URL` el servidor usa `data/data.json`. Migración y semilla usan `DATABASE_MIGRATION_URL`. Integración: `TEST_DATABASE_URL=... pnpm test` (sin ella se saltea). Reglas obligatorias: `.agent/rules/04-base-de-datos.md`.
 
 ## Reglas

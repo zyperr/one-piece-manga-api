@@ -4,7 +4,7 @@
 //   pnpm scrap:organizations             downloads and saves
 //   pnpm scrap:organizations --dry-run   shows summary without saving
 import { fetchOrganizationSources, fetchRedirects } from "./fetchOrganizations.js";
-import { normalizeOrganizations, affiliationNames } from "./normalizeOrganizations.js";
+import { normalizeOrganizations, affiliationNames, mergeOrganizationImages } from "./normalizeOrganizations.js";
 import { readDocument, writeDocument, assertNotEmpty, runMain } from "../lib/dataDocument.js";
 
 const SAMPLE_IDS = ["straw-hat-pirates", "marines", "seven-warlords-of-the-sea"];
@@ -33,17 +33,24 @@ async function main() {
     console.log(`Resolving ${toResolve.length} affiliation names`);
     const redirects = await fetchRedirects({ names: toResolve });
 
-    const { organizations, skipped, unmatchedAffiliations } = normalizeOrganizations(pagesByKind, document.Characters, {
+    const normalized = normalizeOrganizations(pagesByKind, document.Characters, {
         formerGroups,
         simpleBoxGroups,
         redirects,
     });
+    const { skipped, unmatchedAffiliations } = normalized;
+    // Keep the images already uploaded (pnpm images:organizations) when the wiki file did not change
+    const organizations = mergeOrganizationImages(normalized.organizations, document.Organizations);
     assertNotEmpty(organizations, "organizations");
 
     const crews = organizations.filter((o) => o.Kind === "crew").length;
     const linkedMembers = organizations.reduce((total, o) => total + o.Members.length, 0);
     console.log(`Found ${organizations.length} manga groups: ${crews} crews, ${organizations.length - crews} organizations (skipped ${skipped.length} pages)`);
     console.log(`Linked ${linkedMembers} memberships; ${unmatchedAffiliations.length} affiliations without a group (kept as text in the characters)`);
+
+    const withFile = organizations.filter((o) => o.ImageFile);
+    const kept = withFile.filter((o) => o.Image).length;
+    console.log(`Images: ${withFile.length} groups with an image file (${kept} already uploaded kept, ${withFile.length - kept} pending: run pnpm images:organizations)`);
 
     if (dryRun) {
         for (const id of SAMPLE_IDS) {

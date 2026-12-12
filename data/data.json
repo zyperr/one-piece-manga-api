@@ -47589,6 +47589,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "A O Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -47599,7 +47601,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779286/one-piece-manga-api/organizations/a-o-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "acumate-pirates",
@@ -47615,6 +47619,8 @@
       "Residency": null,
       "TotalBounty": 60000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -47647,6 +47653,8 @@
       "Residency": null,
       "TotalBounty": 5000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Alvida Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Miss Love Duck"
       ],
@@ -47670,7 +47678,9 @@
           "Current": false,
           "Note": "defected"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779286/one-piece-manga-api/organizations/alvida-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "amatsuki-family",
@@ -47686,6 +47696,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Kouzuki Toki Anime Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -47706,7 +47718,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779286/one-piece-manga-api/organizations/amatsuki-family.webp",
+      "OtherImages": []
     },
     {
       "id": "ammo-knights",
@@ -47722,6 +47736,8 @@
       "Residency": "Fish-Man Island",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Ammo Knights Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -47736,7 +47752,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779286/one-piece-manga-api/organizations/ammo-knights.webp",
+      "OtherImages": []
     },
     {
       "id": "arlong-pirates",
@@ -47752,6 +47770,8 @@
       "Residency": null,
       "TotalBounty": 42500000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Arlong Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Shark Superb"
       ],
@@ -47790,7 +47810,9 @@
           "Current": false,
           "Note": "defected"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779286/one-piece-manga-api/organizations/arlong-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "baroque-works",
@@ -47806,6 +47828,8 @@
       "Residency": null,
       "TotalBounty": 389700000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Baroque Works Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -47877,7 +47901,9 @@
           "Current": false,
           "Note": "Former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779286/one-piece-manga-api/organizations/baroque-works.webp",
+      "OtherImages": []
     },
     {
       "id": "barrels-pirates",
@@ -47893,6 +47919,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Barrels Pirates Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -47909,7 +47937,9 @@
           "Current": false,
           "Note": "defected"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779287/one-piece-manga-api/organizations/barrels-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "barto-club",
@@ -47925,6 +47955,8 @@
       "Residency": null,
       "TotalBounty": 267000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Barto Club Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Going Luffy-senpai (Destroyed) †"
       ],
@@ -47948,7 +47980,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779287/one-piece-manga-api/organizations/barto-club.webp",
+      "OtherImages": []
     },
     {
       "id": "bavette-family",
@@ -47964,6 +47998,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
@@ -47983,10 +48019,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Bazooka Unit Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779287/one-piece-manga-api/organizations/bazooka-unit.webp",
+      "OtherImages": []
     },
     {
       "id": "beasts-pirates",
@@ -48002,6 +48042,8 @@
       "Residency": null,
       "TotalBounty": 11179100000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Beasts Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -48093,7 +48135,9 @@
           "Current": false,
           "Note": "defected"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779288/one-piece-manga-api/organizations/beasts-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "beautiful-pirates",
@@ -48109,6 +48153,8 @@
       "Residency": null,
       "TotalBounty": 397000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Beautiful Pirates Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Sleeping White Horse of the Forest"
       ],
@@ -48132,7 +48178,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779288/one-piece-manga-api/organizations/beautiful-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "bellamy-pirates",
@@ -48148,6 +48196,8 @@
       "Residency": null,
       "TotalBounty": 93000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Bellamy Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "New Witch's Tongue"
       ],
@@ -48171,7 +48221,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779288/one-piece-manga-api/organizations/bellamy-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "big-helmet-pirates",
@@ -48187,6 +48239,8 @@
       "Residency": null,
       "TotalBounty": 36000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Big Helmet Pirates.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -48203,7 +48257,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779288/one-piece-manga-api/organizations/big-helmet-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "big-mom-pirates",
@@ -48219,6 +48275,8 @@
       "Residency": null,
       "TotalBounty": 10121500000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Big Mom Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Queen Mama Chanter"
       ],
@@ -48332,7 +48390,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779289/one-piece-manga-api/organizations/big-mom-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "black-cat-pirates",
@@ -48348,6 +48408,8 @@
       "Residency": null,
       "TotalBounty": 7000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Black Cat Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Bezan Black"
       ],
@@ -48387,7 +48449,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779289/one-piece-manga-api/organizations/black-cat-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "blackbeard-pirates",
@@ -48403,6 +48467,8 @@
       "Residency": null,
       "TotalBounty": 4194200000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Blackbeard Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Saber of Xebec"
       ],
@@ -48481,7 +48547,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779289/one-piece-manga-api/organizations/blackbeard-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "bliking-pirates",
@@ -48497,6 +48565,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Bliking Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Bliking"
       ],
@@ -48515,7 +48585,9 @@
           "Current": false,
           "Note": "disbanded"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779289/one-piece-manga-api/organizations/bliking-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "bluejam-pirates",
@@ -48531,6 +48603,8 @@
       "Residency": null,
       "TotalBounty": 17700000,
       "TotalBountyAtLeast": true,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [
         "Blood Batako"
       ],
@@ -48570,6 +48644,8 @@
       "Residency": null,
       "TotalBounty": 320000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Bonney Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Jewelry Margherita"
       ],
@@ -48588,7 +48664,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779290/one-piece-manga-api/organizations/bonney-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "bounty-hunter",
@@ -48604,10 +48682,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Zoro vs. 100 Bounty Hunters.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779290/one-piece-manga-api/organizations/bounty-hunter.webp",
+      "OtherImages": []
     },
     {
       "id": "bourgeois-pirates",
@@ -48623,6 +48705,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -48649,6 +48733,8 @@
       "Residency": null,
       "TotalBounty": 80060000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Brownbeard Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Charles Martel"
       ],
@@ -48667,7 +48753,9 @@
           "Current": false,
           "Note": "disbanded"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779290/one-piece-manga-api/organizations/brownbeard-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "buggy-and-alvida-alliance",
@@ -48683,6 +48771,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Buggy Pirates Brand New World.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Big Top"
       ],
@@ -48717,7 +48807,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779290/one-piece-manga-api/organizations/buggy-and-alvida-alliance.webp",
+      "OtherImages": []
     },
     {
       "id": "buggy-pirates",
@@ -48733,6 +48825,8 @@
       "Residency": null,
       "TotalBounty": 3320000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Buggy Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Big Top"
       ],
@@ -48778,7 +48872,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779291/one-piece-manga-api/organizations/buggy-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "buggy-s-delivery",
@@ -48794,6 +48890,8 @@
       "Residency": null,
       "TotalBounty": 44000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Buggy's Delivery Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -48831,7 +48929,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779291/one-piece-manga-api/organizations/buggy-s-delivery.webp",
+      "OtherImages": []
     },
     {
       "id": "candy-pirates",
@@ -48847,6 +48947,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Candy Pirates.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -48857,7 +48959,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779291/one-piece-manga-api/organizations/candy-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "caribou-pirates",
@@ -48873,6 +48977,8 @@
       "Residency": null,
       "TotalBounty": 400000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Caribou Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Small rowboat",
         "Newly built unnamed ship (destroyed)",
@@ -48898,7 +49004,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779291/one-piece-manga-api/organizations/caribou-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "cefran-zaibatsu",
@@ -48914,10 +49022,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Cefran Zaibatsu Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779291/one-piece-manga-api/organizations/cefran-zaibatsu.webp",
+      "OtherImages": []
     },
     {
       "id": "centaur-patrol-unit",
@@ -48933,6 +49045,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Centaurs Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -48943,7 +49057,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779291/one-piece-manga-api/organizations/centaur-patrol-unit.webp",
+      "OtherImages": []
     },
     {
       "id": "charlotte-family",
@@ -48959,6 +49075,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Charlotte Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49050,7 +49168,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779292/one-piece-manga-api/organizations/charlotte-family.webp",
+      "OtherImages": []
     },
     {
       "id": "chinjao-family",
@@ -49066,6 +49186,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Chinjao Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49092,7 +49214,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779292/one-piece-manga-api/organizations/chinjao-family.webp",
+      "OtherImages": []
     },
     {
       "id": "cipher-pol",
@@ -49108,6 +49232,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Cipher Pol Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -49117,7 +49243,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779292/one-piece-manga-api/organizations/cipher-pol.webp",
+      "OtherImages": []
     },
     {
       "id": "coffee-monkeys",
@@ -49133,10 +49261,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Coffee Monkeys Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779293/one-piece-manga-api/organizations/coffee-monkeys.webp",
+      "OtherImages": []
     },
     {
       "id": "cook-pirates",
@@ -49152,6 +49284,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Cook Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Cooking George"
       ],
@@ -49170,7 +49304,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779293/one-piece-manga-api/organizations/cook-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "cp0",
@@ -49186,6 +49322,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "CP0 Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49227,7 +49365,9 @@
           "Current": false,
           "Note": "undercover, former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779293/one-piece-manga-api/organizations/cp0.webp",
+      "OtherImages": []
     },
     {
       "id": "cp5",
@@ -49243,6 +49383,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "CP5 Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49259,7 +49401,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779293/one-piece-manga-api/organizations/cp5.webp",
+      "OtherImages": []
     },
     {
       "id": "cp8",
@@ -49275,6 +49419,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -49300,6 +49446,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "CP9 Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49353,7 +49501,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779293/one-piece-manga-api/organizations/cp9.webp",
+      "OtherImages": []
     },
     {
       "id": "cross-guild",
@@ -49369,6 +49519,8 @@
       "Residency": null,
       "TotalBounty": 8848000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Cross Guild Portrait.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Big Top Blaster"
       ],
@@ -49418,7 +49570,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779294/one-piece-manga-api/organizations/cross-guild.webp",
+      "OtherImages": []
     },
     {
       "id": "dadan-family",
@@ -49434,6 +49588,8 @@
       "Residency": "Mt. Colubo",
       "TotalBounty": 7800000,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Dadan Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49465,7 +49621,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779294/one-piece-manga-api/organizations/dadan-family.webp",
+      "OtherImages": []
     },
     {
       "id": "davy-family",
@@ -49481,6 +49639,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Davy Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -49490,7 +49650,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779294/one-piece-manga-api/organizations/davy-family.webp",
+      "OtherImages": []
     },
     {
       "id": "divine-soldiers",
@@ -49506,6 +49668,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Divine Soldiers Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49516,7 +49680,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779294/one-piece-manga-api/organizations/divine-soldiers.webp",
+      "OtherImages": []
     },
     {
       "id": "divine-squad",
@@ -49532,6 +49698,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Divine Squad Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -49551,7 +49719,9 @@
           "Current": false
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779294/one-piece-manga-api/organizations/divine-squad.webp",
+      "OtherImages": []
     },
     {
       "id": "donquixote-pirates",
@@ -49567,6 +49737,8 @@
       "Residency": null,
       "TotalBounty": 813000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Donquixote Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Numancia Flamingo"
       ],
@@ -49675,7 +49847,9 @@
           "Current": false,
           "Note": "defected"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779295/one-piece-manga-api/organizations/donquixote-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "drake-pirates",
@@ -49691,6 +49865,8 @@
       "Residency": null,
       "TotalBounty": 222000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Drake Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Liberal Hind"
       ],
@@ -49709,7 +49885,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779295/one-piece-manga-api/organizations/drake-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "endurance-curry-pirates",
@@ -49725,6 +49903,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Endurance Curry Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49735,7 +49915,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779295/one-piece-manga-api/organizations/endurance-curry-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "eraser-pirates",
@@ -49751,10 +49933,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Eraser Pirates Ship.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779295/one-piece-manga-api/organizations/eraser-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "fake-straw-hat-crew",
@@ -49770,6 +49956,8 @@
       "Residency": null,
       "TotalBounty": 26000000,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Fake Straw Hat Crew's Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49806,7 +49994,9 @@
           "Current": false,
           "Note": "former, temporary"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779296/one-piece-manga-api/organizations/fake-straw-hat-crew.webp",
+      "OtherImages": []
     },
     {
       "id": "fallen-monk-pirates",
@@ -49822,6 +50012,8 @@
       "Residency": null,
       "TotalBounty": 108000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Fallen Monk Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Hanjomaru"
       ],
@@ -49840,7 +50032,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779296/one-piece-manga-api/organizations/fallen-monk-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "fanged-toad-pirates",
@@ -49856,6 +50050,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Fanged Toad Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -49866,7 +50062,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779296/one-piece-manga-api/organizations/fanged-toad-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "figarland-family",
@@ -49882,10 +50080,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Figarland Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779296/one-piece-manga-api/organizations/figarland-family.webp",
+      "OtherImages": []
     },
     {
       "id": "fire-tank-pirates",
@@ -49901,6 +50103,8 @@
       "Residency": null,
       "TotalBounty": 535000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Fire Tank Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Nostra Castello (Destroyed) †",
         "Tarte 25 (Former) ‡",
@@ -49931,7 +50135,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779296/one-piece-manga-api/organizations/fire-tank-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "first-twenty",
@@ -49947,6 +50153,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "First Twenty Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -49962,7 +50170,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779297/one-piece-manga-api/organizations/first-twenty.webp",
+      "OtherImages": []
     },
     {
       "id": "fischer-s-pirates",
@@ -49978,6 +50188,8 @@
       "Residency": null,
       "TotalBounty": 1054790001,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Fischer's Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Thousand Gorry"
       ],
@@ -49996,7 +50208,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779297/one-piece-manga-api/organizations/fischer-s-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "five-elders",
@@ -50012,6 +50226,13 @@
       "Residency": "Mary Geoise (Pangaea Castle)",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Current Five elders.png",
+      "OtherImageFiles": [
+        {
+          "Caption": "Previous",
+          "File": "Five Elders Infobox.png"
+        }
+      ],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -50021,7 +50242,14 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779297/one-piece-manga-api/organizations/five-elders.webp",
+      "OtherImages": [
+        {
+          "Caption": "Previous",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779298/one-piece-manga-api/organizations/five-elders-previous.webp"
+        }
+      ]
     },
     {
       "id": "five-families-of-the-west",
@@ -50037,6 +50265,8 @@
       "Residency": "West Blue",
       "TotalBounty": 300000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Five Families of the West Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -50046,7 +50276,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779297/one-piece-manga-api/organizations/five-families-of-the-west.webp",
+      "OtherImages": []
     },
     {
       "id": "flying-pirates",
@@ -50062,6 +50294,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Flying Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Flying Dutchman"
       ],
@@ -50080,7 +50314,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779298/one-piece-manga-api/organizations/flying-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "four-emperors",
@@ -50096,6 +50332,8 @@
       "Residency": null,
       "TotalBounty": 14233900000,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Four Emperors Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -50141,7 +50379,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779298/one-piece-manga-api/organizations/four-emperors.webp",
+      "OtherImages": []
     },
     {
       "id": "foxy-pirates",
@@ -50157,6 +50397,13 @@
       "Residency": null,
       "TotalBounty": 24000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Foxy Pirates' Current Jolly Roger.png",
+      "OtherImageFiles": [
+        {
+          "Caption": "Former Jolly Roger",
+          "File": "Foxy Pirates' Former Jolly Roger.png"
+        }
+      ],
       "Ships": [
         "Sexy Foxy (formerly)"
       ],
@@ -50180,6 +50427,13 @@
           "Current": false,
           "Note": "former, temporary"
         }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779298/one-piece-manga-api/organizations/foxy-pirates.webp",
+      "OtherImages": [
+        {
+          "Caption": "Former Jolly Roger",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779299/one-piece-manga-api/organizations/foxy-pirates-former-jolly-roger.webp"
+        }
       ]
     },
     {
@@ -50196,6 +50450,8 @@
       "Residency": "Franky House",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Franky Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50218,7 +50474,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779298/one-piece-manga-api/organizations/franky-family.webp",
+      "OtherImages": []
     },
     {
       "id": "freedom-fighters",
@@ -50234,6 +50492,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Freedom Fighters Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
@@ -50258,7 +50518,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779298/one-piece-manga-api/organizations/freedom-fighters.webp",
+      "OtherImages": []
     },
     {
       "id": "fugetsu-family",
@@ -50274,6 +50536,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Fugetsu Omusubi Anime Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -50288,7 +50552,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779299/one-piece-manga-api/organizations/fugetsu-family.webp",
+      "OtherImages": []
     },
     {
       "id": "galleila",
@@ -50304,6 +50570,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Galleila Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50325,7 +50593,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779299/one-piece-manga-api/organizations/galleila.webp",
+      "OtherImages": []
     },
     {
       "id": "galley-la-company",
@@ -50341,6 +50611,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Galley-La Company Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50373,7 +50645,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779299/one-piece-manga-api/organizations/galley-la-company.webp",
+      "OtherImages": []
     },
     {
       "id": "gally-pirates",
@@ -50389,6 +50663,8 @@
       "Residency": null,
       "TotalBounty": 5000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Gally Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50405,7 +50681,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779300/one-piece-manga-api/organizations/gally-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "gecko-pirates",
@@ -50421,6 +50699,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Gecko Pirates Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50437,7 +50717,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779300/one-piece-manga-api/organizations/gecko-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "germ-pirates",
@@ -50453,6 +50735,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Germ Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50463,7 +50747,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779300/one-piece-manga-api/organizations/germ-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "germa-66",
@@ -50479,6 +50765,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Germa 66 Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50495,7 +50783,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779300/one-piece-manga-api/organizations/germa-66.webp",
+      "OtherImages": []
     },
     {
       "id": "giant-squad",
@@ -50511,6 +50801,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Giant Squad Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -50520,7 +50812,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779300/one-piece-manga-api/organizations/giant-squad.webp",
+      "OtherImages": []
     },
     {
       "id": "giant-warrior-pirates",
@@ -50536,6 +50830,8 @@
       "Residency": null,
       "TotalBounty": 3600000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Giant Warrior Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Great Magni (original crew, former)",
         "Great Eirik (Destroyed) †"
@@ -50566,7 +50862,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779301/one-piece-manga-api/organizations/giant-warrior-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "girls-ship",
@@ -50582,10 +50880,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Girls Ship Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779301/one-piece-manga-api/organizations/girls-ship.webp",
+      "OtherImages": []
     },
     {
       "id": "god-guardians",
@@ -50601,6 +50903,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "God Guardians Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50622,7 +50926,9 @@
           "Current": false
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779301/one-piece-manga-api/organizations/god-guardians.webp",
+      "OtherImages": []
     },
     {
       "id": "god-s-army",
@@ -50638,6 +50944,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "God's Army Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50654,7 +50962,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779301/one-piece-manga-api/organizations/god-s-army.webp",
+      "OtherImages": []
     },
     {
       "id": "god-s-guards",
@@ -50670,6 +50980,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "God's Guards.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -50679,7 +50991,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779302/one-piece-manga-api/organizations/god-s-guards.webp",
+      "OtherImages": []
     },
     {
       "id": "golden-lion-pirates",
@@ -50695,6 +51009,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Golden Lion Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Island Ship"
       ],
@@ -50713,7 +51029,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779302/one-piece-manga-api/organizations/golden-lion-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "gorgon-sisters",
@@ -50729,6 +51047,8 @@
       "Residency": "Amazon Lily",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Gorgon Sisters Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50745,7 +51065,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779302/one-piece-manga-api/organizations/gorgon-sisters.webp",
+      "OtherImages": []
     },
     {
       "id": "guardians",
@@ -50761,6 +51083,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Guardians Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50783,7 +51107,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779302/one-piece-manga-api/organizations/guardians.webp",
+      "OtherImages": []
     },
     {
       "id": "guilty-jury",
@@ -50799,6 +51125,8 @@
       "Residency": "Enies Lobby",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Guilty Jury Portrait.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50815,7 +51143,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779302/one-piece-manga-api/organizations/guilty-jury.webp",
+      "OtherImages": []
     },
     {
       "id": "gyro-pirates",
@@ -50831,6 +51161,8 @@
       "Residency": null,
       "TotalBounty": 73000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Gyro Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50841,7 +51173,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779303/one-piece-manga-api/organizations/gyro-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "hailey-pirates",
@@ -50857,6 +51191,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -50883,6 +51219,8 @@
       "Residency": null,
       "TotalBounty": 752000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Happo Navy Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Happosai"
       ],
@@ -50911,7 +51249,9 @@
           "Current": false,
           "Note": "retired"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779303/one-piece-manga-api/organizations/happo-navy.webp",
+      "OtherImages": []
     },
     {
       "id": "hawkins-pirates",
@@ -50927,6 +51267,8 @@
       "Residency": null,
       "TotalBounty": 320000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Hawkins Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Grudge Dolph"
       ],
@@ -50945,7 +51287,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779303/one-piece-manga-api/organizations/hawkins-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "heart-pirates",
@@ -50961,6 +51305,8 @@
       "Residency": null,
       "TotalBounty": 3000001500,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Heart Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Polar Tang (Destroyed) †"
       ],
@@ -50984,7 +51330,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779303/one-piece-manga-api/organizations/heart-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "hokahoka-pirates",
@@ -51000,6 +51348,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
@@ -51019,6 +51369,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Hound Pets Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51035,7 +51387,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779304/one-piece-manga-api/organizations/hound-pets.webp",
+      "OtherImages": []
     },
     {
       "id": "hyougoro-family",
@@ -51051,6 +51405,8 @@
       "Residency": "Wano Country",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Hyougoro Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51061,7 +51417,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779304/one-piece-manga-api/organizations/hyougoro-family.webp",
+      "OtherImages": []
     },
     {
       "id": "ideo-pirates",
@@ -51077,6 +51435,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Ideo Pirates Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51087,7 +51447,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779304/one-piece-manga-api/organizations/ideo-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "international-philanthropy-federation",
@@ -51103,10 +51465,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "International Philanthropy Federation Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779304/one-piece-manga-api/organizations/international-philanthropy-federation.webp",
+      "OtherImages": []
     },
     {
       "id": "inuarashi-musketeer-squad",
@@ -51122,6 +51488,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Inuarashi Musketeer Squad Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51144,7 +51512,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779305/one-piece-manga-api/organizations/inuarashi-musketeer-squad.webp",
+      "OtherImages": []
     },
     {
       "id": "isshi-100",
@@ -51160,6 +51530,13 @@
       "Residency": "Sakura Kingdom",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Isshi-100 Manga Infobox.png",
+      "OtherImageFiles": [
+        {
+          "Caption": "Isshi 20",
+          "File": "Isshi 20.png"
+        }
+      ],
       "Ships": [],
       "Leaders": [
         {
@@ -51186,7 +51563,14 @@
           "Current": false
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779305/one-piece-manga-api/organizations/isshi-100.webp",
+      "OtherImages": [
+        {
+          "Caption": "Isshi 20",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779305/one-piece-manga-api/organizations/isshi-100-isshi-20.webp"
+        }
+      ]
     },
     {
       "id": "jailer-beasts",
@@ -51202,6 +51586,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Jailer Beasts Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51212,7 +51598,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779305/one-piece-manga-api/organizations/jailer-beasts.webp",
+      "OtherImages": []
     },
     {
       "id": "kairiki-destroyers",
@@ -51228,6 +51616,8 @@
       "Residency": "Water 7",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Kairiki Destroyers Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -51237,7 +51627,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779305/one-piece-manga-api/organizations/kairiki-destroyers.webp",
+      "OtherImages": []
     },
     {
       "id": "kalik-pirates",
@@ -51253,6 +51645,8 @@
       "Residency": null,
       "TotalBounty": 50000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51285,6 +51679,8 @@
       "Residency": null,
       "TotalBounty": 3200000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Kid Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Victoria Punk (Destroyed) †"
       ],
@@ -51308,7 +51704,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779305/one-piece-manga-api/organizations/kid-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "kitetsu",
@@ -51324,6 +51722,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Kitetsu Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -51333,7 +51733,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779306/one-piece-manga-api/organizations/kitetsu.webp",
+      "OtherImages": []
     },
     {
       "id": "knights-of-god",
@@ -51349,6 +51751,8 @@
       "Residency": "Mary Geoise (Shangara)",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Knights of God Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51386,7 +51790,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779306/one-piece-manga-api/organizations/knights-of-god.webp",
+      "OtherImages": []
     },
     {
       "id": "kouzuki-family",
@@ -51402,6 +51808,8 @@
       "Residency": "Wano Country",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Kouzuki Family Portrait.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51458,7 +51866,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779306/one-piece-manga-api/organizations/kouzuki-family.webp",
+      "OtherImages": []
     },
     {
       "id": "krieg-pirates",
@@ -51474,6 +51884,8 @@
       "Residency": null,
       "TotalBounty": 29000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Krieg Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Dreadnaught Sabre"
       ],
@@ -51497,7 +51909,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779306/one-piece-manga-api/organizations/krieg-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "kuja-pirates",
@@ -51513,6 +51927,8 @@
       "Residency": null,
       "TotalBounty": 1739000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Kuja Pirates Portrait.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Perfume Yuda"
       ],
@@ -51559,7 +51975,9 @@
           "Current": true,
           "Note": "Gorgon Sisters"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779307/one-piece-manga-api/organizations/kuja-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "kurokoma-family",
@@ -51575,6 +51993,8 @@
       "Residency": "Wano Country",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51601,6 +52021,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Kurozumi Family Portrait.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51638,7 +52060,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779307/one-piece-manga-api/organizations/kurozumi-family.webp",
+      "OtherImages": []
     },
     {
       "id": "kyoshiro-family",
@@ -51654,6 +52078,8 @@
       "Residency": "Wano Country",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Kyoshiro Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51685,7 +52111,9 @@
           "Current": false
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779307/one-piece-manga-api/organizations/kyoshiro-family.webp",
+      "OtherImages": []
     },
     {
       "id": "little-pirates",
@@ -51701,6 +52129,8 @@
       "Residency": null,
       "TotalBounty": 550000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Little Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Little Gerais"
       ],
@@ -51719,7 +52149,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779307/one-piece-manga-api/organizations/little-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "macro-pirates",
@@ -51735,6 +52167,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Macro Pirates Portrait.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -51745,7 +52179,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779308/one-piece-manga-api/organizations/macro-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "mads",
@@ -51761,6 +52197,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "MADS Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [
         "MADS Research Ship"
       ],
@@ -51794,7 +52232,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779308/one-piece-manga-api/organizations/mads.webp",
+      "OtherImages": []
     },
     {
       "id": "maelstrom-spider-pirates",
@@ -51810,6 +52250,8 @@
       "Residency": null,
       "TotalBounty": 210000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Maelstrom Spider Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Real Spider"
       ],
@@ -51828,7 +52270,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779308/one-piece-manga-api/organizations/maelstrom-spider-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "makiguso-pirates",
@@ -51844,6 +52288,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Makiguso Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Goin' on the Merry"
       ],
@@ -51856,7 +52302,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779308/one-piece-manga-api/organizations/makiguso-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "manmayer-family",
@@ -51872,10 +52320,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Manmayer Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779308/one-piece-manga-api/organizations/manmayer-family.webp",
+      "OtherImages": []
     },
     {
       "id": "marine-headquarters",
@@ -51891,10 +52343,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Marine Headquarters Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779309/one-piece-manga-api/organizations/marine-headquarters.webp",
+      "OtherImages": []
     },
     {
       "id": "marines",
@@ -51910,6 +52366,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Marines Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52274,7 +52732,9 @@
           "Current": false,
           "Note": "SSG; former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779309/one-piece-manga-api/organizations/marines.webp",
+      "OtherImages": []
     },
     {
       "id": "masira-pirates",
@@ -52290,6 +52750,8 @@
       "Residency": null,
       "TotalBounty": 23000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Masira Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Victory Hunter"
       ],
@@ -52302,7 +52764,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779309/one-piece-manga-api/organizations/masira-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "mimawarigumi",
@@ -52318,6 +52782,8 @@
       "Residency": "Wano Country",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Mimawarigumi Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52339,7 +52805,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779309/one-piece-manga-api/organizations/mimawarigumi.webp",
+      "OtherImages": []
     },
     {
       "id": "monkey-family",
@@ -52355,10 +52823,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Monkey Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779310/one-piece-manga-api/organizations/monkey-family.webp",
+      "OtherImages": []
     },
     {
       "id": "mont-blanc-family",
@@ -52374,6 +52846,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Mont Blanc Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -52389,7 +52863,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779310/one-piece-manga-api/organizations/mont-blanc-family.webp",
+      "OtherImages": []
     },
     {
       "id": "moulon-family",
@@ -52405,6 +52881,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Moulon Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52415,7 +52893,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779310/one-piece-manga-api/organizations/moulon-family.webp",
+      "OtherImages": []
     },
     {
       "id": "mt-atama-thieves",
@@ -52431,6 +52911,8 @@
       "Residency": "Wano Country",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Mt. Atama Thieves Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52441,7 +52923,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779310/one-piece-manga-api/organizations/mt-atama-thieves.webp",
+      "OtherImages": []
     },
     {
       "id": "nagels-pirates",
@@ -52457,6 +52941,8 @@
       "Residency": null,
       "TotalBounty": 62000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52494,6 +52980,8 @@
       "Residency": "Nazawaka City",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
@@ -52513,6 +53001,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "NEO MADS Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
@@ -52522,7 +53012,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779311/one-piece-manga-api/organizations/neo-mads.webp",
+      "OtherImages": []
     },
     {
       "id": "neptune-family",
@@ -52538,6 +53030,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Neptune Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52548,7 +53042,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779311/one-piece-manga-api/organizations/neptune-family.webp",
+      "OtherImages": []
     },
     {
       "id": "nerona-family",
@@ -52564,10 +53060,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Nerona Imu Manga Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779311/one-piece-manga-api/organizations/nerona-family.webp",
+      "OtherImages": []
     },
     {
       "id": "new-fish-man-pirates",
@@ -52583,6 +53083,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "New Fish-Man Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52593,7 +53095,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779311/one-piece-manga-api/organizations/new-fish-man-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "new-giant-warrior-pirates",
@@ -52609,6 +53113,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "New Giant Warrior Pirates Portrait.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Naglfar"
       ],
@@ -52621,7 +53127,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779311/one-piece-manga-api/organizations/new-giant-warrior-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "night-butterfly-pirates",
@@ -52637,6 +53145,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52663,6 +53173,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
@@ -52682,6 +53194,8 @@
       "Residency": "Wano Country",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Nine Red Scabbards Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52719,7 +53233,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779312/one-piece-manga-api/organizations/nine-red-scabbards.webp",
+      "OtherImages": []
     },
     {
       "id": "ninja-pirate-mink-samurai-alliance",
@@ -52735,6 +53251,8 @@
       "Residency": null,
       "TotalBounty": 6647000600,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Ninja-Pirate-Mink-Samurai Alliance Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52895,7 +53413,9 @@
           "Current": false,
           "Note": "disbanded"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779312/one-piece-manga-api/organizations/ninja-pirate-mink-samurai-alliance.webp",
+      "OtherImages": []
     },
     {
       "id": "nox-pirates",
@@ -52911,6 +53431,8 @@
       "Residency": null,
       "TotalBounty": 382000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Nox Pirates Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -52927,7 +53449,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779312/one-piece-manga-api/organizations/nox-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "numbers",
@@ -52943,6 +53467,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Numbers Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -52952,7 +53478,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779312/one-piece-manga-api/organizations/numbers.webp",
+      "OtherImages": []
     },
     {
       "id": "on-air-pirates",
@@ -52968,6 +53496,8 @@
       "Residency": null,
       "TotalBounty": 350000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "On Air Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Stay Tune"
       ],
@@ -52986,7 +53516,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779313/one-piece-manga-api/organizations/on-air-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "orochi-oniwabanshu",
@@ -53002,6 +53534,8 @@
       "Residency": "Wano Country",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Orochi Oniwabanshu Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53028,7 +53562,9 @@
           "Current": false
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779313/one-piece-manga-api/organizations/orochi-oniwabanshu.webp",
+      "OtherImages": []
     },
     {
       "id": "otearai-pirates",
@@ -53044,6 +53580,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Otearai Pirates Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53054,7 +53592,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779313/one-piece-manga-api/organizations/otearai-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "peachbeard-pirates",
@@ -53070,6 +53610,8 @@
       "Residency": null,
       "TotalBounty": 52000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Peachbeard Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53086,7 +53628,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779314/one-piece-manga-api/organizations/peachbeard-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "polo-pirates",
@@ -53102,6 +53646,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53128,10 +53674,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Prison Escape Team Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779314/one-piece-manga-api/organizations/prison-escape-team.webp",
+      "OtherImages": []
     },
     {
       "id": "puddle-pirates",
@@ -53147,6 +53697,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53173,6 +53725,8 @@
       "Residency": null,
       "TotalBounty": 4142900000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Red Hair Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Red Force"
       ],
@@ -53216,7 +53770,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779314/one-piece-manga-api/organizations/red-hair-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "revolutionary-army",
@@ -53232,6 +53788,8 @@
       "Residency": "Kamabakka Kingdom; Baltigo (former)",
       "TotalBounty": 2564000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Revolutionary Army Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53303,7 +53861,9 @@
           "Current": false,
           "Note": "former, temporarily"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779314/one-piece-manga-api/organizations/revolutionary-army.webp",
+      "OtherImages": []
     },
     {
       "id": "riku-family",
@@ -53319,6 +53879,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Riku Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53340,7 +53902,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779314/one-piece-manga-api/organizations/riku-family.webp",
+      "OtherImages": []
     },
     {
       "id": "rimoshifu-family",
@@ -53356,10 +53920,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Rimoshifu Killingham Manga Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779315/one-piece-manga-api/organizations/rimoshifu-family.webp",
+      "OtherImages": []
     },
     {
       "id": "rocks-pirates",
@@ -53375,6 +53943,8 @@
       "Residency": null,
       "TotalBounty": 570000000,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Rocks Pirates Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Rocks' Fury"
       ],
@@ -53433,7 +54003,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779315/one-piece-manga-api/organizations/rocks-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "roger-pirates",
@@ -53449,6 +54021,8 @@
       "Residency": null,
       "TotalBounty": 5564800000,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Roger Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Oro Jackson"
       ],
@@ -53492,7 +54066,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779315/one-piece-manga-api/organizations/roger-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "rolling-pirates",
@@ -53508,6 +54084,8 @@
       "Residency": null,
       "TotalBounty": 24000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Rolling Pirates Post Timeskip.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Unknown ship, The Rumbar Pirates' second ship"
       ],
@@ -53526,7 +54104,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779315/one-piece-manga-api/organizations/rolling-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "roshio-pirates",
@@ -53542,6 +54122,8 @@
       "Residency": null,
       "TotalBounty": 42000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Roshio Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "N/A"
       ],
@@ -53560,7 +54142,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779315/one-piece-manga-api/organizations/roshio-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "rosward-family",
@@ -53576,10 +54160,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Rosward Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779316/one-piece-manga-api/organizations/rosward-family.webp",
+      "OtherImages": []
     },
     {
       "id": "rosy-life-riders",
@@ -53595,6 +54183,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Rosy Life Riders Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53611,7 +54201,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779316/one-piece-manga-api/organizations/rosy-life-riders.webp",
+      "OtherImages": []
     },
     {
       "id": "royal-guard",
@@ -53627,6 +54219,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Royal Guard Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53649,7 +54243,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779316/one-piece-manga-api/organizations/royal-guard.webp",
+      "OtherImages": []
     },
     {
       "id": "rumbar-pirates",
@@ -53665,6 +54261,8 @@
       "Residency": null,
       "TotalBounty": 33000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Rumbar Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Two unknown ships"
       ],
@@ -53694,7 +54292,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779316/one-piece-manga-api/organizations/rumbar-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "sand-sand-clan",
@@ -53710,10 +54310,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Vivi Nominated.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779317/one-piece-manga-api/organizations/sand-sand-clan.webp",
+      "OtherImages": []
     },
     {
       "id": "saruyama-alliance",
@@ -53729,6 +54333,8 @@
       "Residency": null,
       "TotalBounty": 84000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Saruyama Alliance's Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Victory Hunter",
         "Utan Sonar",
@@ -53759,7 +54365,9 @@
           "Current": true,
           "Note": "Shoujou Pirates"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779317/one-piece-manga-api/organizations/saruyama-alliance.webp",
+      "OtherImages": []
     },
     {
       "id": "satchels-family",
@@ -53775,10 +54383,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Satchels Maffey Manga Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779317/one-piece-manga-api/organizations/satchels-family.webp",
+      "OtherImages": []
     },
     {
       "id": "seven-warlords-of-the-sea",
@@ -53794,6 +54406,8 @@
       "Residency": null,
       "TotalBounty": 871000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Seven Warlords of the Sea Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -53859,7 +54473,9 @@
           "Current": false,
           "Note": "revoked"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779317/one-piece-manga-api/organizations/seven-warlords-of-the-sea.webp",
+      "OtherImages": []
     },
     {
       "id": "shepherd-family",
@@ -53875,10 +54491,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Shepherd Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779317/one-piece-manga-api/organizations/shepherd-family.webp",
+      "OtherImages": []
     },
     {
       "id": "shimotsuki-family",
@@ -53894,6 +54514,8 @@
       "Residency": "Wano Country; Shimotsuki Village",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Shimotsuki Family Portrait.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -53914,7 +54536,9 @@
           "Current": true,
           "Note": "descended"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779318/one-piece-manga-api/organizations/shimotsuki-family.webp",
+      "OtherImages": []
     },
     {
       "id": "shoujou-pirates",
@@ -53930,6 +54554,8 @@
       "Residency": null,
       "TotalBounty": 36000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Shoujou Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Utan Sonar"
       ],
@@ -53942,7 +54568,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779318/one-piece-manga-api/organizations/shoujou-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "small-bird-delivery",
@@ -53958,10 +54586,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Small Bird Delivery.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779318/one-piece-manga-api/organizations/small-bird-delivery.webp",
+      "OtherImages": []
     },
     {
       "id": "social-club",
@@ -53977,6 +54609,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Social Club's Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -53987,7 +54621,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779318/one-piece-manga-api/organizations/social-club.webp",
+      "OtherImages": []
     },
     {
       "id": "space-pirates",
@@ -54003,6 +54639,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Space Pirates' Flag.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54013,7 +54651,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779318/one-piece-manga-api/organizations/space-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "spade-pirates",
@@ -54029,6 +54669,8 @@
       "Residency": null,
       "TotalBounty": 100000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Spade Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Piece of Spadille"
       ],
@@ -54047,7 +54689,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779319/one-piece-manga-api/organizations/spade-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "ssg",
@@ -54063,6 +54707,8 @@
       "Residency": "Egghead",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "SSG Manga Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54079,7 +54725,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779319/one-piece-manga-api/organizations/ssg.webp",
+      "OtherImages": []
     },
     {
       "id": "straw-hat-grand-fleet",
@@ -54095,6 +54743,13 @@
       "Residency": null,
       "TotalBounty": 10380001000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "The Stories of the Self-Proclaimed Straw Hat Grand Fleet.png",
+      "OtherImageFiles": [
+        {
+          "Caption": "Crews 4-7",
+          "File": "Straw Hat Grand Fleet Second Half.png"
+        }
+      ],
       "Ships": [],
       "Leaders": [
         {
@@ -54211,6 +54866,13 @@
           "Current": true,
           "Note": null
         }
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779319/one-piece-manga-api/organizations/straw-hat-grand-fleet.webp",
+      "OtherImages": [
+        {
+          "Caption": "Crews 4-7",
+          "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779320/one-piece-manga-api/organizations/straw-hat-grand-fleet-crews-4-7.webp"
+        }
       ]
     },
     {
@@ -54227,6 +54889,8 @@
       "Residency": null,
       "TotalBounty": 8816001000,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Straw Hat Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Going Merry (Destroyed) † (Ch.41-430 and Ep.17-312)",
         "Thousand Sunny (Ch.436-present and Ep.321-present)"
@@ -54291,7 +54955,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779319/one-piece-manga-api/organizations/straw-hat-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "sun-pirates",
@@ -54307,6 +54973,8 @@
       "Residency": null,
       "TotalBounty": 438000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Sun Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Snapper Head (Destroyed) †",
         "Stolen Marine Ship (Former) ‡"
@@ -54373,7 +55041,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779319/one-piece-manga-api/organizations/sun-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "super-spot-billed-duck-troops",
@@ -54389,6 +55059,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Super Spot-Billed Duck Troops Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54405,7 +55077,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779320/one-piece-manga-api/organizations/super-spot-billed-duck-troops.webp",
+      "OtherImages": []
     },
     {
       "id": "sword",
@@ -54421,6 +55095,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "SWORD Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54443,7 +55119,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779320/one-piece-manga-api/organizations/sword.webp",
+      "OtherImages": []
     },
     {
       "id": "takotopus-pirates",
@@ -54459,6 +55137,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Takotopus Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54469,7 +55149,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779320/one-piece-manga-api/organizations/takotopus-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "three-great-powers",
@@ -54485,10 +55167,14 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Three Great Powers Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779321/one-piece-manga-api/organizations/three-great-powers.webp",
+      "OtherImages": []
     },
     {
       "id": "thriller-bark-pirates",
@@ -54504,6 +55190,8 @@
       "Residency": null,
       "TotalBounty": 320000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Thriller Bark's Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Thriller Bark"
       ],
@@ -54547,7 +55235,9 @@
           "Current": false,
           "Note": "post mortem"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779321/one-piece-manga-api/organizations/thriller-bark-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "thriller-bark-victim-s-association",
@@ -54563,6 +55253,8 @@
       "Residency": "Thriller Bark (formerly)",
       "TotalBounty": 24000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Thriller Bark Victim's Association Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54585,7 +55277,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779321/one-piece-manga-api/organizations/thriller-bark-victim-s-association.webp",
+      "OtherImages": []
     },
     {
       "id": "tom-s-workers",
@@ -54601,6 +55295,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Tom's Workers Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54623,7 +55319,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779321/one-piece-manga-api/organizations/tom-s-workers.webp",
+      "OtherImages": []
     },
     {
       "id": "tontatta-pirates",
@@ -54639,6 +55337,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Tontatta Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Usoland"
       ],
@@ -54662,7 +55362,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779321/one-piece-manga-api/organizations/tontatta-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "tulip-pirates",
@@ -54678,6 +55380,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Tulip Pirates' Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54688,7 +55392,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779322/one-piece-manga-api/organizations/tulip-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "umit-shipping",
@@ -54704,6 +55410,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Umit Shipping Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54714,7 +55422,9 @@
         }
       ],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779322/one-piece-manga-api/organizations/umit-shipping.webp",
+      "OtherImages": []
     },
     {
       "id": "usopp-pirates",
@@ -54730,6 +55440,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Usopp Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54746,7 +55458,9 @@
           "Current": false,
           "Note": "disbanded"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779322/one-piece-manga-api/organizations/usopp-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "uzuki-family",
@@ -54762,6 +55476,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Uzuki Tempura Anime Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -54776,7 +55492,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779322/one-piece-manga-api/organizations/uzuki-family.webp",
+      "OtherImages": []
     },
     {
       "id": "vinsmoke-family",
@@ -54792,6 +55510,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Vinsmoke Family Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54819,7 +55539,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779323/one-piece-manga-api/organizations/vinsmoke-family.webp",
+      "OtherImages": []
     },
     {
       "id": "watchdog-unit-of-the-law",
@@ -54835,6 +55557,8 @@
       "Residency": "Enies Lobby",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Watchdog Unit of the Law Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54851,7 +55575,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779323/one-piece-manga-api/organizations/watchdog-unit-of-the-law.webp",
+      "OtherImages": []
     },
     {
       "id": "wci-31",
@@ -54867,6 +55593,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "WCI 31 Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [
@@ -54876,7 +55604,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779323/one-piece-manga-api/organizations/wci-31.webp",
+      "OtherImages": []
     },
     {
       "id": "whitebeard-pirates",
@@ -54892,6 +55622,8 @@
       "Residency": null,
       "TotalBounty": 7480000000,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Whitebeard Pirates' Jolly Roger.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Moby Dick (Destroyed) †"
       ],
@@ -54960,7 +55692,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779323/one-piece-manga-api/organizations/whitebeard-pirates.webp",
+      "OtherImages": []
     },
     {
       "id": "world-economy-news-paper",
@@ -54976,6 +55710,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "World Economy News Paper.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -54992,7 +55728,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779324/one-piece-manga-api/organizations/world-economy-news-paper.webp",
+      "OtherImages": []
     },
     {
       "id": "world-government",
@@ -55008,6 +55746,8 @@
       "Residency": "Mary Geoise (Capital)",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "World Government Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -55058,7 +55798,9 @@
           "Current": false,
           "Note": "former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779324/one-piece-manga-api/organizations/world-government.webp",
+      "OtherImages": []
     },
     {
       "id": "world-noble",
@@ -55074,6 +55816,8 @@
       "Residency": null,
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "World Noble Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -55111,7 +55855,9 @@
           "Current": false,
           "Note": "Figarland Family; former"
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779324/one-piece-manga-api/organizations/world-noble.webp",
+      "OtherImages": []
     },
     {
       "id": "worst-generation",
@@ -55127,10 +55873,14 @@
       "Residency": null,
       "TotalBounty": 15977000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Worst Generation Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [],
       "Affiliations": [],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779324/one-piece-manga-api/organizations/worst-generation.webp",
+      "OtherImages": []
     },
     {
       "id": "yakuza",
@@ -55146,6 +55896,8 @@
       "Residency": "Wano Country",
       "TotalBounty": null,
       "TotalBountyAtLeast": false,
+      "ImageFile": "Yakuza Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -55184,7 +55936,9 @@
           "Current": true
         }
       ],
-      "Members": []
+      "Members": [],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779325/one-piece-manga-api/organizations/yakuza.webp",
+      "OtherImages": []
     },
     {
       "id": "yes-pirates",
@@ -55200,6 +55954,8 @@
       "Residency": null,
       "TotalBounty": 3000000,
       "TotalBountyAtLeast": false,
+      "ImageFile": null,
+      "OtherImageFiles": [],
       "Ships": [],
       "Leaders": [
         {
@@ -55226,6 +55982,8 @@
       "Residency": null,
       "TotalBounty": 148000000,
       "TotalBountyAtLeast": true,
+      "ImageFile": "Yonta Maria Grand Fleet Infobox.png",
+      "OtherImageFiles": [],
       "Ships": [
         "Yonta Maria"
       ],
@@ -55244,7 +56002,9 @@
           "Current": true,
           "Note": null
         }
-      ]
+      ],
+      "Image": "https://res.cloudinary.com/mxleeyyt/image/upload/v1796779324/one-piece-manga-api/organizations/yonta-maria-grand-fleet.webp",
+      "OtherImages": []
     }
   ]
 }

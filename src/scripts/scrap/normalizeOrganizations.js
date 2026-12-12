@@ -5,6 +5,7 @@ import {
     splitList,
     cleanName,
     characterSlug,
+    infoboxImages,
 } from "./normalizeCharacters.js";
 import { parseFruitEnglishName } from "./normalizeDevilFruits.js";
 
@@ -102,11 +103,31 @@ function uniqueByName(entries) {
     });
 }
 
+// The wiki uses this placeholder file for "no picture": it is not an image of the group
+const NO_PICTURE_FILE = /^nopicavailable(\.[a-z0-9]+)?$/i;
+
+// "Current Jolly Roger" is the main image; without a "current" caption the first one is.
+// The other images keep their caption (null when empty).
+export function parseOrganizationImages(images) {
+    const seen = new Set();
+    const real = (Array.isArray(images) ? images : []).filter((image) => {
+        if (!image?.file || NO_PICTURE_FILE.test(image.file) || seen.has(image.file)) return false;
+        seen.add(image.file);
+        return true;
+    });
+    const main = real.find((image) => image.caption && /\bcurrent\b/i.test(image.caption)) ?? real[0];
+    return {
+        ImageFile: main?.file ?? null,
+        OtherImageFiles: real.filter((image) => image !== main).map((image) => ({ Caption: image.caption || null, File: image.file })),
+    };
+}
+
 const firstBySource = (fields, source) => fields.find((field) => field.source === source)?.value;
 
 // Normalizes one wiki page; returns null for sub pages and pages without a manga chapter debut.
 // Leaders and Affiliations come with null ids and Members empty: normalizeOrganizations links them.
-export function normalizeOrganization(title, kind, labeledFields, { formerGroups = new Set() } = {}) {
+// `images` are the infobox images of the whole page (see infoboxImages), from all its infoboxes.
+export function normalizeOrganization(title, kind, labeledFields, { formerGroups = new Set(), images = [] } = {}) {
     if (!title || title.includes("/") || !Array.isArray(labeledFields)) return null;
     const debut = parseDebut(htmlToText(firstBySource(labeledFields, "first")));
     if (debut.chapter === null) return null;
@@ -148,6 +169,7 @@ export function normalizeOrganization(title, kind, labeledFields, { formerGroups
         Residency: oneLine(byField.residency),
         TotalBounty: bounty.Bounty,
         TotalBountyAtLeast: bounty.BountyAtLeast,
+        ...parseOrganizationImages(images),
         Ships: [...new Set(ships)],
         Leaders: uniqueByName(leaders),
         Affiliations: uniqueByName(parseList(byField.affiliations)).map((entry) => ({
@@ -157,6 +179,26 @@ export function normalizeOrganization(title, kind, labeledFields, { formerGroups
         })),
         Members: [],
     };
+}
+
+// Keeps the uploaded images of the previous run (Image, OtherImages) when the wiki file did not change.
+// OtherImages only store { Caption, Image }, so the file is checked against the stored OtherImageFiles.
+export function mergeOrganizationImages(newOrgs, storedOrgs = []) {
+    const stored = new Map((Array.isArray(storedOrgs) ? storedOrgs : []).map((org) => [org.id, org]));
+    return newOrgs.map((org) => {
+        const previous = stored.get(org.id);
+        if (!previous) return org;
+        const merged = { ...org };
+        if (previous.Image && org.ImageFile && previous.ImageFile === org.ImageFile) merged.Image = previous.Image;
+        const others = [];
+        for (const other of org.OtherImageFiles ?? []) {
+            const sameFile = (previous.OtherImageFiles ?? []).some((old) => old.Caption === other.Caption && old.File === other.File);
+            const uploaded = (previous.OtherImages ?? []).find((old) => old.Caption === other.Caption && old.Image);
+            if (sameFile && uploaded) others.push({ Caption: uploaded.Caption, Image: uploaded.Image });
+        }
+        if (others.length > 0) merged.OtherImages = others;
+        return merged;
+    });
 }
 
 // Distinct names written in the `Affiliations` of the characters (notes removed): what the wiki must resolve as redirects.
@@ -226,7 +268,10 @@ export function normalizeOrganizations(pagesByKind, characters = [], { formerGro
                 skipped.push(title);
                 continue;
             }
-            const organization = normalizeOrganization(title, kind, infoboxLabeledFields(page?.pageprops?.infoboxes), { formerGroups });
+            const organization = normalizeOrganization(title, kind, infoboxLabeledFields(page?.pageprops?.infoboxes), {
+                formerGroups,
+                images: infoboxImages(page?.pageprops?.infoboxes),
+            });
             if (!organization) {
                 skipped.push(title);
                 continue;

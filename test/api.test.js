@@ -125,6 +125,7 @@ const organizations = [
     organization("sun-pirates", "Sun Pirates", "crew", 25, { Status: "Disbanded", Members: [member("jinbe", false, "former")] }),
     organization("cross-guild", "Cross Guild", "organization", 1058, {
         EnglishName: "Cross Guild",
+        Image: "https://static.wikia.nocookie.net/onepiece/images/cross-guild.png", // not Cloudinary: delivered as is
         Members: [member("crocodile"), member("buggy"), member("alvida")],
         Leaders: [{ Name: "Buggy", CharacterId: "buggy", Role: "Leader", Current: true }],
     }),
@@ -132,6 +133,10 @@ const organizations = [
         JapaneseName: "麦わらの一味",
         TotalBounty: 8816001000,
         TotalBountyAtLeast: true,
+        Image: "https://res.cloudinary.com/demo/image/upload/v1/organizations/straw-hat-pirates.png",
+        ImageFile: "Straw Hat Pirates Jolly Roger.png", // scraper leftover: must not reach the API
+        OtherImageFiles: [{ Caption: "Former Jolly Roger", File: "Former.png" }],
+        OtherImages: [{ Caption: "Former Jolly Roger", Image: "https://res.cloudinary.com/demo/image/upload/v1/organizations/straw-hat-pirates-former-jolly-roger.png" }],
         Ships: ["Going Merry", "Thousand Sunny"],
         Leaders: [{ Name: "Monkey D. Luffy", CharacterId: "monkey-d-luffy", Role: "Captain", Current: true }],
         Affiliations: [{ Name: "Cross Guild", OrganizationId: "cross-guild", Current: false }],
@@ -646,6 +651,38 @@ test("GET /api/v1/organizations lists sorted by Name with the member counts and 
     assert.equal((await fetch(`${base}/api/v1/organizations?page=3`)).status, 404);
 });
 
+test("GET /api/v1/organizations delivers Image reduced with ImageOriginal, also for the other images", async () => {
+    const { organizations: list } = await (await fetch(`${base}/api/v1/organizations`)).json();
+    const byId = Object.fromEntries(list.map((o) => [o.id, o]));
+    const straw = byId["straw-hat-pirates"];
+    assert.equal(straw.Image, "https://res.cloudinary.com/demo/image/upload/c_limit,w_600,q_auto,f_auto/v1/organizations/straw-hat-pirates.png");
+    assert.equal(straw.ImageOriginal, "https://res.cloudinary.com/demo/image/upload/v1/organizations/straw-hat-pirates.png");
+    assert.deepEqual(straw.OtherImages, [{
+        Caption: "Former Jolly Roger",
+        Image: "https://res.cloudinary.com/demo/image/upload/c_limit,w_600,q_auto,f_auto/v1/organizations/straw-hat-pirates-former-jolly-roger.png",
+        ImageOriginal: "https://res.cloudinary.com/demo/image/upload/v1/organizations/straw-hat-pirates-former-jolly-roger.png",
+    }]);
+    assert.equal("ImageFile" in straw || "OtherImageFiles" in straw, false);
+    // no image: null, no ImageOriginal, empty OtherImages
+    assert.equal(byId["sun-pirates"].Image, null);
+    assert.equal("ImageOriginal" in byId["sun-pirates"], false);
+    assert.deepEqual(byId["sun-pirates"].OtherImages, []);
+    // an image that is not from Cloudinary is left alone
+    assert.equal(byId["cross-guild"].Image, "https://static.wikia.nocookie.net/onepiece/images/cross-guild.png");
+    assert.equal("ImageOriginal" in byId["cross-guild"], false);
+});
+
+test("GET /api/v1/organizations/:id delivers the reduced image and the original", async () => {
+    const json = await (await fetch(`${base}/api/v1/organizations/straw-hat-pirates`)).json();
+    assert.match(json.Image, /\/c_limit,w_600,q_auto,f_auto\/v1\/organizations\/straw-hat-pirates\.png$/);
+    assert.equal(json.ImageOriginal, "https://res.cloudinary.com/demo/image/upload/v1/organizations/straw-hat-pirates.png");
+    assert.equal(json.OtherImages[0].ImageOriginal, "https://res.cloudinary.com/demo/image/upload/v1/organizations/straw-hat-pirates-former-jolly-roger.png");
+    const none = await (await fetch(`${base}/api/v1/organizations/sun-pirates`)).json();
+    assert.equal(none.Image, null);
+    assert.equal("ImageOriginal" in none, false);
+    assert.deepEqual(none.OtherImages, []);
+});
+
 test("GET /api/v1/organizations filters by kind, name, status and combines them", async () => {
     assert.deepEqual(await orgIds("kind=crew"), ["straw-hat-pirates", "sun-pirates"]);
     assert.deepEqual(await orgIds("kind=ORGANIZATION"), ["baroque-works", "cross-guild"]);
@@ -922,4 +959,144 @@ test("GET /health is 503 when the check takes longer than the (injected) time li
     } finally {
         console.error = original;
     }
+});
+
+// ---- GET /api/v1/search ----
+const search = async (query) => {
+    const res = await fetch(`${base}/api/v1/search?${query}`);
+    return { status: res.status, json: await res.json() };
+};
+
+test("GET /api/v1/search finds in several types at once, grouped, with url and the field that matched", async () => {
+    const { status, json } = await search("q=pirate");
+    assert.equal(status, 200);
+    assert.equal(json.query, "pirate");
+    assert.equal(json.fuzzy, false);
+    assert.deepEqual(Object.keys(json.results), ["characters", "devilFruits", "organizations", "arcs", "chapters", "volumes"]);
+    assert.deepEqual(json.results.characters.items, [{ type: "characters", id: "roronoa-zoro", Name: "Roronoa Zoro", match: "Epithet", url: "/api/v1/characters/roronoa-zoro" }]);
+    assert.equal(json.results.organizations.total, 2);
+    assert.deepEqual(json.results.organizations.items.map((o) => o.id), ["sun-pirates", "straw-hat-pirates"]); // shorter name first
+    assert.equal(json.results.organizations.items[0].url, "/api/v1/organizations/sun-pirates");
+    assert.deepEqual(json.results.devilFruits, { total: 0, items: [] });
+});
+
+test("GET /api/v1/search ?types filters the types searched (repeated ones ignored) and ?limit cuts each list keeping the total", async () => {
+    const only = await search("q=arc&types=arcs,volumes,arcs");
+    assert.deepEqual(Object.keys(only.json.results), ["arcs", "volumes"]);
+
+    const limited = await search("q=arc&types=arcs&limit=2");
+    assert.equal(limited.json.results.arcs.total, 3);
+    assert.deepEqual(limited.json.results.arcs.items.map((a) => a.id), ["first", "third"]); // same rank and length: alphabetical
+    assert.equal(limited.json.results.arcs.items[0].Name, "First Arc");
+    assert.equal(limited.json.results.arcs.items[0].match, "Arc");
+});
+
+test("GET /api/v1/search matches aliases, accents, punctuation, volumes and chapters", async () => {
+    const alias = (await search("q=sogeking&types=characters")).json.results.characters.items;
+    assert.deepEqual(alias.map((c) => [c.id, c.match]), [["usopp", "Alias"]]);
+
+    const punctuation = (await search("q=monkey%20d%20luffy&types=characters")).json.results.characters.items;
+    assert.equal(punctuation[0].id, "monkey-d-luffy");
+    const accents = (await search("q=L%C5%ABffy&types=characters")).json.results.characters.items;
+    assert.equal(accents[0].id, "monkey-d-luffy");
+
+    const volume = (await search("q=us%203&types=volumes")).json.results.volumes.items;
+    assert.deepEqual(volume, [{ type: "volumes", id: 3, Name: "US 3", match: "US.Title", url: "/api/v1/volumes/3" }]);
+    const chapter = (await search("q=chapter%2025&types=chapters")).json.results.chapters.items;
+    assert.equal(chapter[0].url, "/api/v1/chapters/id-25");
+});
+
+test("GET /api/v1/search delivers the reduced Image of fruits and organizations, and omits it when there is none", async () => {
+    const fruits = (await search("q=no%20mi&types=devil-fruits&limit=20")).json.results.devilFruits.items;
+    const gomu = fruits.find((f) => f.id === "gomu-gomu-no-mi");
+    assert.equal(gomu.Image, "https://res.cloudinary.com/demo/image/upload/c_limit,w_600,q_auto,f_auto/v1/devil-fruits/gomu-gomu-no-mi.png");
+    assert.equal("Image" in fruits.find((f) => f.id === "mera-mera-no-mi"), false);
+    const orgs = (await search("q=cross&types=organizations")).json.results.organizations.items;
+    assert.equal(orgs[0].Image, "https://static.wikia.nocookie.net/onepiece/images/cross-guild.png");
+    assert.equal("Image" in (await search("q=lufy&types=characters")).json.results.characters.items[0], false);
+});
+
+test("GET /api/v1/search tolerates typos only when nothing matches, and says so with fuzzy: true", async () => {
+    const typo = await search("q=lufy");
+    assert.equal(typo.json.fuzzy, true);
+    assert.equal(typo.json.results.characters.items[0].id, "monkey-d-luffy");
+
+    const exact = await search("q=zoro");
+    assert.equal(exact.json.fuzzy, false);
+    assert.deepEqual(exact.json.results.characters.items.map((c) => c.id), ["roronoa-zoro"]);
+});
+
+test("GET /api/v1/search without results is 200 with empty lists", async () => {
+    const { status, json } = await search("q=qqqqqqqq");
+    assert.equal(status, 200);
+    for (const list of Object.values(json.results)) assert.deepEqual(list, { total: 0, items: [] });
+});
+
+test("GET /api/v1/search validates q, types and limit (400)", async () => {
+    for (const query of ["", "q=a", "q=%3F%3F%21", "q=%20a%20", "q=luffy&types=ships", "q=luffy&types=", "q=luffy&limit=21", "q=luffy&limit=0", `q=${"a".repeat(101)}`]) {
+        const { status, json } = await search(query);
+        assert.equal(status, 400, query);
+        assert.equal(typeof json.error, "string");
+    }
+    assert.equal((await search("q=%3F%3F%21")).json.error, "q must contain at least 2 letters or numbers");
+});
+
+test("search service ranks exact > starts with > word > contains, accents included, and survives volumes without titles", async () => {
+    const { createSearchService } = await import("../src/services/search.service.js");
+    const none = { findAll: async () => [] };
+    const service = createSearchService({
+        charactersRepository: { findAll: async () => [
+            { id: "palace", Name: "Palace" },
+            { id: "portgas-d-ace", Name: "Portgas D. Ace" },
+            { id: "ace-of-spades", Name: "Ace of Spades" },
+            { id: "ace", Name: "Ace" },
+            { id: "oka", Name: "Oka", Epithet: "Ōka Shichibukai" },
+        ] },
+        devilFruitsRepository: none,
+        organizationsRepository: none,
+        arcsRepository: none,
+        chaptersRepository: none,
+        volumesRepository: { findAll: async () => [{ Volume: 1, Japan: null, US: null }, { Volume: 2, Japan: { Title: null }, US: { Title: null } }, { Volume: 3, Japan: { Title: "Romance Dawn" }, US: null }] },
+    });
+    const ace = await service.search({ q: "ace", types: ["characters"], limit: 5 });
+    assert.deepEqual(ace.results.characters.items.map((c) => c.id), ["ace", "ace-of-spades", "portgas-d-ace", "palace"]);
+
+    const accents = await service.search({ q: "oka shichibukai", types: ["characters"], limit: 5 });
+    assert.deepEqual(accents.results.characters.items.map((c) => [c.id, c.match]), [["oka", "Epithet"]]);
+
+    const volumes = await service.search({ q: "romance", types: ["volumes"], limit: 5 });
+    assert.deepEqual(volumes.results.volumes.items, [{ type: "volumes", id: 3, Name: "Romance Dawn", match: "Japan.Title", url: "/api/v1/volumes/3" }]);
+});
+
+test("search service breaks ties by the priority of the matched field before the length of Name", async () => {
+    const { createSearchService } = await import("../src/services/search.service.js");
+    const none = { findAll: async () => [] };
+    const build = (characters) => createSearchService({
+        charactersRepository: { findAll: async () => characters },
+        devilFruitsRepository: none,
+        organizationsRepository: none,
+        arcsRepository: none,
+        chaptersRepository: none,
+        volumesRepository: none,
+    });
+
+    // fuzzy: Sabo (alias Lucy) and Luffy are both at distance 1, but Luffy matches on its main field
+    const fuzzy = await build([
+        { id: "sabo", Name: "Sabo", Alias: ["Lucy"] },
+        { id: "monkey-d-luffy", Name: "Monkey D. Luffy" },
+    ]).search({ q: "lufy", types: ["characters"], limit: 5 });
+    assert.equal(fuzzy.fuzzy, true);
+    assert.deepEqual(fuzzy.results.characters.items.map((c) => [c.id, c.match]), [["monkey-d-luffy", "Name"], ["sabo", "Alias"]]);
+
+    // normal: an exact alias and an exact name tie on score, Name goes first even with a longer Name
+    const normal = await build([
+        { id: "kid", Name: "Kid", Alias: ["Captain"] },
+        { id: "captain", Name: "Captain" },
+    ]).search({ q: "captain", types: ["characters"], limit: 5 });
+    assert.equal(normal.fuzzy, false);
+    assert.deepEqual(normal.results.characters.items.map((c) => [c.id, c.match]), [["captain", "Name"], ["kid", "Alias"]]);
+
+    // same score in several fields: match is the one with the highest priority
+    const both = await build([{ id: "x", Name: "Zeta", Epithet: "Zeta" }]).search({ q: "zeta", types: ["characters"], limit: 5 });
+    assert.equal(both.results.characters.items[0].match, "Name");
 });

@@ -33,5 +33,7 @@ export const config = {
         folder: process.env.CLOUDINARY_FOLDER || "one-piece-manga-api/volumes",
         // Devil Fruit images (pnpm images:fruits)
         fruitsFolder: process.env.CLOUDINARY_FRUITS_FOLDER || "one-piece-manga-api/devil-fruits",
+        // Crew and organization images (pnpm images:organizations)
+        organizationsFolder: process.env.CLOUDINARY_ORGANIZATIONS_FOLDER || "one-piece-manga-api/organizations",
     },
 };

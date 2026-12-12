@@ -5,12 +5,14 @@ import { createArcsService } from "./services/arcs.service.js";
 import { createCharactersService } from "./services/characters.service.js";
 import { createDevilFruitsService } from "./services/devilFruits.service.js";
 import { createOrganizationsService } from "./services/organizations.service.js";
+import { createSearchService } from "./services/search.service.js";
 import { createChaptersController } from "./controllers/chapters.controller.js";
 import { createVolumesController } from "./controllers/volumes.controller.js";
 import { createArcsController } from "./controllers/arcs.controller.js";
 import { createCharactersController } from "./controllers/characters.controller.js";
 import { createDevilFruitsController } from "./controllers/devilFruits.controller.js";
 import { createOrganizationsController } from "./controllers/organizations.controller.js";
+import { createSearchController } from "./controllers/search.controller.js";
 import { createHealthController } from "./controllers/health.controller.js";
 import { createRouter } from "./routes/index.js";
 import { requireApiKey } from "./middlewares/auth.js";
@@ -33,8 +35,11 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     const charactersController = createCharactersController({ charactersService });
     const devilFruitsService = createDevilFruitsService({ devilFruitsRepository, imageWidth: coverWidth });
     const devilFruitsController = createDevilFruitsController({ devilFruitsService });
-    const organizationsService = createOrganizationsService({ organizationsRepository });
+    const organizationsService = createOrganizationsService({ organizationsRepository, imageWidth: coverWidth });
     const organizationsController = createOrganizationsController({ organizationsService, charactersService });
+
+    const searchService = createSearchService({ charactersRepository, devilFruitsRepository, organizationsRepository, arcsRepository, chaptersRepository, volumesRepository, imageWidth: coverWidth });
+    const searchController = createSearchController({ searchService });
 
     const healthController = createHealthController({ healthCheck, database: healthDatabase, timeoutMs: healthTimeoutMs });
 
@@ -53,6 +58,7 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
         charactersController,
         devilFruitsController,
         organizationsController,
+        searchController,
         healthController,
         requireApiKey: requireApiKey(apiKey),
         upload: createUpload({ maxBytes: uploadMaxBytes }),

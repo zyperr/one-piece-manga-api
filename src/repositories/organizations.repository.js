@@ -15,6 +15,8 @@ function toOrganization(organization) {
         Residency: organization.Residency ?? null,
         TotalBounty: organization.TotalBounty ?? null,
         TotalBountyAtLeast: Boolean(organization.TotalBountyAtLeast),
+        Image: organization.Image ?? null,
+        OtherImages: (organization.OtherImages ?? []).map((other) => ({ Caption: other.Caption ?? null, Image: other.Image })),
         Ships: organization.Ships ?? [],
         Leaders: (organization.Leaders ?? []).map((leader) => ({
             Name: leader.Name,

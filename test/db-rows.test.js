@@ -168,6 +168,8 @@ const warlords = {
     Residency: null,
     TotalBounty: 871000000,
     TotalBountyAtLeast: true,
+    Image: "https://res.cloudinary.com/demo/image/upload/v1/organizations/seven-warlords-of-the-sea.png",
+    OtherImages: [{ Caption: "Former Jolly Roger", Image: "https://res.cloudinary.com/demo/image/upload/v1/organizations/seven-warlords-of-the-sea-former-jolly-roger.png" }],
     Ships: ["Going Merry"],
     Leaders: [{ Name: "Crocodile", CharacterId: "crocodile", Role: "Leader", Current: false }],
     Affiliations: [{ Name: "World Government", OrganizationId: "world-government", Current: false }],
@@ -179,11 +181,11 @@ test("organizationToRow / rowToOrganization round-trips with jsonb as text and b
     assert.equal(row.total_bounty, 871000000);
     assert.equal(row.total_bounty_at_least, true);
     // pg would send a JS array as a Postgres array: jsonb needs the JSON text
-    for (const column of ["ships", "leaders", "affiliations"]) assert.equal(typeof row[column], "string", column);
+    for (const column of ["other_images", "ships", "leaders", "affiliations"]) assert.equal(typeof row[column], "string", column);
     assert.deepEqual(rowToOrganization(row), warlords);
 
     // pg returns bigint as string and jsonb already parsed
-    const fromPg = { ...row, total_bounty: "871000000", ships: JSON.parse(row.ships), leaders: JSON.parse(row.leaders), affiliations: JSON.parse(row.affiliations) };
+    const fromPg = { ...row, total_bounty: "871000000", other_images: JSON.parse(row.other_images), ships: JSON.parse(row.ships), leaders: JSON.parse(row.leaders), affiliations: JSON.parse(row.affiliations) };
     assert.deepEqual(rowToOrganization(fromPg), warlords);
 });
 
@@ -192,10 +194,15 @@ test("organizationToRow defaults a minimal organization and keeps only the known
     assert.equal(row.total_bounty, null);
     assert.equal(row.total_bounty_at_least, false);
     assert.equal(row.ships, "[]");
+    assert.equal(row.image, null);
+    assert.equal(row.other_images, "[]");
+    assert.equal("ImageFile" in row || "OtherImageFiles" in row || "image_file" in row, false);
     assert.equal(row.leaders, JSON.stringify([{ Name: "A", CharacterId: null, Role: null, Current: false }]));
     assert.equal(row.affiliations, JSON.stringify([{ Name: "B", OrganizationId: null, Current: false }]));
     const organization = rowToOrganization({ id: "x", name: "X", kind: "crew", debut_chapter: 1 });
     assert.deepEqual(organization.Ships, []);
+    assert.equal(organization.Image, null);
+    assert.deepEqual(organization.OtherImages, []);
     assert.deepEqual(organization.Leaders, []);
     assert.equal(organization.TotalBounty, null);
     assert.equal(organization.TotalBountyAtLeast, false);

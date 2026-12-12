@@ -34,11 +34,13 @@
     "scrap:fruits": "node src/scripts/scrap/scrapDevilFruits.js",
     "scrap:organizations": "node src/scripts/scrap/scrapOrganizations.js",
     "images:fruits": "node src/scripts/fruitImages.js",
+    "images:organizations": "node src/scripts/organizationImages.js",
     "db:migrate": "node src/db/migrate.js",
     "db:seed": "node src/db/seed.js"
   },
   "dependencies": {
     "cloudinary": "^2.5.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "express": "^4.19.2",
     "helmet": "^8.3.0",

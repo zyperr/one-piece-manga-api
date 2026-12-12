@@ -1,5 +1,6 @@
 import { pagination } from "../utils/pagination.js";
 import { httpError } from "../utils/httpError.js";
+import { withDeliveryImage } from "../utils/coverUrl.js";
 
 function matchesName(organization, query) {
     const needle = query.toLowerCase();
@@ -25,8 +26,14 @@ function sortOrganizations(organizations, sort) {
     return organizations;
 }
 
+// Image (and each of the other images) reduced for delivery, with the original next to it
+function present(organization, width) {
+    const withImage = withDeliveryImage(organization, width);
+    return { ...withImage, OtherImages: (organization.OtherImages ?? []).map((other) => withDeliveryImage(other, width)) };
+}
+
 // Business logic of the crews and organizations
-export function createOrganizationsService({ organizationsRepository }) {
+export function createOrganizationsService({ organizationsRepository, imageWidth = 600 }) {
     return {
         async list({ page = 1, perPage = 10, kind, name, status, sort = "name" } = {}) {
             const all = await organizationsRepository.findAll();
@@ -36,7 +43,7 @@ export function createOrganizationsService({ organizationsRepository }) {
             }
             const paged = pagination(sortOrganizations(filtered, sort), page, perPage);
             return {
-                organizations: paged.elements,
+                organizations: paged.elements.map((organization) => present(organization, imageWidth)),
                 totalItems: paged.totalItems,
                 pages: paged.pages,
                 dataPerPage: paged.elements.length,
@@ -49,7 +56,7 @@ export function createOrganizationsService({ organizationsRepository }) {
             if (!organization) {
                 throw httpError(404, `organization ${id} not found`);
             }
-            return organization;
+            return present(organization, imageWidth);
         },
     };
 }

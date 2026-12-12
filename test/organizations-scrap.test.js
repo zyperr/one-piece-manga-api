@@ -7,7 +7,10 @@ import {
     affiliationNames,
     buildMemberships,
     normalizeOrganizations,
+    parseOrganizationImages,
+    mergeOrganizationImages,
 } from "../src/scripts/scrap/normalizeOrganizations.js";
+import { infoboxImages } from "../src/scripts/scrap/normalizeCharacters.js";
 import { fetchCategoryMembers, fetchRedirects, fetchOrganizationSources, SIMPLE_BOX_CATEGORIES } from "../src/scripts/scrap/fetchOrganizations.js";
 
 const page = (title, data) => ({ title, pageprops: { infoboxes: JSON.stringify([{ data }]) } });
@@ -139,6 +142,8 @@ test("normalizeOrganization reads the Straw Hat Pirates crew by label", () => {
         Residency: null,
         TotalBounty: 8816001000,
         TotalBountyAtLeast: false,
+        ImageFile: null,
+        OtherImageFiles: [],
         Ships: ["Going Merry", "Thousand Sunny"],
         Leaders: [{ Name: "Monkey D. Luffy", CharacterId: null, Role: "Captain", Current: true }],
         Affiliations: [],
@@ -331,4 +336,83 @@ test("fetchOrganizationSources downloads the three templates and the six categor
     assert.deepEqual(calls.slice(3), SIMPLE_BOX_CATEGORIES.map((c) => `Category:${c}`));
     assert.equal(simpleBoxGroups.size, 6);
     assert.deepEqual([...formerGroups], ["Member of Former Groups"]);
+});
+
+// --- Images ---
+
+const img = (file, caption = null) => ({ file, url: null, caption });
+const imageNode = (...images) => ({ type: "image", data: images.map(({ file, caption }) => ({ name: file, url: `https://wiki.test/${file}`, caption: caption ?? "" })) });
+
+test("parseOrganizationImages keeps a single image without caption", () => {
+    assert.deepEqual(parseOrganizationImages([img("Flag.png")]), { ImageFile: "Flag.png", OtherImageFiles: [] });
+});
+
+test("parseOrganizationImages picks the image whose caption says current, even when it comes second", () => {
+    const result = parseOrganizationImages([img("Former.png", "Former Jolly Roger"), img("Current.png", "Current Jolly Roger")]);
+    assert.deepEqual(result, { ImageFile: "Current.png", OtherImageFiles: [{ Caption: "Former Jolly Roger", File: "Former.png" }] });
+});
+
+test("parseOrganizationImages takes the first image when no caption says current", () => {
+    const result = parseOrganizationImages([img("A.png", "Crews 1-3"), img("B.png", "Crews 4-7")]);
+    assert.deepEqual(result, { ImageFile: "A.png", OtherImageFiles: [{ Caption: "Crews 4-7", File: "B.png" }] });
+});
+
+test("parseOrganizationImages discards NoPicAvailable in any case and extension", () => {
+    assert.deepEqual(parseOrganizationImages([img("NoPicAvailable.png")]), { ImageFile: null, OtherImageFiles: [] });
+    assert.deepEqual(parseOrganizationImages([img("nopicavailable.JPG")]), { ImageFile: null, OtherImageFiles: [] });
+    assert.deepEqual(parseOrganizationImages([img("NoPicAvailable.png"), img("Real.png")]), { ImageFile: "Real.png", OtherImageFiles: [] });
+    assert.deepEqual(parseOrganizationImages([]), { ImageFile: null, OtherImageFiles: [] });
+    assert.deepEqual(parseOrganizationImages(undefined), { ImageFile: null, OtherImageFiles: [] });
+});
+
+test("normalizeOrganization reads the images of every infobox of the page", () => {
+    const infoboxes = JSON.stringify([
+        { data: [field("first", "Chapter 1")] },
+        { data: [imageNode({ file: "Group.png" }), field("extra1", "Luffy", "Captain:")] },
+    ]);
+    const fields = infoboxLabeledFields(infoboxes);
+    const org = normalizeOrganization("Test", "crew", fields, { images: infoboxImages(infoboxes) });
+    assert.equal(org.ImageFile, "Group.png");
+    assert.deepEqual(org.OtherImageFiles, []);
+});
+
+test("normalizeOrganizations gives ImageFile null to a group with only NoPicAvailable", () => {
+    const noPic = { title: "Yes Pirates", pageprops: { infoboxes: JSON.stringify([{ data: [field("first", "Chapter 5"), imageNode({ file: "NoPicAvailable.png" })] }]) } };
+    const { organizations } = normalizeOrganizations({ crew: [noPic] });
+    assert.equal(organizations[0].ImageFile, null);
+    assert.deepEqual(organizations[0].OtherImageFiles, []);
+});
+
+const orgWith = (id, ImageFile, OtherImageFiles = []) => ({ id, Name: id, ImageFile, OtherImageFiles });
+
+test("mergeOrganizationImages keeps the Image when the file did not change", () => {
+    const stored = [{ ...orgWith("a", "A.png"), Image: "https://c/a.png" }];
+    const [org] = mergeOrganizationImages([orgWith("a", "A.png")], stored);
+    assert.equal(org.Image, "https://c/a.png");
+});
+
+test("mergeOrganizationImages drops the Image when the wiki file changed", () => {
+    const stored = [{ ...orgWith("a", "Old.png"), Image: "https://c/a.png" }];
+    const [org] = mergeOrganizationImages([orgWith("a", "New.png")], stored);
+    assert.equal("Image" in org, false);
+});
+
+test("mergeOrganizationImages keeps matching other images and leaves new ones without image", () => {
+    const stored = [{
+        ...orgWith("a", "A.png", [{ Caption: "Former", File: "F.png" }, { Caption: "Old", File: "O-old.png" }]),
+        Image: "https://c/a.png",
+        OtherImages: [{ Caption: "Former", Image: "https://c/f.png" }, { Caption: "Old", Image: "https://c/o.png" }],
+    }];
+    const [org] = mergeOrganizationImages(
+        [orgWith("a", "A.png", [{ Caption: "Former", File: "F.png" }, { Caption: "Old", File: "O-new.png" }, { Caption: "New", File: "N.png" }])],
+        stored
+    );
+    assert.deepEqual(org.OtherImages, [{ Caption: "Former", Image: "https://c/f.png" }]);
+});
+
+test("mergeOrganizationImages leaves a new group without image and tolerates missing stored data", () => {
+    const [org] = mergeOrganizationImages([orgWith("n", "N.png")], [{ id: "other", Image: "x" }]);
+    assert.equal("Image" in org, false);
+    assert.equal("OtherImages" in org, false);
+    assert.equal(mergeOrganizationImages([orgWith("n", "N.png")], undefined).length, 1);
 });

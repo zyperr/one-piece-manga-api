@@ -11,21 +11,9 @@
 import path from "path";
 import { config } from "../config/env.js";
 import { isCloudinaryConfigured } from "../config/cloudinary.js";
-import { uploadImage } from "../services/images.service.js";
-import { USER_AGENT } from "./scrap/fetchVolumesHtml.js";
+import { uploadFromUrl } from "./images/uploadFromUrl.js";
 import { readDocument, writeDocument, runMain } from "./lib/dataDocument.js";
 import { processFruitImages, parseFruitImageArgs } from "./fruitImagesCore.js";
-
-// Cloudinary downloads the image by itself; if the wiki's CDN refuses it, we download it and upload the bytes
-async function uploadFromUrl(url, options) {
-    try {
-        return await uploadImage(url, options);
-    } catch {
-        const response = await fetch(url, { headers: { "user-agent": USER_AGENT } });
-        if (!response.ok) throw new Error(`could not download the image (HTTP ${response.status})`);
-        return uploadImage(Buffer.from(await response.arrayBuffer()), options);
-    }
-}
 
 async function main() {
     const args = parseFruitImageArgs(process.argv.slice(2));

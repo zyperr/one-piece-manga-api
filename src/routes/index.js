@@ -5,6 +5,7 @@ import { createArcsRouter } from "./arcs.routes.js";
 import { createCharactersRouter } from "./characters.routes.js";
 import { createDevilFruitsRouter } from "./devilFruits.routes.js";
 import { createOrganizationsRouter } from "./organizations.routes.js";
+import { createSearchRouter } from "./search.routes.js";
 import { createHealthRouter } from "./health.routes.js";
 
 export function createRouter(deps) {
@@ -33,6 +34,7 @@ export function createRouter(deps) {
                 { url: `${baseUrl}/api/v1/organizations`, description: "Get all crews and organizations", method: "Get" },
                 { url: `${baseUrl}/api/v1/organizations/:id`, description: "Get a specific crew or organization", method: "Get" },
                 { url: `${baseUrl}/api/v1/organizations/:id/members`, description: "Get the members (current and former) of a crew or organization", method: "Get" },
+                { url: `${baseUrl}/api/v1/search?q=`, description: "Search characters, devil fruits, organizations, arcs, chapters and volumes at once", method: "Get" },
             ],
         });
     });
@@ -44,5 +46,6 @@ export function createRouter(deps) {
     router.use("/api/v1/characters", createCharactersRouter(deps));
     router.use("/api/v1/devil-fruits", createDevilFruitsRouter(deps));
     router.use("/api/v1/organizations", createOrganizationsRouter(deps));
+    router.use("/api/v1/search", createSearchRouter(deps));
     return router;
 }

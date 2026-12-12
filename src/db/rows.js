@@ -214,6 +214,10 @@ export function organizationToRow(organization) {
         residency: organization.Residency ?? null,
         total_bounty: organization.TotalBounty ?? null,
         total_bounty_at_least: Boolean(organization.TotalBountyAtLeast),
+        image: organization.Image ?? null,
+        other_images: JSON.stringify(
+            (organization.OtherImages ?? []).map((other) => ({ Caption: other.Caption ?? null, Image: other.Image }))
+        ),
         ships: JSON.stringify(organization.Ships ?? []),
         leaders: JSON.stringify(
             (organization.Leaders ?? []).map((leader) => ({
@@ -266,6 +270,8 @@ export function rowToOrganization(row) {
         Residency: row.residency ?? null,
         TotalBounty: row.total_bounty == null ? null : Number(row.total_bounty),
         TotalBountyAtLeast: Boolean(row.total_bounty_at_least),
+        Image: row.image ?? null,
+        OtherImages: parseJson(row.other_images),
         Ships: parseJson(row.ships),
         Leaders: parseJson(row.leaders),
         Affiliations: parseJson(row.affiliations),
