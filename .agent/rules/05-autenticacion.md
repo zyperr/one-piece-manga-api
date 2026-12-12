@@ -1,6 +1,7 @@
 # Autenticación, sesiones y API keys
 
 - **Ámbito mínimo en GitHub:** el login no pide **ningún** scope (sin parámetro `scope`): solo se lee el perfil público. Prohibido agregar scopes.
+- El `refresh_token` que devuelve GitHub (la OAuth App tiene tokens que vencen) se ignora: nunca se guarda ni se registra.
 - El token de acceso de GitHub se usa una sola vez para leer el perfil, se revoca (mejor esfuerzo) y **nunca** se guarda ni se registra.
 - Del usuario se guarda lo mínimo: `github_id` (numérico, estable), `login`, `avatar_url`, `role` y fechas. Sin email.
 - **Nunca** aparecen en logs, errores, respuestas (salvo la key al crearse) ni tests impresos: API keys, tokens de GitHub, códigos de OAuth, `state`, verificadores PKCE, cookies de sesión, `GITHUB_CLIENT_SECRET`, `API_KEY_PEPPER`.
