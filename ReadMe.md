@@ -72,6 +72,11 @@ Create your environment file and fill it in (see `.env.example`)
 | `DATABASE_URL` | no | PostgreSQL connection of the app (user without DDL permissions). Without it the server uses `data/data.json`. |
 | `DATABASE_MIGRATION_URL` | no | User with DDL permissions, used only by `pnpm db:migrate` and `pnpm db:seed`. Falls back to `DATABASE_URL`. |
 | `TEST_DATABASE_URL` | no | Throwaway database for the PostgreSQL integration tests. Without it they are skipped. |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | for login | Credentials of your GitHub OAuth App (see [Login with GitHub](#login-with-github)). Never commit them. |
+| `GITHUB_CALLBACK_URL` | for login | Must be the callback URL of the OAuth App, e.g. `http://localhost:8080/auth/github/callback`. |
+| `APP_ORIGIN` | for login | Public origin of the app without trailing slash, e.g. `http://localhost:8080`. With `https://` the cookies are `Secure`. |
+| `ADMIN_GITHUB_IDS` | no | Numeric GitHub ids, comma separated, that get the `admin` role when they log in. Other values are ignored with a warning. |
+| `SESSION_TTL_DAYS` | no | Days a login session lasts. Default `7`. |
 
 In production both URLs must end with `?sslmode=require` and `DATABASE_URL` must belong to a user that only has `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
 
@@ -327,6 +332,40 @@ Tells whether the API and its data source (PostgreSQL or `data/data.json`) answe
 - **Security headers:** every response carries the [helmet](https://helmetjs.github.io/) headers (`X-Content-Type-Options: nosniff`, etc.) and `Cross-Origin-Resource-Policy: cross-origin`.
 - **Cache:** successful `GET`/`HEAD` answers of `/api/v1` send `Cache-Control: public, max-age=<CACHE_MAX_AGE>, stale-while-revalidate=86400` (`CACHE_MAX_AGE` defaults to `300` seconds). Errors, writes and `/health` send `Cache-Control: no-store`.
 - **Revalidation:** every answer has an `ETag`; send it back in `If-None-Match` and the API answers `304 Not Modified` without a body.
+
+## Login with GitHub
+
+People can log in with their GitHub account. It needs PostgreSQL (`DATABASE_URL`, with `pnpm db:migrate` applied) and the four settings `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_CALLBACK_URL` and `APP_ORIGIN`. Without any of them `/auth/*` and `DELETE /account` answer `503 {"error":"Authentication is not available"}` and the data endpoints keep working as before.
+
+### Create the OAuth App
+
+1. GitHub, Settings, Developer settings, OAuth Apps, New OAuth App.
+2. **Authorization callback URL:** the same value as `GITHUB_CALLBACK_URL` (an OAuth App accepts several, e.g. one for local and one for production).
+3. Copy the Client ID and generate a Client secret; put both in `.env` (never in git). **No scopes are requested**: the login asks for no permissions beyond reading your public profile.
+
+### Flow
+
+1. `GET /auth/github` sets a short-lived `op_oauth` cookie (state and PKCE verifier, `HttpOnly`, `SameSite=Lax`, 10 minutes) and redirects to GitHub (authorization code flow with PKCE `S256`).
+2. GitHub sends the person back to `GET /auth/github/callback`. The API checks the `state`, exchanges the code for a token, reads the public profile **once** and then **discards the token** (it is revoked on GitHub, best effort, and never stored or logged; the refresh token that GitHub may return is ignored).
+3. A session is created and the browser is redirected to `/account`. Every failure (denied access, wrong state, GitHub down) redirects to `/account?error=login` without saying why. There is no `next` parameter: the redirect target is fixed.
+
+### What is stored
+
+- **Stored:** the numeric GitHub id, the `login`, the avatar URL, the role (`user`, or `admin` for the ids in `ADMIN_GITHUB_IDS`) and dates.
+- **Sessions:** a random 32-byte identifier lives only in the `op_session` cookie (`HttpOnly`, `SameSite=Lax`, `Secure` with an `https://` `APP_ORIGIN`); the database keeps only its SHA-256 hash and the expiry date.
+- **Not stored:** email, GitHub tokens (access or refresh), authorization codes, PKCE verifiers.
+
+### Endpoints
+
+| Method and path | Answer |
+| :-------------- | :----- |
+| `GET /auth/github` | `302` to GitHub |
+| `GET /auth/github/callback` | `302` to `/account` or `/account?error=login` |
+| `GET /auth/me` | `200 { id, login, avatarUrl, role }`, or `401` without a valid session |
+| `POST /auth/logout` | `204`, deletes the session (also `204` without a session) |
+| `DELETE /account` | `204`, deletes the user and their sessions; `401` without a session |
+
+`POST` and `DELETE` need an `Origin` (or `Referer`) header equal to `APP_ORIGIN`; otherwise `403 Cross-site request rejected`. These routes send `Cache-Control: no-store` and no CORS headers. The rules for this area are in `.agent/rules/05-autenticacion.md`.
 
 ## Volumes
 

@@ -277,3 +277,13 @@ export function rowToOrganization(row) {
         Affiliations: parseJson(row.affiliations),
     };
 }
+
+// Public shape of a user (what /auth/me returns): no github_id, no dates. Used by users and sessions repositories.
+export function rowToUser(row) {
+    return {
+        id: row.id,
+        login: row.login,
+        avatarUrl: row.avatar_url ?? null,
+        role: row.role,
+    };
+}

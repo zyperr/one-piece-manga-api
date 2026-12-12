@@ -8,6 +8,8 @@ API REST (Express, JavaScript ESM) con capítulos, volúmenes y arcos del manga 
 - `GET /health` usa un `healthCheck` inyectado en `createApp` (`select 1` con Postgres, lectura de `Chapters` con JSON) y responde 503 sin el mensaje del error.
 - `GET /api/v1/search?q=&types=&limit=`: búsqueda global en memoria (sin SQL) sobre los `findAll` de los repositorios; lógica pura en `src/utils/search.js`, servicio en `src/services/search.service.js`. Difusa (`fuzzy: true`) solo si la búsqueda normal no halla nada en ningún tipo.
 
+- Login con GitHub (`/auth/*`, `DELETE /account`): OAuth + PKCE sin scopes, sesiones por cookie `op_session` (en la base solo el hash), solo con PostgreSQL (503 si falta). Dependencias inyectadas en `createApp` (`authConfig`, `usersRepository`, `sessionsRepository`, `githubClient`); GitHub se simula con `fetchImpl` en los tests. Reglas obligatorias: `.agent/rules/05-autenticacion.md`.
+
 ## Comandos
 - `pnpm dev` / `pnpm start`: servidor.
 - `pnpm test`: todos los tests (`node --test`). Es la única verificación del proyecto: no hay linter, typecheck ni build.
@@ -17,7 +19,7 @@ API REST (Express, JavaScript ESM) con capítulos, volúmenes y arcos del manga 
 - Base de datos (opcional, el usuario la levanta): `docker compose up -d`, `pnpm db:migrate` (`--down` revierte la última), `pnpm db:seed` (carga `data/data.json`). Sin `DATABASE_URL` el servidor usa `data/data.json`. Migración y semilla usan `DATABASE_MIGRATION_URL`. Integración: `TEST_DATABASE_URL=... pnpm test` (sin ella se saltea). Reglas obligatorias: `.agent/rules/04-base-de-datos.md`.
 
 ## Reglas
-Las reglas completas están en `.agent/rules/` (proyecto y capas, estilo y tests, seguridad y datos, base de datos en `04-base-de-datos.md`). Resumen:
+Las reglas completas están en `.agent/rules/` (proyecto y capas, estilo y tests, seguridad y datos, base de datos en `04-base-de-datos.md`, autenticación en `05-autenticacion.md`). Resumen:
 - Capas `routes -> controllers -> services -> repositories`, dependencias inyectadas desde `src/server.js` y `src/app.js`.
 - Validación con Joi y middleware `validate`; errores con `httpError`.
 - Guard clauses, sin `if-else` anidados.

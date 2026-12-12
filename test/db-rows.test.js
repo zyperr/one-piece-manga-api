@@ -17,6 +17,7 @@ import {
     rowToOrganization,
     organizationMemberToRow,
     rowToOrganizationMember,
+    rowToUser,
 } from "../src/db/rows.js";
 
 test("chapterToRow / rowToChapter round-trips full and minimal chapters", () => {
@@ -215,4 +216,10 @@ test("organizationMemberToRow / rowToOrganizationMember round-trip", () => {
         assert.equal(row.organization_id, "seven-warlords-of-the-sea");
         assert.deepEqual(rowToOrganizationMember(row), member);
     }
+});
+
+test("rowToUser exposes only id, login, avatarUrl and role (null avatar kept as null)", () => {
+    const row = { id: "u-1", github_id: "583231", login: "octocat", avatar_url: null, role: "admin", created_at: new Date(), last_login_at: new Date() };
+    assert.deepEqual(rowToUser(row), { id: "u-1", login: "octocat", avatarUrl: null, role: "admin" });
+    assert.equal(rowToUser({ ...row, avatar_url: "https://avatars.example/1" }).avatarUrl, "https://avatars.example/1");
 });

@@ -7,6 +7,7 @@ import { createDevilFruitsRouter } from "./devilFruits.routes.js";
 import { createOrganizationsRouter } from "./organizations.routes.js";
 import { createSearchRouter } from "./search.routes.js";
 import { createHealthRouter } from "./health.routes.js";
+import { createAuthRouter, createAccountRouter } from "./auth.routes.js";
 
 export function createRouter(deps) {
     const router = Router();
@@ -40,6 +41,9 @@ export function createRouter(deps) {
     });
 
     router.use("/health", createHealthRouter(deps));
+    // login and account (cookie-based): no CORS here, see createApp
+    router.use("/auth", deps.authAvailable ? createAuthRouter(deps) : deps.authUnavailable);
+    router.use("/account", deps.authAvailable ? createAccountRouter(deps) : deps.authUnavailable);
     router.use("/api/v1/chapters", createChaptersRouter(deps));
     router.use("/api/v1/volumes", createVolumesRouter(deps));
     router.use("/api/v1/arcs", createArcsRouter(deps));

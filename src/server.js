@@ -16,6 +16,9 @@ import { createArcsRepository as createPgArcsRepository } from "./repositories/p
 import { createCharactersRepository as createPgCharactersRepository } from "./repositories/postgres/characters.repository.js";
 import { createDevilFruitsRepository as createPgDevilFruitsRepository } from "./repositories/postgres/devilFruits.repository.js";
 import { createOrganizationsRepository as createPgOrganizationsRepository } from "./repositories/postgres/organizations.repository.js";
+import { createUsersRepository as createPgUsersRepository } from "./repositories/postgres/users.repository.js";
+import { createSessionsRepository as createPgSessionsRepository } from "./repositories/postgres/sessions.repository.js";
+import { createGithubClient } from "./services/github.client.js";
 import { uploadVolumeCover } from "./services/images.service.js";
 import { isCloudinaryConfigured } from "./config/cloudinary.js";
 
@@ -29,6 +32,8 @@ function buildRepositories() {
             charactersRepository: createPgCharactersRepository(db),
             devilFruitsRepository: createPgDevilFruitsRepository(db),
             organizationsRepository: createPgOrganizationsRepository(db),
+            usersRepository: createPgUsersRepository(db),
+            sessionsRepository: createPgSessionsRepository(db),
             healthCheck: createPgHealthCheck(db),
             healthDatabase: "postgres",
         };
@@ -51,6 +56,12 @@ function buildRepositories() {
 const app = createApp({
     ...buildRepositories(),
     imageService: { uploadVolumeCover },
+    authConfig: config.auth,
+    githubClient: createGithubClient({
+        clientId: config.auth.githubClientId,
+        clientSecret: config.auth.githubClientSecret,
+        callbackUrl: config.auth.githubCallbackUrl,
+    }),
     apiKey: config.apiKey,
     uploadMaxBytes: config.uploadMaxBytes,
     coverWidth: config.coverWidth,
@@ -59,6 +70,9 @@ const app = createApp({
 
 if (!config.apiKey) {
     console.warn("API_KEY is not set: POST /api/v1/chapters will answer 503 until you configure it.");
+}
+if (!config.databaseUrl || !config.auth.enabled) {
+    console.warn("GitHub login is not available (needs PostgreSQL and the GitHub settings): /auth and /account will answer 503.");
 }
 if (!isCloudinaryConfigured()) {
     console.warn("Cloudinary is not configured: uploading covers will answer 503.");

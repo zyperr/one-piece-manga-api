@@ -1,4 +1,5 @@
 import express from "express";
+import cookieParser from "cookie-parser";
 import { createChaptersService } from "./services/chapters.service.js";
 import { createVolumesService } from "./services/volumes.service.js";
 import { createArcsService } from "./services/arcs.service.js";
@@ -12,6 +13,8 @@ import { createArcsController } from "./controllers/arcs.controller.js";
 import { createCharactersController } from "./controllers/characters.controller.js";
 import { createDevilFruitsController } from "./controllers/devilFruits.controller.js";
 import { createOrganizationsController } from "./controllers/organizations.controller.js";
+import { createAuthService } from "./services/auth.service.js";
+import { createAuthController } from "./controllers/auth.controller.js";
 import { createSearchController } from "./controllers/search.controller.js";
 import { createHealthController } from "./controllers/health.controller.js";
 import { createRouter } from "./routes/index.js";
@@ -20,9 +23,12 @@ import { createUpload } from "./middlewares/upload.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 import { securityHeaders, readOnlyCors } from "./middlewares/security.js";
 import { cacheControl } from "./middlewares/cache.js";
+import { loadSession } from "./middlewares/session.js";
+import { requireSameOrigin } from "./middlewares/sameOrigin.js";
+import { httpError } from "./utils/httpError.js";
 
 // Builds the Express app from its dependencies (no listen, no env access): easy to test.
-export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000 }) {
+export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000, authConfig, usersRepository, sessionsRepository, githubClient, now = () => new Date() }) {
     const app = express();
 
     const chaptersService = createChaptersService({ chaptersRepository, arcsRepository, imageService, coverWidth });
@@ -43,10 +49,22 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
 
     const healthController = createHealthController({ healthCheck, database: healthDatabase, timeoutMs: healthTimeoutMs });
 
+    // Login needs PostgreSQL (users and sessions) and the GitHub settings: without them /auth and /account answer 503
+    const authAvailable = Boolean(authConfig?.enabled && usersRepository && sessionsRepository && githubClient);
+    const authUnavailable = (req, res, next) => next(httpError(503, "Authentication is not available"));
+    let authController, authLoadSession, authSameOrigin;
+    if (authAvailable) {
+        const authService = createAuthService({ githubClient, usersRepository, sessionsRepository, authConfig, now });
+        authController = createAuthController({ authService, authConfig });
+        authLoadSession = loadSession({ sessionsRepository, cookieSecure: authConfig.cookieSecure });
+        authSameOrigin = requireSameOrigin(authConfig.appOrigin);
+    }
+
     app.disable("x-powered-by");
     app.use(securityHeaders()); // before everything else, so even errors carry the headers
     app.use(cacheControl({ maxAge: cacheMaxAge }));
-    app.use(["/api/v1", "/health"], readOnlyCors());
+    app.use(["/api/v1", "/health"], readOnlyCors()); // /auth and /account get no CORS on purpose (cookies; no-store comes from cacheControl)
+    app.use(["/auth", "/account"], cookieParser()); // no secret: no signed cookies, session ids are looked up by hash
     app.set("json spaces", 2);
     app.use(express.json({ limit: "100kb" }));
     app.use(express.urlencoded({ extended: false }));
@@ -60,6 +78,11 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
         organizationsController,
         searchController,
         healthController,
+        authAvailable,
+        authUnavailable,
+        authController,
+        loadSession: authLoadSession,
+        requireSameOrigin: authSameOrigin,
         requireApiKey: requireApiKey(apiKey),
         upload: createUpload({ maxBytes: uploadMaxBytes }),
     }));

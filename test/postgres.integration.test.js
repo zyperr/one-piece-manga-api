@@ -20,6 +20,9 @@ import { createArcsRepository as createPgArcs } from "../src/repositories/postgr
 import { createCharactersRepository as createPgCharacters } from "../src/repositories/postgres/characters.repository.js";
 import { createDevilFruitsRepository as createPgDevilFruits } from "../src/repositories/postgres/devilFruits.repository.js";
 import { createOrganizationsRepository as createPgOrganizations } from "../src/repositories/postgres/organizations.repository.js";
+import { createUsersRepository as createPgUsers } from "../src/repositories/postgres/users.repository.js";
+import { createSessionsRepository as createPgSessions } from "../src/repositories/postgres/sessions.repository.js";
+import { createMemoryAuthRepositories } from "./helpers/memoryAuthRepositories.js";
 
 const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL;
 const skip = !TEST_DATABASE_URL;
@@ -273,7 +276,7 @@ before(async () => {
     if (skip) return;
     db = createDb(TEST_DATABASE_URL);
     await runMigrations(db);
-    await sql`TRUNCATE organization_members, organizations, devil_fruit_users, devil_fruits, characters, arcs, volumes, chapters RESTART IDENTITY CASCADE`.execute(db);
+    await sql`TRUNCATE sessions, users, organization_members, organizations, devil_fruit_users, devil_fruits, characters, arcs, volumes, chapters RESTART IDENTITY CASCADE`.execute(db);
     await seedDatabase(db, fixture);
     // Run seed a second time to verify idempotency
     await seedDatabase(db, fixture);
@@ -432,4 +435,56 @@ test("seed keeps the existing id when a chapter created by POST reappears in the
     assert.equal(rows.length, 1);
     assert.equal(rows[0].id, original.id);
     assert.equal(rows[0].text, "Scraped text");
+});
+
+// users and sessions: the same scenario against the in-memory repositories and the Postgres ones
+async function authScenario({ usersRepository, sessionsRepository }) {
+    const first = await usersRepository.upsertFromGithub({ githubId: 583231, login: "octocat", avatarUrl: "https://avatars.example/1", role: "user" });
+    const again = await usersRepository.upsertFromGithub({ githubId: 583231, login: "octocat-renamed", avatarUrl: null, role: "admin" });
+    const day = 24 * 60 * 60 * 1000;
+    await sessionsRepository.create({ idHash: "hash-valid", userId: first.id, expiresAt: new Date(Date.now() + day) });
+    await sessionsRepository.create({ idHash: "hash-expired", userId: first.id, expiresAt: new Date(Date.now() - day) });
+    return {
+        sameId: first.id === again.id,
+        again: { ...again, id: "<id>" },
+        found: (await usersRepository.findById(first.id))?.login,
+        missing: await usersRepository.findById("00000000-0000-4000-8000-000000000000"),
+        valid: (await sessionsRepository.findValid("hash-valid"))?.user && { ...(await sessionsRepository.findValid("hash-valid")).user, id: "<id>" },
+        expired: await sessionsRepository.findValid("hash-expired"),
+        unknown: await sessionsRepository.findValid("nope"),
+        userId: first.id,
+    };
+}
+
+test("postgres users and sessions repositories match the in-memory ones", { skip }, async () => {
+    const memory = await authScenario(createMemoryAuthRepositories());
+    const postgres = await authScenario({ usersRepository: createPgUsers(db), sessionsRepository: createPgSessions(db) });
+    const { userId: _memoryId, ...memoryRest } = memory;
+    const { userId: _pgId, ...postgresRest } = postgres;
+    assert.deepEqual(postgresRest, memoryRest);
+    assert.equal(postgres.sameId, true);
+    assert.equal(postgres.expired, undefined);
+    assert.equal(postgres.valid.role, "admin");
+});
+
+test("postgres sessions: deleteExpiredForUser removes only expired ones and deleting the user deletes its sessions", { skip }, async () => {
+    const users = createPgUsers(db);
+    const sessions = createPgSessions(db);
+    const user = await users.upsertFromGithub({ githubId: 999001, login: "cascade-user", avatarUrl: null, role: "user" });
+    const hour = 60 * 60 * 1000;
+    await sessions.create({ idHash: "c-valid", userId: user.id, expiresAt: new Date(Date.now() + hour) });
+    await sessions.create({ idHash: "c-expired", userId: user.id, expiresAt: new Date(Date.now() - hour) });
+
+    await sessions.deleteExpiredForUser(user.id);
+    const left = await db.selectFrom("sessions").select("id_hash").where("user_id", "=", user.id).execute();
+    assert.deepEqual(left, [{ id_hash: "c-valid" }]);
+
+    await sessions.delete("c-valid");
+    assert.equal(await sessions.findValid("c-valid"), undefined);
+
+    await sessions.create({ idHash: "c-again", userId: user.id, expiresAt: new Date(Date.now() + hour) });
+    await users.deleteById(user.id);
+    assert.equal(await users.findById(user.id), undefined);
+    assert.equal(await sessions.findValid("c-again"), undefined);
+    assert.equal((await db.selectFrom("sessions").select("id_hash").where("user_id", "=", user.id).execute()).length, 0);
 });
