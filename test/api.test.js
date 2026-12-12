@@ -11,6 +11,8 @@ import { createArcsRepository } from "../src/repositories/arcs.repository.js";
 import { createCharactersRepository } from "../src/repositories/characters.repository.js";
 import { createDevilFruitsRepository } from "../src/repositories/devilFruits.repository.js";
 import { createOrganizationsRepository } from "../src/repositories/organizations.repository.js";
+import { buildAuthConfig } from "../src/config/env.js";
+import { createMemoryAuthRepositories, createTestApiKey } from "./helpers/memoryAuthRepositories.js";
 
 // the repositories of a data file, as src/server.js wires them
 const repositories = (file) => {
@@ -25,7 +27,12 @@ const repositories = (file) => {
     };
 };
 
-const API_KEY = "test-key";
+// API keys of the tests live in the in-memory repositories (fake pepper: nothing real)
+const PEPPER = "test-pepper-for-the-api-tests-0123456789";
+const authConfig = buildAuthConfig({ API_KEY_PEPPER: PEPPER });
+const memoryAuth = createMemoryAuthRepositories();
+let ADMIN_KEY, USER_KEY;
+const keyDeps = { authConfig, apiKeysRepository: memoryAuth.apiKeysRepository };
 const chapters = Array.from({ length: 25 }, (_, i) => ({
     id: `id-${i + 1}`,
     Text: `Chapter ${i + 1}`,
@@ -163,17 +170,19 @@ function form(fields, file) {
     return body;
 }
 const valid = (n, extra = {}) => ({ Text: "New", Chapter: n, Volume: 3, TotalPagesPerVolume: 180, VolumeTitle: "T", CoverCharacters: ["A", "B"], ...extra });
-const post = (body, headers = { "x-api-key": API_KEY }) => fetch(`${base}/api/v1/chapters`, { method: "POST", body, headers });
+const post = (body, headers = { "x-api-key": ADMIN_KEY }) => fetch(`${base}/api/v1/chapters`, { method: "POST", body, headers });
 
 before(async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-api-"));
     dataFile = path.join(dir, "data.json");
     await writeFile(dataFile, JSON.stringify({ Chapters: chapters, Volumes: volumes, Arcs: arcs, Characters: characters, DevilFruits: devilFruits, Organizations: organizations }));
     uploads = [];
+    ADMIN_KEY = (await createTestApiKey(memoryAuth, PEPPER, { githubId: 1, role: "admin" })).key;
+    USER_KEY = (await createTestApiKey(memoryAuth, PEPPER, { githubId: 2 })).key;
     const app = createApp({
         ...repositories(dataFile),
+        ...keyDeps,
         imageService: fakeImageService,
-        apiKey: API_KEY,
         uploadMaxBytes: 1024,
     });
     await new Promise((resolve) => { server = app.listen(0, resolve); });
@@ -224,10 +233,11 @@ test("unknown route is a JSON 404", async () => {
     assert.deepEqual(await res.json(), { error: "Route not found" });
 });
 
-test("POST without or with a wrong API key is 401 and never reaches the uploader", async () => {
+test("POST without a key is 401, with a user key 403, with a bad key 401, and none reaches the uploader", async () => {
     const file = { content: "x".repeat(10), type: "image/png", name: "a.png" };
     assert.equal((await post(form(valid(100), file), {})).status, 401);
     assert.equal((await post(form(valid(100), file), { "x-api-key": "wrong" })).status, 401);
+    assert.equal((await post(form(valid(100), file), { "x-api-key": USER_KEY })).status, 403);
     assert.equal(uploads.length, 0);
     assert.equal((await fetch(`${base}/api/v1/chapters/id-1`)).status, 200); // data untouched
 });
@@ -285,16 +295,22 @@ test("concurrent POSTs of the same chapter: exactly one wins, file stays valid",
 });
 
 test("malformed JSON body is 400", async () => {
-    const res = await fetch(`${base}/api/v1/chapters`, { method: "POST", headers: { "x-api-key": API_KEY, "content-type": "application/json" }, body: "{bad" });
+    const res = await fetch(`${base}/api/v1/chapters`, { method: "POST", headers: { "x-api-key": ADMIN_KEY, "content-type": "application/json" }, body: "{bad" });
     assert.equal(res.status, 400);
 });
 
-test("API key not configured: write endpoints are closed (503)", async () => {
-    const app = createApp({ ...repositories(dataFile), imageService: fakeImageService, apiKey: "" });
+test("without API key repositories or pepper: a key header is 503, no header on a write is 401 (writes stay closed)", async () => {
+    const app = createApp({ ...repositories(dataFile), imageService: fakeImageService });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
-    const res = await fetch(`http://localhost:${s.address().port}/api/v1/chapters`, { method: "POST", body: form(valid(300)), headers: { "x-api-key": "anything" } });
+    const url = `http://localhost:${s.address().port}/api/v1/chapters`;
+    const withKey = await fetch(url, { method: "POST", body: form(valid(300)), headers: { "x-api-key": ADMIN_KEY } });
+    const withoutKey = await fetch(url, { method: "POST", body: form(valid(300)) });
+    const read = await fetch(url, { headers: { "x-api-key": ADMIN_KEY } });
     s.close();
-    assert.equal(res.status, 503);
+    assert.equal(withKey.status, 503);
+    assert.deepEqual(await withKey.json(), { error: "API keys are not available" });
+    assert.equal(withoutKey.status, 401);
+    assert.equal(read.status, 503);
 });
 
 test("GET /api/v1/volumes lists volumes sorted, with the cover of their chapters", async () => {
@@ -385,7 +401,7 @@ test("without arcs in the file the endpoints answer 404 and chapters have no arc
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-noarcs-"));
     const file = path.join(dir, "data.json");
     await writeFile(file, JSON.stringify({ Chapters: chapters }));
-    const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
+    const app = createApp({ ...repositories(file), imageService: fakeImageService, ...keyDeps });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const url = `http://localhost:${s.address().port}`;
     const arcsRes = await fetch(`${url}/api/v1/arcs`);
@@ -510,7 +526,7 @@ test("GET /api/v1/arcs/:id/characters answers 404 No items found for an arc with
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-arcchars-"));
     const file = path.join(dir, "data.json");
     await writeFile(file, JSON.stringify({ Arcs: arcs, Characters: [characters[1]] }));
-    const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
+    const app = createApp({ ...repositories(file), imageService: fakeImageService, ...keyDeps });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const res = await fetch(`http://localhost:${s.address().port}/api/v1/arcs/third/characters`);
     s.close();
@@ -533,7 +549,7 @@ test("GET /api/v1/characters/:id returns character with DebutArc, and DebutArc i
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-chars-noarcs-"));
     const file = path.join(dir, "data.json");
     await writeFile(file, JSON.stringify({ Characters: [characters[1]] }));
-    const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
+    const app = createApp({ ...repositories(file), imageService: fakeImageService, ...keyDeps });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const charNoArcs = await (await fetch(`http://localhost:${s.address().port}/api/v1/characters/monkey-d-luffy`)).json();
     s.close();
@@ -799,7 +815,7 @@ test("a data file without Organizations gives 404 on the organization endpoints 
     const dir = await mkdtemp(path.join(os.tmpdir(), "op-orgs-empty-"));
     const file = path.join(dir, "data.json");
     await writeFile(file, JSON.stringify({ Characters: [characters[1]] }));
-    const app = createApp({ ...repositories(file), imageService: fakeImageService, apiKey: API_KEY });
+    const app = createApp({ ...repositories(file), imageService: fakeImageService, ...keyDeps });
     const s = await new Promise((resolve) => { const srv = app.listen(0, () => resolve(srv)); });
     const url = `http://localhost:${s.address().port}`;
     const list = await fetch(`${url}/api/v1/organizations`);
@@ -860,7 +876,7 @@ test("OPTIONS /api/v1/arcs (preflight) is 204 and only allows reads", async () =
 });
 
 test("POST /api/v1/chapters is not opened to other origins", async () => {
-    const res = await post(form({}), { "x-api-key": API_KEY, Origin: "https://example.com" });
+    const res = await post(form({}), { "x-api-key": ADMIN_KEY, Origin: "https://example.com" });
     assert.equal(res.status, 400); // reached the validation, nothing was written
     assert.equal(res.headers.get("access-control-allow-origin"), null);
 });
@@ -900,7 +916,7 @@ test("CACHE_MAX_AGE is configurable through createApp", async () => {
 
 // starts a throwaway app (sharing the data file of the main one) with overrides, e.g. a fake healthCheck
 async function withApp(overrides, run) {
-    const app = createApp({ ...repositories(dataFile), imageService: fakeImageService, apiKey: API_KEY, ...overrides });
+    const app = createApp({ ...repositories(dataFile), imageService: fakeImageService, ...keyDeps, ...overrides });
     const srv = await new Promise((resolve) => { const s = app.listen(0, () => resolve(s)); });
     try {
         await run(`http://localhost:${srv.address().port}`);
@@ -1099,4 +1115,106 @@ test("search service breaks ties by the priority of the matched field before the
     // same score in several fields: match is the one with the highest priority
     const both = await build([{ id: "x", Name: "Zeta", Epithet: "Zeta" }]).search({ q: "zeta", types: ["characters"], limit: 5 });
     assert.equal(both.results.characters.items[0].match, "Name");
+});
+
+// ---- API keys in /api/v1 ----
+
+const INVALID = { error: "Invalid API key" };
+
+test("GET without a key is 200 and with a valid user key is 200", async () => {
+    assert.equal((await fetch(`${base}/api/v1/chapters`)).status, 200);
+    assert.equal((await fetch(`${base}/api/v1/chapters`, { headers: { "x-api-key": USER_KEY } })).status, 200);
+    assert.equal((await fetch(`${base}/api/v1/arcs`, { headers: { "x-api-key": ADMIN_KEY } })).status, 200);
+});
+
+test("a malformed, unknown or revoked key is 401 with the same message (never anonymous), and the answer is not cached", async () => {
+    const { key: revoked, keyId, user } = await createTestApiKey(memoryAuth, PEPPER, { githubId: 20 });
+    const unknown = `op_live_${"B".repeat(43)}`;
+    assert.equal((await fetch(`${base}/api/v1/chapters`, { headers: { "x-api-key": revoked } })).status, 200);
+    assert.equal(await memoryAuth.apiKeysRepository.revoke(keyId, user.id), true);
+
+    for (const key of ["wrong", "", unknown, revoked, `${USER_KEY}x`]) {
+        const res = await fetch(`${base}/api/v1/chapters`, { headers: { "x-api-key": key } });
+        assert.equal(res.status, 401, key);
+        assert.deepEqual(await res.json(), INVALID, key);
+        assert.equal(res.headers.get("cache-control"), "no-store");
+    }
+});
+
+test("a key in the URL is 400, even a valid one", async () => {
+    for (const name of ["api_key", "apiKey"]) {
+        for (const headers of [{}, { "x-api-key": USER_KEY }]) {
+            const res = await fetch(`${base}/api/v1/chapters?${name}=${USER_KEY}`, { headers });
+            assert.equal(res.status, 400, name);
+            assert.deepEqual(await res.json(), { error: "Send the API key in the x-api-key header, not in the URL" });
+        }
+    }
+});
+
+test("POST: no key 401 'API key required', user key 403 'Admin API key required', admin key 201", async () => {
+    const none = await post(form(valid(400)), {});
+    assert.equal(none.status, 401);
+    assert.deepEqual(await none.json(), { error: "API key required" });
+    const user = await post(form(valid(400)), { "x-api-key": USER_KEY });
+    assert.equal(user.status, 403);
+    assert.deepEqual(await user.json(), { error: "Admin API key required" });
+    assert.equal((await post(form(valid(400)))).status, 201);
+});
+
+test("an admin removed from ADMIN_GITHUB_IDS (syncRoles) gets 403 with the key they already had", async () => {
+    const { key } = await createTestApiKey(memoryAuth, PEPPER, { githubId: 30, role: "admin" });
+    assert.equal((await post(form({}), { "x-api-key": key })).status, 400); // admin: reached the validation
+    assert.equal(await memoryAuth.usersRepository.syncRoles([1]), 1); // 1 stays admin, 30 is demoted
+    assert.equal((await post(form(valid(401)), { "x-api-key": key })).status, 403);
+    assert.equal((await post(form(valid(401)))).status, 201); // the admin that stayed is not affected
+});
+
+test("last_used_at is set on the first use and not again on an immediate second request; it is refreshed after 5 minutes", async () => {
+    let clock = Date.parse("2026-12-11T12:00:00Z");
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 20)); // the update is not awaited by the request
+    const { key, keyId } = await createTestApiKey(memoryAuth, PEPPER, { githubId: 40 });
+    const lastUsed = () => memoryAuth.apiKeys.get(keyId).lastUsedAt;
+    await withApp({ now: () => new Date(clock) }, async (url) => {
+        assert.equal(lastUsed(), null);
+        assert.equal((await fetch(`${url}/api/v1/arcs`, { headers: { "x-api-key": key } })).status, 200);
+        await settle();
+        assert.equal(lastUsed().getTime(), clock);
+
+        clock += 60 * 1000;
+        assert.equal((await fetch(`${url}/api/v1/arcs`, { headers: { "x-api-key": key } })).status, 200);
+        await settle();
+        assert.equal(lastUsed().getTime(), clock - 60 * 1000); // not touched again
+
+        clock += 6 * 60 * 1000;
+        assert.equal((await fetch(`${url}/api/v1/arcs`, { headers: { "x-api-key": key } })).status, 200);
+        await settle();
+        assert.equal(lastUsed().getTime(), clock);
+    });
+});
+
+test("a failing last_used_at update does not fail the request and logs only a fixed message", async () => {
+    const { key } = await createTestApiKey(memoryAuth, PEPPER, { githubId: 41 });
+    const failing = { ...memoryAuth.apiKeysRepository, touchLastUsed: async () => { throw new Error("db password leaked here"); } };
+    const warnings = [];
+    const original = console.warn;
+    console.warn = (...args) => warnings.push(args.join(" "));
+    try {
+        await withApp({ apiKeysRepository: failing }, async (url) => {
+            assert.equal((await fetch(`${url}/api/v1/arcs`, { headers: { "x-api-key": key } })).status, 200);
+            await new Promise((resolve) => setTimeout(resolve, 20));
+        });
+    } finally {
+        console.warn = original;
+    }
+    assert.deepEqual(warnings, ["Could not update the last use of an API key"]);
+});
+
+test("CORS preflight accepts the x-api-key header from browsers", async () => {
+    const res = await fetch(`${base}/api/v1/chapters`, {
+        method: "OPTIONS",
+        headers: { Origin: "https://example.com", "Access-Control-Request-Method": "GET", "Access-Control-Request-Headers": "x-api-key" },
+    });
+    assert.equal(res.status, 204);
+    assert.equal(res.headers.get("access-control-allow-origin"), "*");
+    assert.match(res.headers.get("access-control-allow-headers") ?? "", /x-api-key/i);
 });

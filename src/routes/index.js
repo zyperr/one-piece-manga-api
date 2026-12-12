@@ -21,7 +21,7 @@ export function createRouter(deps) {
             urls: [
                 { url: `${baseUrl}/api/v1/chapters`, description: "Get all chapters", method: "Get" },
                 { url: `${baseUrl}/api/v1/chapters/:id`, description: "Get a specific chapter", method: "Get" },
-                { url: `${baseUrl}/api/v1/chapters`, description: "Create a new chapter (requires x-api-key header)", method: "Post" },
+                { url: `${baseUrl}/api/v1/chapters`, description: "Create a new chapter (requires the x-api-key header of an admin)", method: "Post" },
                 { url: `${baseUrl}/api/v1/volumes`, description: "Get all volumes", method: "Get" },
                 { url: `${baseUrl}/api/v1/volumes/:number`, description: "Get a specific volume", method: "Get" },
                 { url: `${baseUrl}/api/v1/arcs`, description: "Get all story arcs", method: "Get" },
@@ -44,6 +44,8 @@ export function createRouter(deps) {
     // login and account (cookie-based): no CORS here, see createApp
     router.use("/auth", deps.authAvailable ? createAuthRouter(deps) : deps.authUnavailable);
     router.use("/account", deps.authAvailable ? createAccountRouter(deps) : deps.authUnavailable);
+    // who sends the request (x-api-key), before any /api/v1 route; CORS preflights were answered before reaching it
+    router.use("/api/v1", deps.apiKeyAuth);
     router.use("/api/v1/chapters", createChaptersRouter(deps));
     router.use("/api/v1/volumes", createVolumesRouter(deps));
     router.use("/api/v1/arcs", createArcsRouter(deps));

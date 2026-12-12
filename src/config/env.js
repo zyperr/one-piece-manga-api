@@ -23,7 +23,7 @@ export function parseAdminGithubIds(raw = "") {
     return ids;
 }
 
-// GitHub login settings, read from an env-like object (pure: easy to test). The secret never leaves this object.
+// GitHub login and API key settings, read from an env-like object (pure: easy to test). The secret never leaves this object.
 export function buildAuthConfig(env) {
     const githubClientId = env.GITHUB_CLIENT_ID || "";
     const githubClientSecret = env.GITHUB_CLIENT_SECRET || "";
@@ -36,6 +36,8 @@ export function buildAuthConfig(env) {
         githubCallbackUrl,
         appOrigin,
         adminGithubIds: parseAdminGithubIds(env.ADMIN_GITHUB_IDS),
+        // Secret of the HMAC that hashes the API keys (never logged; server.js checks it before starting)
+        apiKeyPepper: env.API_KEY_PEPPER || "",
         sessionTtlDays: env.SESSION_TTL_DAYS && Number.isInteger(days) && days > 0 ? days : 7,
         cookieSecure: appOrigin.startsWith("https://"),
         enabled: Boolean(githubClientId && githubClientSecret && githubCallbackUrl && appOrigin),
@@ -45,8 +47,6 @@ export function buildAuthConfig(env) {
 export const config = {
     rootDir,
     port: Number(process.env.PORT) || 8080,
-    // Secret that protects the write endpoints (sent in the x-api-key header)
-    apiKey: process.env.API_KEY || "",
     databaseUrl: process.env.DATABASE_URL || "",
     // Used by db:migrate and db:seed (user with DDL permissions); falls back to DATABASE_URL
     databaseMigrationUrl: process.env.DATABASE_MIGRATION_URL || process.env.DATABASE_URL || "",

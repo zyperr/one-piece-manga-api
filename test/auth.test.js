@@ -4,7 +4,9 @@ import { createApp } from "../src/app.js";
 import { buildAuthConfig, parseAdminGithubIds } from "../src/config/env.js";
 import { pkceChallenge, randomToken, safeEqual, sha256Hex } from "../src/utils/authCrypto.js";
 import { createGithubClient } from "../src/services/github.client.js";
-import { createMemoryAuthRepositories } from "./helpers/memoryAuthRepositories.js";
+import { createMemoryAuthRepositories, createTestApiKey } from "./helpers/memoryAuthRepositories.js";
+import { hashApiKey } from "../src/utils/apiKeys.js";
+import { readFile } from "node:fs/promises";
 
 // Fake values only: nothing here is a real credential
 const CLIENT_ID = "test-client-id";
@@ -13,6 +15,7 @@ const CALLBACK_URL = "http://localhost:8080/auth/github/callback";
 const APP_ORIGIN = "http://localhost:8080";
 const GOOD_CODE = "good-code-123";
 const ACCESS_TOKEN = "gho_fake_access_token";
+const PEPPER = "test-pepper-for-the-auth-tests-0123456789";
 
 const quiet = (fn) => async () => {
     const original = console.warn;
@@ -215,16 +218,17 @@ function buildApp(overrides = {}) {
     return createApp({
         ...stubs,
         imageService: {},
-        apiKey: "unused-api-key",
         authConfig: buildAuthConfig({
             GITHUB_CLIENT_ID: CLIENT_ID,
             GITHUB_CLIENT_SECRET: CLIENT_SECRET,
             GITHUB_CALLBACK_URL: CALLBACK_URL,
             APP_ORIGIN,
             ADMIN_GITHUB_IDS: "1001",
+            API_KEY_PEPPER: PEPPER,
         }),
         usersRepository: memory.usersRepository,
         sessionsRepository: memory.sessionsRepository,
+        apiKeysRepository: memory.apiKeysRepository,
         githubClient: createGithubClient({ clientId: CLIENT_ID, clientSecret: CLIENT_SECRET, callbackUrl: CALLBACK_URL, fetchImpl: fakeGithubFetch() }),
         now: () => new Date(clock),
         ...overrides,
@@ -511,6 +515,207 @@ test("without database or GitHub settings /auth and /account answer 503 with a g
             s.close();
         }
     }
+});
+
+// ---------- /account/keys ----------
+
+const KEY_FORMAT = /^op_live_[A-Za-z0-9_-]{43}$/;
+// `origin: undefined` really sends no Origin (the default is the app's own origin)
+const keysFetch = (cookie, options = {}) => {
+    const { method = "GET", path = "/account/keys", body } = options;
+    const origin = "origin" in options ? options.origin : APP_ORIGIN;
+    const headers = { cookie };
+    if (origin) headers.origin = origin;
+    if (body !== undefined) headers["content-type"] = "application/json";
+    return fetch(`${base}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+};
+const createKey = (cookie, name = "my key", options = {}) => keysFetch(cookie, { method: "POST", body: { name }, ...options });
+
+test("POST /account/keys: 201 with the full key once; only its HMAC is stored", async () => {
+    memory.apiKeys.clear();
+    const { cookie } = await login();
+    const res = await createKey(cookie, "  my key  ");
+    assert.equal(res.status, 201);
+    assert.equal(res.headers.get("cache-control"), "no-store");
+    assert.equal(res.headers.get("access-control-allow-origin"), null);
+    const body = await res.json();
+    assert.deepEqual(Object.keys(body).sort(), ["createdAt", "id", "key", "name", "prefix"]);
+    assert.match(body.key, KEY_FORMAT);
+    assert.equal(body.name, "my key"); // trimmed
+    assert.equal(body.prefix, body.key.slice(0, "op_live_".length + 6));
+
+    const stored = [...memory.apiKeys.values()];
+    assert.equal(stored.length, 1);
+    assert.equal(stored[0].keyHash, hashApiKey(body.key, PEPPER));
+    assert.notEqual(stored[0].keyHash, body.key);
+    assert.ok(!JSON.stringify(stored).includes(body.key)); // the key itself is nowhere in what is kept
+});
+
+test("GET /account/keys lists the active keys without the key or its hash, newest first", async () => {
+    memory.apiKeys.clear();
+    const { cookie } = await login();
+    clock += 1000;
+    const first = await (await createKey(cookie, "first")).json();
+    clock += 1000;
+    const second = await (await createKey(cookie, "second")).json();
+    const res = await keysFetch(cookie);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("cache-control"), "no-store");
+    const text = await res.text();
+    assert.ok(!text.includes(first.key) && !text.includes(second.key) && !text.includes("keyHash") && !text.includes("key_hash"));
+    const { keys } = JSON.parse(text);
+    assert.deepEqual(keys.map((key) => key.name), ["second", "first"]);
+    assert.deepEqual(Object.keys(keys[0]).sort(), ["createdAt", "id", "lastUsedAt", "name", "prefix"]);
+    assert.equal(keys[0].lastUsedAt, null);
+    assert.equal(keys[0].prefix, second.prefix);
+    // an empty list is still 200
+    memory.apiKeys.clear();
+    assert.deepEqual(await (await keysFetch(cookie)).json(), { keys: [] });
+});
+
+test("the sixth active key is 409 and revoking one makes room again", async () => {
+    memory.apiKeys.clear();
+    const { cookie } = await login();
+    const ids = [];
+    for (let n = 1; n <= 5; n += 1) {
+        const res = await createKey(cookie, `key ${n}`);
+        assert.equal(res.status, 201);
+        ids.push((await res.json()).id);
+    }
+    const sixth = await createKey(cookie, "key 6");
+    assert.equal(sixth.status, 409);
+    assert.deepEqual(await sixth.json(), { error: "API key limit reached (5)" });
+    assert.equal(memory.apiKeys.size, 5);
+    assert.equal((await keysFetch(cookie, { method: "DELETE", path: `/account/keys/${ids[0]}` })).status, 204);
+    assert.equal((await createKey(cookie, "key 6")).status, 201);
+});
+
+test("DELETE /account/keys/:id: own key 204 and gone from the list; foreign, revoked or unknown 404; bad id 400", async () => {
+    memory.apiKeys.clear();
+    const { cookie } = await login();
+    const own = await (await createKey(cookie, "mine")).json();
+    const foreign = await createTestApiKey(memory, PEPPER, { githubId: 777001 });
+
+    const ok = await keysFetch(cookie, { method: "DELETE", path: `/account/keys/${own.id}` });
+    assert.equal(ok.status, 204);
+    assert.equal(ok.headers.get("cache-control"), "no-store");
+    assert.deepEqual(await (await keysFetch(cookie)).json(), { keys: [] });
+
+    for (const id of [own.id, foreign.keyId, "00000000-0000-4000-8000-000000000000"]) {
+        const res = await keysFetch(cookie, { method: "DELETE", path: `/account/keys/${id}` });
+        assert.equal(res.status, 404, id);
+        assert.deepEqual(await res.json(), { error: "API key not found" });
+    }
+    assert.equal(memory.apiKeys.get(foreign.keyId).revokedAt, null); // the foreign key was not touched
+    assert.equal((await keysFetch(cookie, { method: "DELETE", path: "/account/keys/not-a-uuid" })).status, 400);
+});
+
+test("/account/keys without a session is 401", async () => {
+    assert.equal((await fetch(`${base}/account/keys`)).status, 401);
+    assert.equal((await fetch(`${base}/account/keys`, { method: "POST", headers: { origin: APP_ORIGIN, "content-type": "application/json" }, body: JSON.stringify({ name: "x" }) })).status, 401);
+    assert.equal((await fetch(`${base}/account/keys/00000000-0000-4000-8000-000000000000`, { method: "DELETE", headers: { origin: APP_ORIGIN } })).status, 401);
+});
+
+test("POST and DELETE /account/keys without the right Origin are 403 and change nothing", async () => {
+    memory.apiKeys.clear();
+    const { cookie } = await login();
+    const own = await (await createKey(cookie, "mine")).json();
+    for (const origin of [undefined, "https://evil.example", `${APP_ORIGIN}.evil.example`, "null"]) {
+        assert.equal((await createKey(cookie, "x", { origin })).status, 403, String(origin));
+        assert.equal((await keysFetch(cookie, { method: "DELETE", path: `/account/keys/${own.id}`, origin })).status, 403, String(origin));
+    }
+    assert.equal(memory.apiKeys.size, 1);
+    assert.equal(memory.apiKeys.get(own.id).revokedAt, null);
+});
+
+test("POST /account/keys validates the name: empty, blank, 51 characters, missing and not text are 400; 50 is fine", async () => {
+    memory.apiKeys.clear();
+    const { cookie } = await login();
+    for (const name of ["", "   ", "a".repeat(51), undefined, 123, { a: 1 }]) {
+        const res = await keysFetch(cookie, { method: "POST", body: name === undefined ? {} : { name } });
+        assert.equal(res.status, 400, JSON.stringify(name));
+    }
+    assert.equal(memory.apiKeys.size, 0);
+    assert.equal((await createKey(cookie, "a".repeat(50))).status, 201);
+});
+
+test("the name of a key is stored and listed as plain text (markup is not interpreted by the server)", async () => {
+    memory.apiKeys.clear();
+    const { cookie } = await login();
+    const name = '<img src=x onerror=alert(1)>';
+    assert.equal((await createKey(cookie, name)).status, 201);
+    const { keys } = await (await keysFetch(cookie)).json();
+    assert.equal(keys[0].name, name);
+});
+
+test("without the pepper /account/keys answers 503 and the rest of /account still works", async () => {
+    const s = await listen(buildApp({
+        authConfig: buildAuthConfig({ GITHUB_CLIENT_ID: CLIENT_ID, GITHUB_CLIENT_SECRET: CLIENT_SECRET, GITHUB_CALLBACK_URL: CALLBACK_URL, APP_ORIGIN }),
+    }));
+    try {
+        const url = `http://localhost:${s.address().port}`;
+        const res = await fetch(`${url}/account/keys`);
+        assert.equal(res.status, 503);
+        assert.deepEqual(await res.json(), { error: "API keys are not available" });
+        assert.equal((await fetch(`${url}/account`, { method: "DELETE", headers: { origin: APP_ORIGIN } })).status, 401);
+    } finally {
+        s.close();
+    }
+});
+
+test("deleting the account also deletes its API keys", async () => {
+    memory.apiKeys.clear();
+    const { cookie } = await login();
+    await createKey(cookie, "mine");
+    assert.equal(memory.apiKeys.size, 1);
+    assert.equal((await fetch(`${base}/account`, { method: "DELETE", headers: { cookie, origin: APP_ORIGIN } })).status, 204);
+    assert.equal(memory.apiKeys.size, 0);
+});
+
+// ---------- /account page ----------
+
+test("GET /account serves the page with no-store and a CSP that only adds GitHub avatars to img-src", async () => {
+    for (const path of ["/account", "/account/", "/account?error=login"]) {
+        const res = await fetch(`${base}${path}`, { redirect: "manual" });
+        assert.equal(res.status, 200, path);
+        assert.match(res.headers.get("content-type"), /text\/html/);
+        assert.equal(res.headers.get("cache-control"), "no-store");
+        assert.equal(res.headers.get("access-control-allow-origin"), null);
+        const text = await res.text();
+        assert.match(text, /<title>One Piece API - Account<\/title>/);
+        const csp = res.headers.get("content-security-policy");
+        const directive = (name) => csp.split(";").map((part) => part.trim().split(/\s+/)).find((parts) => parts[0] === name);
+        assert.deepEqual(directive("img-src"), ["img-src", "'self'", "data:", "https://avatars.githubusercontent.com"]);
+        assert.deepEqual(directive("script-src"), ["script-src", "'self'"]); // no inline scripts
+        assert.deepEqual(directive("default-src"), ["default-src", "'self'"]);
+        assert.deepEqual(directive("object-src"), ["object-src", "'none'"]);
+    }
+});
+
+test("the page assets are served, directories are not listed and other methods do not reach the page", async () => {
+    const js = await fetch(`${base}/account/account.js`);
+    assert.equal(js.status, 200);
+    assert.match(js.headers.get("content-type"), /javascript/);
+    assert.equal(js.headers.get("cache-control"), "no-store");
+    assert.equal((await fetch(`${base}/account/account.css`)).status, 200);
+    assert.equal((await fetch(`${base}/account/nope.js`)).status, 404);
+    assert.equal((await fetch(`${base}/account/.env`)).status, 404);
+    assert.equal((await fetch(`${base}/account`, { method: "POST", headers: { origin: APP_ORIGIN } })).status, 404);
+});
+
+test("the page files have no innerHTML, web storage or inline scripts and styles", async () => {
+    const dir = new URL("../public/account/", import.meta.url);
+    const [html, script, css] = await Promise.all(["index.html", "account.js", "account.css"].map((name) => readFile(new URL(name, dir), "utf-8")));
+    for (const [name, text] of [["index.html", html], ["account.js", script]]) {
+        for (const forbidden of ["innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "localStorage", "sessionStorage", "eval(", "new Function"]) {
+            assert.ok(!text.includes(forbidden), `${name} has ${forbidden}`);
+        }
+    }
+    assert.ok(!/<script(?![^>]*\bsrc=)/i.test(html), "inline <script>");
+    assert.ok(!/<style/i.test(html) && !/\sstyle\s*=/i.test(html), "inline style");
+    assert.ok(!/\son[a-z]+\s*=/i.test(html), "inline event handler");
+    assert.ok(!/javascript:/i.test(html + script));
+    assert.ok(css.length > 0);
 });
 
 test("no test output or log holds a secret: warnings captured during the suite are clean", () => {

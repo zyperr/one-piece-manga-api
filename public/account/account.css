@@ -1,0 +1,23 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; line-height: 1.5; }
+main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+h1 { margin-bottom: 0; }
+h2 { margin-top: 2rem; font-size: 1.15rem; }
+.subtitle { margin-top: 0; opacity: 0.7; }
+.profile { display: flex; align-items: center; gap: 0.75rem; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; background: #8884; }
+.role { font-size: 0.8rem; padding: 0.1rem 0.5rem; border: 1px solid currentColor; border-radius: 999px; }
+.notice { padding: 0.6rem 0.8rem; border-radius: 6px; border: 1px solid #c33; }
+.notice.ok { border-color: #2a7; }
+.keys { list-style: none; padding: 0; margin: 0; }
+.keys li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid #8884; }
+.key-info { display: flex; flex-direction: column; }
+.key-meta { font-size: 0.85rem; opacity: 0.7; }
+code { font-family: ui-monospace, monospace; }
+.new-key { margin-top: 1rem; padding: 0.8rem; border: 2px solid #e90; border-radius: 6px; }
+.new-key code { display: block; margin: 0.5rem 0; padding: 0.5rem; overflow-wrap: anywhere; background: #8883; user-select: all; }
+form.create { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+form.create input { flex: 1 1 14rem; padding: 0.4rem; }
+button, a.button { font: inherit; padding: 0.4rem 0.9rem; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
+button.danger { border-color: #c33; color: #c33; }
+.actions { display: flex; gap: 0.5rem; margin-top: 2rem; }

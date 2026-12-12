@@ -18,6 +18,7 @@ import { createDevilFruitsRepository as createPgDevilFruitsRepository } from "./
 import { createOrganizationsRepository as createPgOrganizationsRepository } from "./repositories/postgres/organizations.repository.js";
 import { createUsersRepository as createPgUsersRepository } from "./repositories/postgres/users.repository.js";
 import { createSessionsRepository as createPgSessionsRepository } from "./repositories/postgres/sessions.repository.js";
+import { createApiKeysRepository as createPgApiKeysRepository } from "./repositories/postgres/apiKeys.repository.js";
 import { createGithubClient } from "./services/github.client.js";
 import { uploadVolumeCover } from "./services/images.service.js";
 import { isCloudinaryConfigured } from "./config/cloudinary.js";
@@ -34,6 +35,7 @@ function buildRepositories() {
             organizationsRepository: createPgOrganizationsRepository(db),
             usersRepository: createPgUsersRepository(db),
             sessionsRepository: createPgSessionsRepository(db),
+            apiKeysRepository: createPgApiKeysRepository(db),
             healthCheck: createPgHealthCheck(db),
             healthDatabase: "postgres",
         };
@@ -52,9 +54,31 @@ function buildRepositories() {
     };
 }
 
+// With a database the API keys need their pepper: refuse to start without it (the value is never printed)
+const MIN_PEPPER_LENGTH = 32;
+if (config.databaseUrl && config.auth.apiKeyPepper.length < MIN_PEPPER_LENGTH) {
+    console.error(`API_KEY_PEPPER is missing or shorter than ${MIN_PEPPER_LENGTH} characters: set it in .env (see .env.example). The server will not start.`);
+    process.exit(1);
+}
+
+const repositories = buildRepositories();
+
+// Roles follow ADMIN_GITHUB_IDS: someone removed from the list loses the admin role (and so do their keys) on restart.
+// If it cannot run, stop: a stale admin role must not stay active.
+if (repositories.usersRepository) {
+    try {
+        const changed = await repositories.usersRepository.syncRoles(config.auth.adminGithubIds);
+        console.log(`User roles synchronized with ADMIN_GITHUB_IDS: ${changed} changed`);
+    } catch (err) {
+        // only the error code: the message could carry connection details
+        console.error(`Could not synchronize user roles (is migration 006 applied?)${err.code ? ` [${err.code}]` : ""}. The server will not start.`);
+        process.exit(1);
+    }
+}
+
 // Composition root: the only place where the real dependencies are wired together
 const app = createApp({
-    ...buildRepositories(),
+    ...repositories,
     imageService: { uploadVolumeCover },
     authConfig: config.auth,
     githubClient: createGithubClient({
@@ -62,14 +86,13 @@ const app = createApp({
         clientSecret: config.auth.githubClientSecret,
         callbackUrl: config.auth.githubCallbackUrl,
     }),
-    apiKey: config.apiKey,
     uploadMaxBytes: config.uploadMaxBytes,
     coverWidth: config.coverWidth,
     cacheMaxAge: config.cacheMaxAge,
 });
 
-if (!config.apiKey) {
-    console.warn("API_KEY is not set: POST /api/v1/chapters will answer 503 until you configure it.");
+if (!config.databaseUrl) {
+    console.warn("API keys need PostgreSQL: without it every request with an x-api-key header answers 503 and POST /api/v1/chapters is closed.");
 }
 if (!config.databaseUrl || !config.auth.enabled) {
     console.warn("GitHub login is not available (needs PostgreSQL and the GitHub settings): /auth and /account will answer 503.");

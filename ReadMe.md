@@ -22,7 +22,7 @@ src/
   services/          business logic (chapters, volumes, arcs, characters, devil fruits, organizations, search, image upload)
   repositories/      data access: JSON store repositories, and repositories/postgres/ (PostgreSQL via Kysely)
   db/                PostgreSQL: connection, migrations/, migrate.js, seed.js, rows.js (row <-> object mapping)
-  middlewares/       security headers and CORS, HTTP cache, auth (API key), upload, validation (Joi), error handling
+  middlewares/       security headers and CORS, HTTP cache, auth (session, API keys), upload, validation (Joi), error handling
   schemas/           Joi schemas (query and body validation)
   utils/             pagination, errors, atomic file writes, text search (search.js)
   scripts/           scraping and one-off scripts (not used by the server)
@@ -61,7 +61,7 @@ Create your environment file and fill it in (see `.env.example`)
 
 | Variable | Required | Description |
 | :------- | :------- | :---------- |
-| `API_KEY` | for POST | Secret that protects the write endpoints. Without it they answer `503`. |
+| `API_KEY_PEPPER` | with PostgreSQL | Secret (at least 32 characters) used to hash the API keys. The server does not start with `DATABASE_URL` and without it. **Changing it invalidates every existing API key.** Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` and never commit it. |
 | `CLOUDINARY_URL` | for uploads | `cloudinary://<key>:<secret>@<cloud>` from your Cloudinary dashboard. Or use `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. |
 | `CLOUDINARY_FOLDER` | no | Folder for the covers. Default `one-piece-manga-api/volumes`. |
 | `CLOUDINARY_ORGANIZATIONS_FOLDER` | no | Folder for the images of the crews and organizations (`pnpm images:organizations`). Default `one-piece-manga-api/organizations`. |
@@ -251,7 +251,7 @@ All data endpoints live under `/api/v1`. `/` (welcome) and `/health` have no ver
 
 ### Post chapter
 
-Requires the `x-api-key` header (the `API_KEY` of your `.env`). Without it, or with a wrong one, the API answers `401`; if the server has no `API_KEY` configured it answers `503`.
+Requires the `x-api-key` header with the API key of an **admin** (see [API keys](#api-keys-and-the-account-page)). Without a key the API answers `401`, with a key of a normal user `403`, with an invalid or revoked key `401`. It needs PostgreSQL: without it keys are not available (`503` when a key is sent).
 
  **Endpoint**: /api/v1/chapters
  </br>
@@ -274,7 +274,7 @@ Requires the `x-api-key` header (the `API_KEY` of your `.env`). Without it, or w
 #### Request example
 ```bash
 curl -X POST http://localhost:8080/api/v1/chapters \
-  -H "x-api-key: $API_KEY" \
+  -H "x-api-key: $ADMIN_API_KEY" \
   -F "Text=Romance Dawn - The Dawn of the Adventure" \
   -F "Chapter=1" -F "Volume=1" -F "TotalPagesPerVolume=216" -F "VolumeTitle=Romance Dawn" \
   -F "CoverCharacters=Monkey D. Luffy" -F "CoverCharacters=Roronoa Zoro" \
@@ -305,11 +305,12 @@ curl -X POST http://localhost:8080/api/v1/chapters \
 | Status | When |
 | :----- | :--- |
 | `400` | Invalid data or image type |
-| `401` | Missing or invalid API key |
+| `401` | Missing API key (`API key required`) or invalid API key (`Invalid API key`) |
+| `403` | The key does not belong to an admin |
 | `409` | The chapter number already exists |
 | `413` | Image bigger than the limit |
 | `502` | Cloudinary rejected the upload |
-| `503` | `API_KEY` or Cloudinary not configured |
+| `503` | API keys (PostgreSQL) or Cloudinary not configured |
 
 
 ## Health
@@ -328,7 +329,7 @@ Tells whether the API and its data source (PostgreSQL or `data/data.json`) answe
 
 ## Caching and CORS
 
-- **CORS:** `/api/v1` and `/health` answer with `Access-Control-Allow-Origin: *` for `GET`, `HEAD` and `OPTIONS`, so any website can read the API from the browser. The write endpoint (`POST /api/v1/chapters`) is **not** enabled for other origins.
+- **CORS:** `/api/v1` and `/health` answer with `Access-Control-Allow-Origin: *` for `GET`, `HEAD` and `OPTIONS`, so any website can read the API from the browser. The write endpoint (`POST /api/v1/chapters`) is **not** enabled for other origins. Browsers may send the `x-api-key` header in cross-origin reads (the preflight accepts it).
 - **Security headers:** every response carries the [helmet](https://helmetjs.github.io/) headers (`X-Content-Type-Options: nosniff`, etc.) and `Cross-Origin-Resource-Policy: cross-origin`.
 - **Cache:** successful `GET`/`HEAD` answers of `/api/v1` send `Cache-Control: public, max-age=<CACHE_MAX_AGE>, stale-while-revalidate=86400` (`CACHE_MAX_AGE` defaults to `300` seconds). Errors, writes and `/health` send `Cache-Control: no-store`.
 - **Revalidation:** every answer has an `ETag`; send it back in `If-None-Match` and the API answers `304 Not Modified` without a body.
@@ -363,9 +364,28 @@ People can log in with their GitHub account. It needs PostgreSQL (`DATABASE_URL`
 | `GET /auth/github/callback` | `302` to `/account` or `/account?error=login` |
 | `GET /auth/me` | `200 { id, login, avatarUrl, role }`, or `401` without a valid session |
 | `POST /auth/logout` | `204`, deletes the session (also `204` without a session) |
-| `DELETE /account` | `204`, deletes the user and their sessions; `401` without a session |
+| `DELETE /account` | `204`, deletes the user, their sessions and their API keys; `401` without a session |
+| `GET /account` | The account page (HTML, same origin only) |
+| `GET /account/keys` | `200 { keys: [{ id, name, prefix, createdAt, lastUsedAt }] }` (active keys, newest first) |
+| `POST /account/keys` | Body `{ "name": "..." }` (1 to 50 characters). `201 { id, name, prefix, createdAt, key }`; `409` with 5 active keys |
+| `DELETE /account/keys/:id` | `204` revokes the key; `404` if it is not yours, already revoked or unknown |
 
 `POST` and `DELETE` need an `Origin` (or `Referer`) header equal to `APP_ORIGIN`; otherwise `403 Cross-site request rejected`. These routes send `Cache-Control: no-store` and no CORS headers. The rules for this area are in `.agent/rules/05-autenticacion.md`.
+
+## API keys and the account page
+
+Open `/account` in a browser (it needs the login above), sign in with GitHub and create your API keys there.
+
+- **Use a key:** send it in the `x-api-key` header, never in the URL (`?api_key=` or `?apiKey=` answer `400`). Reading `GET /api/v1/*` works with or without a key; a key that is invalid, malformed or revoked always answers `401 Invalid API key` (it is never treated as anonymous). Without PostgreSQL or `API_KEY_PEPPER`, a request with a key answers `503`.
+- **Roles:** keys of normal users can only read. Keys of admins can also write (`POST /api/v1/chapters`). The role comes only from `ADMIN_GITHUB_IDS` and is synchronized when the server starts: whoever is removed from the list loses the admin role, and so do their keys, after a restart. It cannot be changed through the API.
+- **Format:** `op_live_` followed by 43 random characters. At most 5 active keys per person. They do not expire; you revoke them.
+- **Shown only once:** the full key appears a single time, when you create it. The database stores only its `HMAC-SHA256` with `API_KEY_PEPPER` and the visible prefix (`op_live_` and the first 6 random characters), so nobody can read it back. **Changing `API_KEY_PEPPER` invalidates all the keys.**
+- **The page** is plain HTML, JavaScript and CSS served from `public/account/` (no inline scripts or styles; the Content-Security-Policy only adds `https://avatars.githubusercontent.com` for images). It keeps the new key only on screen: not in web storage or in the URL.
+- Run `pnpm db:migrate` to create the `api_keys` table (migration `006`).
+
+```bash
+  curl -H "x-api-key: op_live_..." http://localhost:8080/api/v1/chapters
+```
 
 ## Volumes
 

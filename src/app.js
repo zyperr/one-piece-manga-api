@@ -1,3 +1,5 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import cookieParser from "cookie-parser";
 import { createChaptersService } from "./services/chapters.service.js";
@@ -15,10 +17,12 @@ import { createDevilFruitsController } from "./controllers/devilFruits.controlle
 import { createOrganizationsController } from "./controllers/organizations.controller.js";
 import { createAuthService } from "./services/auth.service.js";
 import { createAuthController } from "./controllers/auth.controller.js";
+import { createApiKeysService } from "./services/apiKeys.service.js";
+import { createAccountController } from "./controllers/account.controller.js";
 import { createSearchController } from "./controllers/search.controller.js";
 import { createHealthController } from "./controllers/health.controller.js";
 import { createRouter } from "./routes/index.js";
-import { requireApiKey } from "./middlewares/auth.js";
+import { apiKeyAuth, requireAdmin } from "./middlewares/apiKeyAuth.js";
 import { createUpload } from "./middlewares/upload.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 import { securityHeaders, readOnlyCors } from "./middlewares/security.js";
@@ -27,8 +31,11 @@ import { loadSession } from "./middlewares/session.js";
 import { requireSameOrigin } from "./middlewares/sameOrigin.js";
 import { httpError } from "./utils/httpError.js";
 
+// The static /account page (HTML, JS and CSS written by hand, no build step)
+const accountDir = fileURLToPath(new URL("../public/account", import.meta.url));
+
 // Builds the Express app from its dependencies (no listen, no env access): easy to test.
-export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, apiKey, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000, authConfig, usersRepository, sessionsRepository, githubClient, now = () => new Date() }) {
+export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000, authConfig, usersRepository, sessionsRepository, apiKeysRepository, githubClient, now = () => new Date() }) {
     const app = express();
 
     const chaptersService = createChaptersService({ chaptersRepository, arcsRepository, imageService, coverWidth });
@@ -52,12 +59,17 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     // Login needs PostgreSQL (users and sessions) and the GitHub settings: without them /auth and /account answer 503
     const authAvailable = Boolean(authConfig?.enabled && usersRepository && sessionsRepository && githubClient);
     const authUnavailable = (req, res, next) => next(httpError(503, "Authentication is not available"));
-    let authController, authLoadSession, authSameOrigin;
+    // API keys also need the pepper that hashes them; without it /account/keys answers 503
+    const apiKeyPepper = authConfig?.apiKeyPepper ?? "";
+    let authController, accountController, authLoadSession, authSameOrigin;
     if (authAvailable) {
         const authService = createAuthService({ githubClient, usersRepository, sessionsRepository, authConfig, now });
         authController = createAuthController({ authService, authConfig });
         authLoadSession = loadSession({ sessionsRepository, cookieSecure: authConfig.cookieSecure });
         authSameOrigin = requireSameOrigin(authConfig.appOrigin);
+        if (apiKeysRepository && apiKeyPepper) {
+            accountController = createAccountController({ apiKeysService: createApiKeysService({ apiKeysRepository, pepper: apiKeyPepper }) });
+        }
     }
 
     app.disable("x-powered-by");
@@ -81,11 +93,20 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
         authAvailable,
         authUnavailable,
         authController,
+        accountController,
         loadSession: authLoadSession,
         requireSameOrigin: authSameOrigin,
-        requireApiKey: requireApiKey(apiKey),
+        apiKeyAuth: apiKeyAuth({ apiKeysRepository, pepper: apiKeyPepper, now }),
+        requireAdmin,
         upload: createUpload({ maxBytes: uploadMaxBytes }),
     }));
+
+    // /account page: after the /account router (which answers 503 when login is not available).
+    // cacheControl:false so the app-wide `no-store` applies; no directory listing, no redirect to /account/
+    const accountPage = express.Router();
+    accountPage.use(express.static(accountDir, { index: false, redirect: false, cacheControl: false }));
+    accountPage.get("/", (req, res) => res.sendFile(path.join(accountDir, "index.html"), { cacheControl: false }));
+    app.use("/account", accountPage);
 
     app.use(notFound);
     app.use(errorHandler);

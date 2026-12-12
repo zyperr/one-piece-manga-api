@@ -1,10 +1,18 @@
 import helmet from "helmet";
 import cors from "cors";
 
+// Only external image host allowed: GitHub avatars shown in /account
+const AVATAR_HOST = "https://avatars.githubusercontent.com";
+
 // Security headers for every response. Same-origin resource policy would make browsers block
 // our images and JSON on other sites, so it is relaxed to cross-origin (the API is public).
+// helmet's default CSP is kept; the only change is that images may also come from GitHub's avatar host.
 export function securityHeaders() {
-    return helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } });
+    const defaults = helmet.contentSecurityPolicy.getDefaultDirectives();
+    return helmet({
+        crossOriginResourcePolicy: { policy: "cross-origin" },
+        contentSecurityPolicy: { directives: { ...defaults, "img-src": [...defaults["img-src"], AVATAR_HOST] } },
+    });
 }
 
 const READ_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);

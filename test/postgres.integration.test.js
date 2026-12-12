@@ -22,6 +22,7 @@ import { createDevilFruitsRepository as createPgDevilFruits } from "../src/repos
 import { createOrganizationsRepository as createPgOrganizations } from "../src/repositories/postgres/organizations.repository.js";
 import { createUsersRepository as createPgUsers } from "../src/repositories/postgres/users.repository.js";
 import { createSessionsRepository as createPgSessions } from "../src/repositories/postgres/sessions.repository.js";
+import { createApiKeysRepository as createPgApiKeys } from "../src/repositories/postgres/apiKeys.repository.js";
 import { createMemoryAuthRepositories } from "./helpers/memoryAuthRepositories.js";
 
 const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL;
@@ -276,7 +277,7 @@ before(async () => {
     if (skip) return;
     db = createDb(TEST_DATABASE_URL);
     await runMigrations(db);
-    await sql`TRUNCATE sessions, users, organization_members, organizations, devil_fruit_users, devil_fruits, characters, arcs, volumes, chapters RESTART IDENTITY CASCADE`.execute(db);
+    await sql`TRUNCATE api_keys, sessions, users, organization_members, organizations, devil_fruit_users, devil_fruits, characters, arcs, volumes, chapters RESTART IDENTITY CASCADE`.execute(db);
     await seedDatabase(db, fixture);
     // Run seed a second time to verify idempotency
     await seedDatabase(db, fixture);
@@ -487,4 +488,93 @@ test("postgres sessions: deleteExpiredForUser removes only expired ones and dele
     assert.equal(await users.findById(user.id), undefined);
     assert.equal(await sessions.findValid("c-again"), undefined);
     assert.equal((await db.selectFrom("sessions").select("id_hash").where("user_id", "=", user.id).execute()).length, 0);
+});
+
+// API keys and role sync: the same scenario against the in-memory repositories and the Postgres ones.
+// Only fake hashes here ("hash-...") and ids from the scenario: nothing real.
+async function apiKeysScenario({ usersRepository, apiKeysRepository }) {
+    const day = 24 * 60 * 60 * 1000;
+    const owner = await usersRepository.upsertFromGithub({ githubId: 700001, login: "key-owner", avatarUrl: null, role: "user" });
+    const other = await usersRepository.upsertFromGithub({ githubId: 700002, login: "key-other", avatarUrl: null, role: "user" });
+    const first = await apiKeysRepository.createWithLimit({ userId: owner.id, name: "first", prefix: "op_live_aaaaaa", keyHash: "hash-1" }, 2);
+    await new Promise((resolve) => setTimeout(resolve, 5)); // distinct created_at, so the order is defined
+    const second = await apiKeysRepository.createWithLimit({ userId: owner.id, name: "second", prefix: "op_live_bbbbbb", keyHash: "hash-2" }, 2);
+    const third = await apiKeysRepository.createWithLimit({ userId: owner.id, name: "third", prefix: "op_live_cccccc", keyHash: "hash-3" }, 2);
+    const listed = await apiKeysRepository.listActive(owner.id);
+    const foreignRevoke = await apiKeysRepository.revoke(first.id, other.id);
+    const ownRevoke = await apiKeysRepository.revoke(first.id, owner.id);
+    const revokeAgain = await apiKeysRepository.revoke(first.id, owner.id);
+    const afterRevoke = await apiKeysRepository.createWithLimit({ userId: owner.id, name: "fourth", prefix: "op_live_dddddd", keyHash: "hash-4" }, 2);
+    const touchedAt = new Date(Date.now() - day);
+    await apiKeysRepository.touchLastUsed(second.id, touchedAt);
+    return {
+        firstKeys: Object.keys(first).sort(),
+        third,
+        listed: listed.map((key) => ({ name: key.name, prefix: key.prefix, lastUsedAt: key.lastUsedAt, keys: Object.keys(key).sort() })),
+        foreignRevoke,
+        ownRevoke,
+        revokeAgain,
+        afterRevokeName: afterRevoke?.name,
+        revokedFound: await apiKeysRepository.findActiveByHash("hash-1"),
+        unknownFound: await apiKeysRepository.findActiveByHash("hash-nope"),
+        found: { ...(await apiKeysRepository.findActiveByHash("hash-2")), keyId: "<id>", userId: "<id>", lastUsedAt: touchedAt.getTime() === (await apiKeysRepository.findActiveByHash("hash-2")).lastUsedAt.getTime() },
+        noOwner: await apiKeysRepository.createWithLimit({ userId: "00000000-0000-4000-8000-000000000000", name: "x", prefix: "op_live_eeeeee", keyHash: "hash-5" }, 2),
+        ownerId: owner.id,
+        secondId: second.id,
+    };
+}
+
+test("postgres API keys repository matches the in-memory one", { skip }, async () => {
+    const memory = await apiKeysScenario(createMemoryAuthRepositories());
+    const postgres = await apiKeysScenario({ usersRepository: createPgUsers(db), apiKeysRepository: createPgApiKeys(db) });
+    const strip = ({ third, ownerId: _o, secondId: _s, ...rest }) => ({ ...rest, third: third && { name: third.name, prefix: third.prefix } });
+    assert.deepEqual(strip(postgres), strip(memory));
+    assert.equal(postgres.third, null); // limit of 2 reached
+    assert.equal(postgres.revokedFound, undefined);
+    assert.equal(postgres.afterRevokeName, "fourth");
+    assert.deepEqual(postgres.firstKeys, ["createdAt", "id", "name", "prefix"]);
+    assert.deepEqual(postgres.listed.map((key) => key.name), ["second", "first"]); // newest first
+});
+
+test("postgres API keys: two simultaneous creations never exceed the limit", { skip }, async () => {
+    const users = createPgUsers(db);
+    const keys = createPgApiKeys(db);
+    const user = await users.upsertFromGithub({ githubId: 700010, login: "race-user", avatarUrl: null, role: "user" });
+    const results = await Promise.all([1, 2, 3, 4].map((n) => keys.createWithLimit({ userId: user.id, name: `race-${n}`, prefix: "op_live_rrrrrr", keyHash: `race-hash-${n}` }, 2)));
+    assert.equal(results.filter(Boolean).length, 2);
+    assert.equal((await keys.listActive(user.id)).length, 2);
+});
+
+test("postgres API keys: deleting the user deletes its keys, and findActiveByHash gives the current role", { skip }, async () => {
+    const users = createPgUsers(db);
+    const keys = createPgApiKeys(db);
+    const user = await users.upsertFromGithub({ githubId: 700020, login: "cascade-keys", avatarUrl: null, role: "admin" });
+    const created = await keys.createWithLimit({ userId: user.id, name: "k", prefix: "op_live_kkkkkk", keyHash: "cascade-hash" }, 5);
+    assert.equal((await keys.findActiveByHash("cascade-hash")).role, "admin");
+    await users.upsertFromGithub({ githubId: 700020, login: "cascade-keys", avatarUrl: null, role: "user" });
+    assert.equal((await keys.findActiveByHash("cascade-hash")).role, "user");
+    await users.deleteById(user.id);
+    assert.equal(await keys.findActiveByHash("cascade-hash"), undefined);
+    assert.equal((await db.selectFrom("api_keys").select("id").where("id", "=", created.id).execute()).length, 0);
+});
+
+test("syncRoles: Postgres matches memory and demotes an admin that left ADMIN_GITHUB_IDS", { skip }, async () => {
+    const scenario = async (usersRepository) => {
+        const a = await usersRepository.upsertFromGithub({ githubId: 710001, login: "sync-a", avatarUrl: null, role: "admin" });
+        const b = await usersRepository.upsertFromGithub({ githubId: 710002, login: "sync-b", avatarUrl: null, role: "user" });
+        const c = await usersRepository.upsertFromGithub({ githubId: 710003, login: "sync-c", avatarUrl: null, role: "user" });
+        const changed = await usersRepository.syncRoles([710002, 710003]); // a leaves the list, b joins, c is already user -> admin
+        const unchanged = await usersRepository.syncRoles([710002, 710003]);
+        const roles = [(await usersRepository.findById(a.id)).role, (await usersRepository.findById(b.id)).role, (await usersRepository.findById(c.id)).role];
+        const emptied = await usersRepository.syncRoles([]);
+        return { changed, unchanged, roles, emptied, finalRoles: [(await usersRepository.findById(b.id)).role, (await usersRepository.findById(c.id)).role] };
+    };
+    // a clean table, so the counts only include this scenario (the test database is throwaway)
+    await db.deleteFrom("users").execute();
+    const memory = await scenario(createMemoryAuthRepositories().usersRepository);
+    const postgres = await scenario(createPgUsers(db));
+    assert.deepEqual(postgres, memory);
+    assert.deepEqual(postgres.roles, ["user", "admin", "admin"]);
+    assert.equal(postgres.unchanged, 0);
+    assert.deepEqual(postgres.finalRoles, ["user", "user"]);
 });

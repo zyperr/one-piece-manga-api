@@ -9,6 +9,7 @@ API REST (Express, JavaScript ESM) con capítulos, volúmenes y arcos del manga 
 - `GET /api/v1/search?q=&types=&limit=`: búsqueda global en memoria (sin SQL) sobre los `findAll` de los repositorios; lógica pura en `src/utils/search.js`, servicio en `src/services/search.service.js`. Difusa (`fuzzy: true`) solo si la búsqueda normal no halla nada en ningún tipo.
 
 - Login con GitHub (`/auth/*`, `DELETE /account`): OAuth + PKCE sin scopes, sesiones por cookie `op_session` (en la base solo el hash), solo con PostgreSQL (503 si falta). Dependencias inyectadas en `createApp` (`authConfig`, `usersRepository`, `sessionsRepository`, `githubClient`); GitHub se simula con `fetchImpl` en los tests. Reglas obligatorias: `.agent/rules/05-autenticacion.md`.
+- API keys (`/account/keys`, página estática `public/account/`): `op_live_` + 32 bytes, en la base solo `HMAC-SHA256(API_KEY_PEPPER, key)`; `apiKeyAuth` (`src/middlewares/apiKeyAuth.js`) lee `x-api-key` en `/api/v1` y deja `req.auth`; `requireAdmin` protege `POST /api/v1/chapters`. No existe la `API_KEY` global (`src/middlewares/auth.js` quedó sin uso). `server.js` exige `API_KEY_PEPPER` (>= 32) con base y sincroniza roles con `ADMIN_GITHUB_IDS` al arrancar. La página no usa `innerHTML` ni web storage (hay un test).
 
 ## Comandos
 - `pnpm dev` / `pnpm start`: servidor.

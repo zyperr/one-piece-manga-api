@@ -21,6 +21,22 @@ export function createUsersRepository(db) {
             return row ? rowToUser(row) : undefined;
         },
 
+        // Makes the roles match ADMIN_GITHUB_IDS: admin for the ids in the list, user for everybody else.
+        // Only the rows that change are touched. Returns how many changed.
+        async syncRoles(adminGithubIds) {
+            return db.transaction().execute(async (trx) => {
+                let changed = 0;
+                if (adminGithubIds.length > 0) {
+                    const promoted = await trx.updateTable("users").set({ role: "admin" }).where("github_id", "in", adminGithubIds).where("role", "<>", "admin").executeTakeFirst();
+                    changed += Number(promoted.numUpdatedRows);
+                }
+                let demote = trx.updateTable("users").set({ role: "user" }).where("role", "<>", "user");
+                if (adminGithubIds.length > 0) demote = demote.where("github_id", "not in", adminGithubIds);
+                changed += Number((await demote.executeTakeFirst()).numUpdatedRows);
+                return changed;
+            });
+        },
+
         // The sessions of the user go with it (ON DELETE CASCADE)
         async deleteById(id) {
             await db.deleteFrom("users").where("id", "=", id).execute();
