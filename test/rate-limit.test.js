@@ -251,13 +251,16 @@ test("memoryStore: a rejected hit also counts as use for the eviction order", as
     assert.equal((await store.hit("b", 1, WINDOW)).allowed, true);
 });
 
-test("fallbackStore: uses the primary; on error or delay that one request is answered in memory; mode() follows the last answer", async () => {
+test("fallbackStore: uses the primary; on error or delay that one request is answered in memory; mode() follows the state of Redis", async () => {
     const clock = clockAt(0);
     const client = createFakeRedisClient({ now: clock.now });
     const primary = createRedisStore({ client, timeoutMs: 10, now: clock.now });
     const logger = { warn: () => {} };
-    const store = createFallbackStore({ primary, fallback: createMemoryStore({ now: clock.now }), now: clock.now, logger });
-    assert.equal(store.mode(), "memory"); // nothing answered yet
+    const state = { ready: false };
+    const store = createFallbackStore({ primary, fallback: createMemoryStore({ now: clock.now }), isPrimaryReady: () => state.ready, now: clock.now, logger });
+    assert.equal(store.mode(), "memory"); // the client is not ready yet
+    state.ready = true;
+    assert.equal(store.mode(), "redis"); // ready: no request has to go first
 
     assert.equal((await store.hit("x", 3, WINDOW)).remaining, 2);
     assert.equal(store.mode(), "redis");
@@ -278,6 +281,30 @@ test("fallbackStore: uses the primary; on error or delay that one request is ans
     await store.hit("x", 3, WINDOW);
     assert.equal(store.mode(), "redis");
     await new Promise((resolve) => setTimeout(resolve, 100));
+});
+
+test("fallbackStore mode(): redis only while the client is ready and the circuit is not open, whichever answered last", async () => {
+    const clock = clockAt(0);
+    const client = createFakeRedisClient({ now: clock.now });
+    const state = { ready: true };
+    const store = createFallbackStore({ primary: createRedisStore({ client, now: clock.now }), fallback: createMemoryStore({ now: clock.now }), isPrimaryReady: () => state.ready, now: clock.now, logger: { warn: () => {} } });
+    assert.equal(store.mode(), "redis"); // ready and nothing failed: before any request
+
+    state.ready = false; // the client lost its connection
+    assert.equal(store.mode(), "memory");
+    await store.hit("x", 5, WINDOW); // Redis answers nothing here, but the client is not ready: still memory
+    assert.equal(store.mode(), "memory");
+    state.ready = true;
+    assert.equal(store.mode(), "redis");
+
+    client.failWith = new Error("down"); // the client says ready but the commands fail: the circuit opens
+    await store.hit("x", 5, WINDOW);
+    assert.equal(store.mode(), "memory");
+    clock.t += 10_000; // the pause is over, but Redis has not answered yet: still not redis
+    assert.equal(store.mode(), "memory");
+    client.failWith = null;
+    await store.hit("x", 5, WINDOW);
+    assert.equal(store.mode(), "redis");
 });
 
 test("fallbackStore: the memory fallback still limits while Redis is down", async () => {
@@ -683,5 +710,37 @@ test("without trust proxy (unset, or `true`, which createApp ignores) X-Forwarde
             assert.deepEqual(await statuses(`${url}/`, 1, spoof("2.2.2.2")), [200]);
             assert.deepEqual(await statuses(`${url}/`, 1, spoof("3.3.3.3")), [429], `trustProxy=${trustProxy}`);
         });
+    }
+});
+
+test("/health shows the state of Redis right now (ready or not, circuit open), not which store answered the last request", async () => {
+    const state = { ready: false, failing: false };
+    const primary = { hit: async (name, limit) => {
+        if (state.failing) throw new Error("down");
+        return { allowed: true, limit, remaining: limit, resetSeconds: 1 };
+    } };
+    const store = createFallbackStore({ primary, fallback: createMemoryStore(), isPrimaryReady: () => state.ready, logger: { warn: () => {} } });
+    const app = createApp({
+        ...repositories(dataFile),
+        imageService: {},
+        authConfig,
+        apiKeysRepository: memoryAuth.apiKeysRepository,
+        rateLimitStore: store,
+        rateLimits: { ip: 1000, anonymous: 1000, apiKey: 1000, auth: 1000 },
+    });
+    const srv = await new Promise((resolve) => { const s = app.listen(0, () => resolve(s)); });
+    try {
+        const mode = async () => (await (await fetch(`http://localhost:${srv.address().port}/health`)).json()).rateLimit;
+        assert.equal(await mode(), "memory"); // client not ready (and no request has reached the identity layer)
+        state.ready = true;
+        assert.equal(await mode(), "redis"); // ready: shown at once, no identity-layer request needed
+        state.failing = true;
+        await fetch(`http://localhost:${srv.address().port}/api/v1/chapters`); // Redis fails: the circuit opens
+        assert.equal(await mode(), "memory");
+        state.ready = false;
+        state.failing = false;
+        assert.equal(await mode(), "memory");
+    } finally {
+        srv.close();
     }
 });

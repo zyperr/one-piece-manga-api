@@ -1,4 +1,5 @@
 import path from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import cookieParser from "cookie-parser";
@@ -34,9 +35,15 @@ import { createMemoryStore } from "./rateLimit/memoryStore.js";
 import { createFallbackStore } from "./rateLimit/fallbackStore.js";
 import { RATE_LIMIT_DEFAULTS } from "./rateLimit/slidingWindow.js";
 import { httpError } from "./utils/httpError.js";
+import { buildOpenApiDocument } from "./docs/openapi.js";
 
 // The static /account page (HTML, JS and CSS written by hand, no build step)
 const accountDir = fileURLToPath(new URL("../public/account", import.meta.url));
+// The static /docs page (index.html and docs.js, also by hand) and the only two files of Swagger UI it needs,
+// served from node_modules so nothing comes from a CDN
+const docsDir = fileURLToPath(new URL("../public/docs", import.meta.url));
+const swaggerUiDir = createRequire(import.meta.url)("swagger-ui-dist/absolute-path.js")();
+const SWAGGER_UI_FILES = new Set(["swagger-ui.css", "swagger-ui-bundle.js"]);
 
 // Builds the Express app from its dependencies (no listen, no env access): easy to test.
 export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000, authConfig, usersRepository, sessionsRepository, apiKeysRepository, githubClient, now = () => new Date(), trustProxy = false, rateLimitStore, ipShieldStore, rateLimits = {} }) {
@@ -98,14 +105,19 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     app.use(securityHeaders()); // before everything else, so even errors carry the headers
     app.use(cacheControl({ maxAge: cacheMaxAge }));
     // CORS goes first so that a page from another origin can also read the shield's 429 and its Retry-After
-    app.use(["/api/v1", "/health"], readOnlyCors()); // /auth and /account get no CORS on purpose (cookies; no-store comes from cacheControl)
+    app.use(["/api/v1", "/health", "/openapi.json"], readOnlyCors()); // /auth and /account get no CORS on purpose (cookies; no-store comes from cacheControl)
     app.use(ipShield); // every route, before cookies, the key lookup and the body: whoever passes the limit costs almost nothing
     app.use(["/auth", "/account"], cookieParser()); // no secret: no signed cookies, session ids are looked up by hash
     app.set("json spaces", 2);
     app.use(express.json({ limit: "100kb" }));
     app.use(express.urlencoded({ extended: false }));
 
+    // built once, here: the routes only serve it
+    const openApiDocument = buildOpenApiDocument({ version: "v1" });
+
     app.use(createRouter({
+        openApiDocument,
+        cacheMaxAge,
         chaptersController,
         volumesController,
         arcsController,
@@ -134,6 +146,19 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     accountPage.use(express.static(accountDir, { index: false, redirect: false, cacheControl: false }));
     accountPage.get("/", (req, res) => res.sendFile(path.join(accountDir, "index.html"), { cacheControl: false }));
     app.use("/account", accountPage);
+
+    // /docs page, same way: static files plus GET /docs (no redirect). Swagger UI's own files go under /docs/assets
+    // through a middleware that only knows the two names above (no directory listing, no source maps, no other file)
+    const docsAssets = (req, res, next) => {
+        const name = req.path.slice(1);
+        if ((req.method !== "GET" && req.method !== "HEAD") || !SWAGGER_UI_FILES.has(name)) return next();
+        res.sendFile(path.join(swaggerUiDir, name));
+    };
+    const docsPage = express.Router();
+    docsPage.use(express.static(docsDir, { index: false, redirect: false, cacheControl: false }));
+    docsPage.get("/", (req, res) => res.sendFile(path.join(docsDir, "index.html"), { cacheControl: false }));
+    app.use("/docs/assets", docsAssets);
+    app.use("/docs", docsPage);
 
     app.use(notFound);
     app.use(errorHandler);

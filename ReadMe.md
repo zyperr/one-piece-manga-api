@@ -3,6 +3,8 @@
 
 A One piece API that provides you all the current chapter and volumes to 109 with the amount of pages,title,cover,volume title and other.
 
+**Documentation:** interactive at [`/docs`](/docs) (Swagger UI) and the OpenAPI 3.1 document at [`/openapi.json`](/openapi.json). "Try it out" only runs `GET` operations.
+
 
 
 
@@ -18,6 +20,7 @@ src/
   app.js             builds the Express app (no listen, easy to test)
   config/            environment variables and Cloudinary setup
   routes/            URL -> controller
+  docs/              OpenAPI document (openapi.js), response schemas (schemas.js) and the Joi -> OpenAPI converter (joiToOpenApi.js)
   controllers/       read the request / write the response
   services/          business logic (chapters, volumes, arcs, characters, devil fruits, organizations, search, image upload)
   repositories/      data access: JSON store repositories, and repositories/postgres/ (PostgreSQL via Kysely)
@@ -30,6 +33,7 @@ src/
 data/data.json       chapters, volumes, arcs, characters, devil fruits and organizations (also the seed for PostgreSQL)
 docker/postgres/     init.sql: creates the limited user onepiece_app (dev only)
 docker-compose.yml   local PostgreSQL 17 and Redis 7
+public/              static pages: /account and /docs (no build step, no inline scripts)
 test/                node:test tests
 ```
 
@@ -242,6 +246,17 @@ What it stores in `data/data.json`:
 ## API Reference
 All data endpoints live under `/api/v1`. `/` (welcome) and `/health` have no version.
 
+### OpenAPI document and `/docs`
+
+`GET /openapi.json` is the OpenAPI 3.1 document of the whole API (open CORS and the same public cache as `/api/v1`), and `GET /docs` shows it with [Swagger UI](https://swagger.io/tools/swagger-ui/). Both are served by the API itself: the Swagger UI files come from `node_modules/swagger-ui-dist` (no CDN) and the page has no inline script, so the `helmet` CSP is the same as everywhere else. "Try it out" is enabled only for `GET`; the endpoints that write (`POST /api/v1/chapters`, `/auth`, `/account`) are documented but cannot be sent from the page. The key typed in "Authorize" is not stored in the browser.
+
+How the document is made (built once when the app starts, in `src/docs/`):
+- **Parameters and request bodies are generated from the Joi schemas** of `src/schemas/` with `joi-to-json` (`joiToOpenApi.js`), so a limit changed in Joi changes the documentation. What Joi cannot say (for example `minBounty <= maxBounty`) is written as the description of the parameter in `openapi.js`.
+- **Responses are written by hand** as `components.schemas` in `schemas.js`, closed with `additionalProperties: false`.
+- **The tests keep it in sync** (`test/openapi.test.js`): the document must be valid OpenAPI 3.1; every route registered in Express must be documented and every documented operation must exist in Express; and the real responses of the test app are validated with `ajv` against `components.schemas`, so a field added to a response without documenting it makes a test fail.
+
+To add an endpoint: add its route, then add the operation to `buildPaths()` in `src/docs/openapi.js` (with its parameters from the Joi schema) and its response schema to `src/docs/schemas.js`. If you forget, `pnpm test` fails.
+
 ### little thing you'll need to know.
 `Cover` is the url of the volume cover on Cloudinary, **reduced** (600 px wide, automatic quality and format: a few KB instead of several MB), so you can use it directly in an `<img>`. `CoverOriginal` is the full size image. Chapters and volumes without a Cloudinary image have neither of the two.
 #### Get all items
@@ -344,11 +359,11 @@ Tells whether the API and its data source (PostgreSQL or `data/data.json`) answe
 { "status": "ok", "database": "postgres", "rateLimit": "redis", "uptime": 3600, "version": "v1" }
 ```
 
-`database` is `postgres` or `json`, `rateLimit` is `redis` or `memory` (which store answered the last rate limit check, see [Rate limits](#rate-limits)), `uptime` are the seconds since the server started. The result is **kept for 5 seconds, failures too**: after the database recovers `/health` can keep answering `503` for up to 5 seconds. However many requests arrive, the database is checked at most once every 5 seconds, and requests that arrive during a check share it. If the data source fails or takes more than 2 seconds the answer is `503` with `{ "status": "error", "database": "postgres" }`; the reason is only written to the server log.
+`database` is `postgres` or `json`, `rateLimit` is `redis` or `memory` (where the counters of the rate limit live **right now**: `redis` while the Redis client is connected and its last use did not fail, `memory` without `REDIS_URL`, while Redis is not connected or while the 10-second pause after a failure lasts; see [Rate limits](#rate-limits)), `uptime` are the seconds since the server started. The result is **kept for 5 seconds, failures too**: after the database recovers `/health` can keep answering `503` for up to 5 seconds. However many requests arrive, the database is checked at most once every 5 seconds, and requests that arrive during a check share it. If the data source fails or takes more than 2 seconds the answer is `503` with `{ "status": "error", "database": "postgres" }`; the reason is only written to the server log.
 
 ## Caching and CORS
 
-- **CORS:** `/api/v1` and `/health` answer with `Access-Control-Allow-Origin: *` for `GET`, `HEAD` and `OPTIONS`, so any website can read the API from the browser. The write endpoint (`POST /api/v1/chapters`) is **not** enabled for other origins. Browsers may send the `x-api-key` header in cross-origin reads (the preflight accepts it).
+- **CORS:** `/api/v1`, `/health` and `/openapi.json` answer with `Access-Control-Allow-Origin: *` for `GET`, `HEAD` and `OPTIONS`, so any website can read the API from the browser. The write endpoint (`POST /api/v1/chapters`) is **not** enabled for other origins. Browsers may send the `x-api-key` header in cross-origin reads (the preflight accepts it).
 - **Security headers:** every response carries the [helmet](https://helmetjs.github.io/) headers (`X-Content-Type-Options: nosniff`, etc.) and `Cross-Origin-Resource-Policy: cross-origin`.
 - **Cache:** successful `GET`/`HEAD` answers of `/api/v1` send `Cache-Control: public, max-age=<CACHE_MAX_AGE>, stale-while-revalidate=86400` (`CACHE_MAX_AGE` defaults to `300` seconds). Errors, writes and `/health` send `Cache-Control: no-store`.
 - **Revalidation:** every answer has an `ETag`; send it back in `If-None-Match` and the API answers `304 Not Modified` without a body.

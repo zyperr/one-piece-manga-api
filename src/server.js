@@ -57,7 +57,8 @@ function buildRateLimitStore() {
         console.warn("Redis client error: reconnecting (the rate limit uses memory meanwhile)");
     });
     client.connect().catch(() => console.warn("Redis connection could not be started: the rate limit uses memory"));
-    return createFallbackStore({ primary: createRedisStore({ client, timeoutMs: redisTimeoutMs }), fallback });
+    // isReady: the client is connected right now (false while it connects or reconnects), so /health does not wait for a request to notice
+    return createFallbackStore({ primary: createRedisStore({ client, timeoutMs: redisTimeoutMs }), fallback, isPrimaryReady: () => client.isReady });
 }
 
 function buildRepositories() {
