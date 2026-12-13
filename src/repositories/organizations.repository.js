@@ -1,6 +1,7 @@
-// Same shape as the PostgreSQL repository: the public fields with the member counts, without the Members list
-function toOrganization(organization) {
-    const members = organization.Members ?? [];
+// Same shape as the PostgreSQL repository: the public fields with the member counts, without the Members list.
+// Members whose character is not in the document are not counted: the seed skips them too, so both modes agree.
+function toOrganization(organization, characterIds) {
+    const members = (organization.Members ?? []).filter((member) => characterIds.has(member.CharacterId));
     return {
         id: organization.id,
         Name: organization.Name,
@@ -34,18 +35,21 @@ function toOrganization(organization) {
     };
 }
 
+const characterIdsOf = (document) => new Set((document.Characters ?? []).map((character) => character.id));
+
 // Data access for the crews and organizations (data/data.json -> Organizations)
 export function createOrganizationsRepository(store) {
     return {
         async findAll() {
             const document = await store.read();
-            return (document.Organizations ?? []).map(toOrganization).sort((a, b) => a.Name.localeCompare(b.Name));
+            const characterIds = characterIdsOf(document);
+            return (document.Organizations ?? []).map((organization) => toOrganization(organization, characterIds)).sort((a, b) => a.Name.localeCompare(b.Name));
         },
 
         async findById(id) {
             const document = await store.read();
             const organization = (document.Organizations ?? []).find((item) => item.id === id);
-            return organization ? toOrganization(organization) : undefined;
+            return organization ? toOrganization(organization, characterIdsOf(document)) : undefined;
         },
     };
 }
