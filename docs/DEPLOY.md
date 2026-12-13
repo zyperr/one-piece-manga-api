@@ -58,15 +58,15 @@ env DATABASE_MIGRATION_URL='postgres://<owner>:<owner-password>@<host>/<database
 
 (Both commands print what they do. Typing the URL leaves it in your shell history: clear that entry afterwards, or paste it from a password manager.)
 
-Verify that the limited role really cannot change the schema. In the Neon SQL Editor, or with `psql` and the `DATABASE_URL` of step 1:
+Verify that the limited role really cannot change the schema. **Do not use the Neon SQL Editor for this**: it connects as the owner, which *can* create tables, so the test would prove nothing. Connect as `onepiece_app` from your terminal with its `DATABASE_URL` (fish; `read -s` keeps the URL out of the history):
 
-```sql
--- connected as onepiece_app
-CREATE TABLE should_fail (id int);
--- expected: ERROR: permission denied for schema public
-SELECT count(*) FROM chapters;   -- expected: a number (it can read)
-DELETE FROM chapters WHERE false; -- expected: DELETE 0 (it can write rows)
+```fish
+read -s -x APP_URL
+node -e "const pg=require('pg'); const c=new pg.Client(process.env.APP_URL); c.connect().then(()=>c.query('SELECT current_user')).then(r=>{console.log('Connected as:',r.rows[0].current_user); return c.query('CREATE TABLE should_fail (id int)')}).then(()=>console.log('WRONG: the table was created'),e=>console.log(e.code==='42501'?'OK: permission denied':'Other error: '+e.code)).finally(()=>c.end())"
+set -e APP_URL
 ```
+
+Expected: `Connected as: onepiece_app` and then `OK: permission denied`.
 
 If `CREATE TABLE` **succeeds** (an old Postgres where everybody may create in `public`), drop the table and run, as the owner: `REVOKE CREATE ON SCHEMA public FROM PUBLIC;`.
 

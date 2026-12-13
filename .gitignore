@@ -78,6 +78,9 @@ web_modules/
 
 # dotenv environment variable files
 .env
+# any other env file (e.g. .env.neon with production credentials); only the template is tracked
+.env.*
+!.env.example
 .env.development.local
 .env.test.local
 .env.production.local
