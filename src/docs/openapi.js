@@ -124,8 +124,8 @@ function buildPaths() {
                 tags: ["Docs"],
                 operationId: "getIndex",
                 summary: "API index",
-                description: "Welcome message with the list of endpoints.",
-                responses: { 200: success("The index.", json("ApiIndex")), 429: responseRef("TooManyRequests") },
+                description: "Welcome message with the list of endpoints. A browser (an `Accept` header that prefers `text/html`) is redirected to `/docs` instead; any other client (`*/*`, `application/json`) gets the JSON.",
+                responses: { 200: success("The index.", json("ApiIndex")), 302: redirect("Browsers are sent to the interactive docs (`Location: /docs`)."), 429: responseRef("TooManyRequests") },
             },
         },
         "/openapi.json": {
