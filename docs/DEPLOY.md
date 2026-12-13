@@ -153,6 +153,23 @@ Render sits in front of the app, so `req.ip` is the proxy's address until `TRUST
    `xForwardedFor` will show `9.9.9.9, <your-ip>, ...` (Render adds to what the client sends), but `ip` must **still be your real IP**. If `ip` becomes `9.9.9.9`, the number is too high: lower it.
 7. When done, **remove `DEBUG_IP`** (empty or delete it) and save. The route disappears (plain `404`); the code stays but is inert. Keep `TRUST_PROXY`.
 
+### Measured value (2026-12-13): `TRUST_PROXY=3`
+
+The chain seen from the app, from the server outwards:
+
+| Hop | Address seen | What it is |
+|---|---|---|
+| 1 | `remoteAddress` = `::1` | a local proxy inside the service |
+| 2 | last entry of `X-Forwarded-For` (`10.x.x.x`) | Render's internal load balancer |
+| 3 | next entry (a Cloudflare address, e.g. `162.158.x.x`) | Cloudflare, in front of Render |
+| — | the entry before those | **the client** |
+
+With `3`, `ip` was the real client IP both with and without a fake `X-Forwarded-For` (the fake value lands to the left of the real one and is ignored).
+
+Render does not document this chain, so it can change. Re-measure (this whole step, with `DEBUG_IP=1` only for the test) after any Render infrastructure notice, or if the rate limit behaves oddly:
+- everybody hitting `429` together → there are now **more** hops than 3 (clients share one IP): raise it;
+- `ip` following a fake `X-Forwarded-For` → there are now **fewer** hops (spoofable): lower it, at once.
+
 ## 8. Final checks
 
 - `GET https://<service>.onrender.com/health` returns `{"status":"ok","database":"postgres","rateLimit":"redis", ...}`. `"database":"json"` means `DATABASE_URL` is not reaching the app; `"rateLimit":"memory"` means Redis is not connected (check `REDIS_URL`; the app still works).
