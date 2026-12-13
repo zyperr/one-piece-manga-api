@@ -120,6 +120,7 @@ const fixture = {
             RomanizedName: "Sabo",
             Epithet: "Flame Emperor",
             Alias: ["Lucy"],
+            HasBounty: true,
             Bounty: 602000000,
             BountyAtLeast: false,
             BountyStars: null,
@@ -140,6 +141,7 @@ const fixture = {
             RomanizedName: null,
             Epithet: "Fire Fist",
             Alias: [],
+            HasBounty: true,
             Bounty: 550000000,
             BountyAtLeast: false,
             BountyStars: null,
@@ -160,6 +162,7 @@ const fixture = {
             RomanizedName: null,
             Epithet: "Straw Hat Luffy",
             Alias: ["Lucy"],
+            HasBounty: true,
             Bounty: 3000000000,
             BountyAtLeast: false,
             BountyStars: null,
@@ -506,6 +509,8 @@ test("postgres sessions: deleteExpired removes only the expired ones (of every u
     };
     const memory = createMemoryAuthRepositories();
     const memoryResult = await scenario({ ...memory, list: async () => [...memory.sessions.keys()] });
+    // deleteExpired sweeps every user: start from an empty table so sessions left by earlier tests are not counted
+    await db.deleteFrom("sessions").execute();
     const users = createPgUsers(db);
     const sessions = createPgSessions(db);
     const pgResult = await scenario({

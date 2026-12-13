@@ -6,6 +6,7 @@ description: Audita con git diff la ronda del implementador contra TASKS.md y la
 El implementador terminó su ronda. Actuá como arquitecto y auditor: leé `TASKS.md` en la raíz y usá `git status` y `git diff` para revisar todos los cambios (los archivos nuevos sin seguimiento también). Las reglas permanentes están en `.agent/rules/` y en `CLAUDE.md`.
 
 Corré `pnpm test` vos mismo; no te fíes del resultado que anotó el implementador.
+Los tests de integración (Postgres y Redis) se saltan si no hay `TEST_DATABASE_URL` / `TEST_REDIS_URL`: un resultado local con tests saltados **no alcanza para aprobar**. La aprobación final exige el CI del Pull Request en verde (corre todo, y falla si algún test se salta). Si el CI todavía no corrió, aprobar "condicionado al CI" y revisarlo antes del merge.
 
 Checklist, por cada tarea marcada `[x]`:
 1. **Contrato:** ¿cumple los criterios de aceptación y respeta nombres de funciones y campos definidos en `TASKS.md`?
