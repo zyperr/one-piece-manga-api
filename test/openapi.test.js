@@ -635,3 +635,24 @@ test("GET /account answers the 503 that the document describes when login is not
     assert.equal(res.headers.get("cache-control"), "no-store");
     assertFits("Error", await res.json(), "GET /account 503");
 });
+
+test("GET / sends browsers to /docs (302) and keeps the JSON index for API clients", async () => {
+    const html = { accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" }; // what a browser sends
+    const browser = await fetch(`${base}/`, { headers: html, redirect: "manual" });
+    assert.equal(browser.status, 302);
+    assert.equal(browser.headers.get("location"), "/docs");
+    assert.match(browser.headers.get("vary") ?? "", /Accept/i);
+    const head = await fetch(`${base}/`, { method: "HEAD", headers: html, redirect: "manual" });
+    assert.equal(head.status, 302);
+    // the redirect lands on the docs page
+    const followed = await fetch(`${base}/`, { headers: html });
+    assert.equal(followed.status, 200);
+    assert.equal(new URL(followed.url).pathname, "/docs");
+    // curl and fetch send */* (or ask for JSON): the index as before
+    for (const accept of ["*/*", "application/json"]) {
+        const client = await fetch(`${base}/`, { headers: { accept }, redirect: "manual" });
+        assert.equal(client.status, 200, accept);
+        assert.equal((await client.json()).message, "Welcome to One Piece API");
+        assert.match(client.headers.get("vary") ?? "", /Accept/i);
+    }
+});

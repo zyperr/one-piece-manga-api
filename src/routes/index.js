@@ -15,6 +15,10 @@ export function createRouter(deps) {
     const router = Router();
 
     router.get("/", (req, res) => {
+        // A browser (Accept prefers text/html) goes to the interactive docs; API clients (curl, fetch: */* or JSON)
+        // keep getting the JSON index. 302, not 301: browsers do not remember it forever. Vary: the answer depends on Accept.
+        res.vary("Accept");
+        if (req.accepts(["json", "html"]) === "html") return res.redirect(302, "/docs");
         const baseUrl = `${req.protocol}://${req.get("host")}`;
         res.json({
             message: "Welcome to One Piece API",
