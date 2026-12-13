@@ -344,8 +344,8 @@ function buildPaths() {
                 tags: ["Account"],
                 operationId: "getAccountPage",
                 summary: "Account page",
-                description: "The static page where a person logs in and manages their API keys.",
-                responses: { 200: success("The HTML page.", html), 429: responseRef("TooManyRequests") },
+                description: "The static page where a person logs in and manages their API keys. Like the rest of `/account`, it answers 503 when login is not available in this deployment.",
+                responses: { 200: success("The HTML page.", html), 429: responseRef("TooManyRequests"), 503: loginUnavailable },
             },
             delete: {
                 tags: ["Account"],

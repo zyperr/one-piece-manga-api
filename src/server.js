@@ -1,5 +1,5 @@
 import { createClient } from "redis";
-import { config } from "./config/env.js";
+import { config, checkProductionConfig, listenMessage } from "./config/env.js";
 import { createApp } from "./app.js";
 import { createJsonHealthCheck } from "./repositories/health.js";
 import { createPgHealthCheck } from "./repositories/postgres/health.js";
@@ -26,6 +26,11 @@ import { isCloudinaryConfigured } from "./config/cloudinary.js";
 import { createMemoryStore } from "./rateLimit/memoryStore.js";
 import { createRedisStore } from "./rateLimit/redisStore.js";
 import { createFallbackStore } from "./rateLimit/fallbackStore.js";
+import { createShutdown, registerShutdown } from "./utils/shutdown.js";
+import { startSessionCleanup } from "./utils/sessionCleanup.js";
+
+// Things to close on shutdown (pool, Redis client, timers), filled by the builders below
+const closers = [];
 
 const REDIS_CONNECT_TIMEOUT_MS = 2000;
 const REDIS_MAX_RECONNECT_WAIT_MS = 5000;
@@ -56,6 +61,14 @@ function buildRateLimitStore() {
         lastErrorLogAt = Date.now();
         console.warn("Redis client error: reconnecting (the rate limit uses memory meanwhile)");
     });
+    // close() waits for pending commands; if the client never connected it throws, so destroy it instead
+    closers.push(async () => {
+        try {
+            await client.close();
+        } catch {
+            client.destroy();
+        }
+    });
     client.connect().catch(() => console.warn("Redis connection could not be started: the rate limit uses memory"));
     // isReady: the client is connected right now (false while it connects or reconnects), so /health does not wait for a request to notice
     return createFallbackStore({ primary: createRedisStore({ client, timeoutMs: redisTimeoutMs }), fallback, isPrimaryReady: () => client.isReady });
@@ -64,6 +77,7 @@ function buildRateLimitStore() {
 function buildRepositories() {
     if (config.databaseUrl) {
         const db = createDb(config.databaseUrl);
+        closers.push(() => db.destroy()); // ends the pg pool
         return {
             chaptersRepository: createPgChaptersRepository(db),
             volumesRepository: createPgVolumesRepository(db),
@@ -90,6 +104,15 @@ function buildRepositories() {
         healthCheck: createJsonHealthCheck(store),
         healthDatabase: "json",
     };
+}
+
+// Production refuses to start with a config that would run badly or unsafely (only variable names are printed)
+const production = checkProductionConfig(config, process.env);
+for (const warning of production.warnings) console.warn(`Production warning: ${warning}`);
+if (production.errors.length > 0) {
+    for (const error of production.errors) console.error(`Production config error: ${error}`);
+    console.error("The server will not start.");
+    process.exit(1);
 }
 
 // With a database the API keys need their pepper: refuse to start without it (the value is never printed)
@@ -128,6 +151,7 @@ const app = createApp({
     coverWidth: config.coverWidth,
     cacheMaxAge: config.cacheMaxAge,
     trustProxy: config.trustProxy,
+    debugIp: config.debugIp,
     rateLimitStore: buildRateLimitStore(),
     rateLimits: {
         windowSeconds: config.rateLimit.windowSeconds,
@@ -149,6 +173,13 @@ if (!isCloudinaryConfigured()) {
     console.warn("Cloudinary is not configured: uploading covers will answer 503.");
 }
 
-app.listen(config.port, () => {
-    console.log(`One Piece API listening on http://localhost:${config.port}`);
+// Expired sessions pile up in Postgres otherwise (the JSON mode has no sessions). unshift: the timer stops before the pool closes
+if (repositories.sessionsRepository) {
+    closers.unshift(startSessionCleanup({ sessionsRepository: repositories.sessionsRepository }));
+}
+
+// No host: listens on every interface (Render needs it; a loopback-only bind would not be reachable)
+const server = app.listen(config.port, () => {
+    console.log(listenMessage(config));
 });
+registerShutdown(createShutdown({ server, closers }));

@@ -305,8 +305,17 @@ function registeredOperations(expressApp) {
     return found;
 }
 
+// Routes that exist in Express on purpose without OpenAPI documentation. Add one only with the reason.
+const UNDOCUMENTED_ROUTES = new Set([
+    // temporary TRUST_PROXY diagnostic (admin only, off unless DEBUG_IP=1): it goes away once the proxy count is measured
+    "GET /debug/ip",
+    // the icon that browsers ask for by themselves: a static file, not part of the API
+    "GET /favicon.svg",
+    "GET /favicon.ico",
+]);
+
 test("coverage: every route of the Express app is documented and every documented operation exists in Express", () => {
-    const registered = new Set(registeredOperations(app));
+    const registered = new Set(registeredOperations(app).filter((name) => !UNDOCUMENTED_ROUTES.has(name)));
     const documented = new Set(documentedOperations(doc));
     assert.ok(registered.size >= 25, `the walk found only ${registered.size} routes`); // it cannot pass by finding nothing
     assert.deepEqual([...registered].filter((name) => !documented.has(name)).sort(), [], "registered in Express but not documented (add them to src/docs/openapi.js)");
@@ -557,4 +566,72 @@ test("the CSP of /docs has no unsafe-inline or unsafe-eval in script-src, and th
     // an explicit eval would be a different story
     const bundle = await (await fetch(`${base}/docs/assets/swagger-ui-bundle.js`)).text();
     assert.ok(!/\beval\s*\(/.test(bundle));
+});
+
+test("the exclusion list of the coverage test only holds routes that exist, and none of them is documented", () => {
+    const withDebug = createApp({ rateLimits: HIGH_LIMITS, ...repositories(dataFile), imageService: {}, authConfig, debugIp: true });
+    const existing = new Set(registeredOperations(withDebug));
+    const documented = new Set(documentedOperations(doc));
+    for (const name of UNDOCUMENTED_ROUTES) {
+        assert.ok(existing.has(name), `${name} is excluded but does not exist`);
+        assert.ok(!documented.has(name), `${name} is excluded but documented`);
+    }
+    assert.ok(!registeredOperations(app).includes("GET /debug/ip")); // off by default
+});
+
+// ---------- static assets: cache, favicon, GET /account without login ----------
+
+test("the Swagger UI files are cacheable for a day, while /docs and /account stay no-store", async () => {
+    for (const name of ["swagger-ui.css", "swagger-ui-bundle.js"]) {
+        const res = await fetch(`${base}/docs/assets/${name}`);
+        assert.equal(res.status, 200, name);
+        assert.equal(res.headers.get("cache-control"), "public, max-age=86400", name);
+        await res.arrayBuffer();
+    }
+    // a file that is not served keeps the no-store of the 404
+    assert.equal((await fetch(`${base}/docs/assets/package.json`)).headers.get("cache-control"), "no-store");
+    for (const page of ["/docs", "/account"]) {
+        assert.equal((await fetch(`${base}${page}`)).headers.get("cache-control"), "no-store", page);
+    }
+    assert.equal((await fetch(`${base}/docs/docs.js`)).headers.get("cache-control"), "no-store");
+});
+
+test("GET /favicon.svg serves the icon with a one-day cache, and /favicon.ico answers 204 with the same cache", async () => {
+    const svg = await fetch(`${base}/favicon.svg`);
+    assert.equal(svg.status, 200);
+    assert.equal(svg.headers.get("content-type"), "image/svg+xml");
+    assert.equal(svg.headers.get("cache-control"), "public, max-age=86400");
+    const text = await svg.text();
+    assert.match(text, /^<svg\b/);
+    // a standalone image: no script, no event handler, no external reference
+    assert.ok(!/<script|\son[a-z]+\s*=|https?:\/\/(?!www\.w3\.org\/2000\/svg)/i.test(text));
+    const head = await fetch(`${base}/favicon.svg`, { method: "HEAD" });
+    assert.equal(head.status, 200);
+
+    const ico = await fetch(`${base}/favicon.ico`);
+    assert.equal(ico.status, 204);
+    assert.equal(ico.headers.get("cache-control"), "public, max-age=86400");
+    assert.equal((await ico.arrayBuffer()).byteLength, 0);
+    // only reads
+    assert.equal((await fetch(`${base}/favicon.svg`, { method: "POST" })).status, 404);
+    assert.equal((await fetch(`${base}/favicon.ico`, { method: "POST" })).status, 404);
+});
+
+test("the favicon is linked from /docs and /account and the CSP lets the page load it (img-src has 'self')", async () => {
+    for (const page of ["/docs", "/account"]) {
+        const html = await (await fetch(`${base}${page}`, { headers: { cookie: "" } })).text();
+        assert.match(html, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/, page);
+    }
+    const csp = (await fetch(`${base}/favicon.svg`)).headers.get("content-security-policy");
+    const imgSrc = csp.split(";").map((part) => part.trim()).find((part) => part.startsWith("img-src "));
+    assert.match(imgSrc, /'self'/);
+});
+
+test("GET /account answers the 503 that the document describes when login is not available", async () => {
+    assert.ok(doc.paths["/account"].get.responses[503]);
+    const unavailable = await listen({ authConfig: undefined, usersRepository: undefined, sessionsRepository: undefined, apiKeysRepository: undefined, githubClient: undefined });
+    const res = await fetch(`${unavailable.base}/account`);
+    assert.equal(res.status, 503);
+    assert.equal(res.headers.get("cache-control"), "no-store");
+    assertFits("Error", await res.json(), "GET /account 503");
 });

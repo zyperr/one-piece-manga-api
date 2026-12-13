@@ -1,0 +1,72 @@
+name: Deploy
+
+# main is production: every push to main runs the tests, applies the migrations and asks Render to deploy.
+# Render's own auto-deploy is OFF (see render.yaml), so nothing reaches production without passing through here.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The secrets below live only in this GitHub environment (restricted to the main branch)
+    environment: production
+    # One deploy at a time, and a running one is never cancelled halfway (a migration could be in progress)
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # db:migrate would fall back to DATABASE_URL when this one is missing: stop instead of guessing
+      - name: Check the migration secret
+        env:
+          DATABASE_MIGRATION_URL: ${{ secrets.DATABASE_MIGRATION_URL }}
+        run: |
+          if [ -z "$DATABASE_MIGRATION_URL" ]; then
+            echo "::error::The secret DATABASE_MIGRATION_URL is not set in the 'production' environment"
+            exit 1
+          fi
+
+      # The URL of the database OWNER (DDL permissions). The web service only has the limited app user.
+      - name: Apply the migrations
+        env:
+          DATABASE_MIGRATION_URL: ${{ secrets.DATABASE_MIGRATION_URL }}
+        run: pnpm db:migrate
+
+      # No `set -x` and no echo of the URL: the hook is a secret (anyone who has it can trigger a deploy).
+      # `ref` makes Render deploy exactly the commit that was just tested, not whatever main is by the time it builds.
+      - name: Trigger the Render deploy
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::error::The secret RENDER_DEPLOY_HOOK_URL is not set in the 'production' environment"
+            exit 1
+          fi
+          case "$RENDER_DEPLOY_HOOK_URL" in *\?*) separator="&" ;; *) separator="?" ;; esac
+          curl -fsS --max-time 30 -X POST -o /dev/null "${RENDER_DEPLOY_HOOK_URL}${separator}ref=${COMMIT_SHA}"
+          echo "Deploy requested for commit ${COMMIT_SHA}"

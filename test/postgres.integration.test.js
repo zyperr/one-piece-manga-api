@@ -490,6 +490,33 @@ test("postgres sessions: deleteExpiredForUser removes only expired ones and dele
     assert.equal((await db.selectFrom("sessions").select("id_hash").where("user_id", "=", user.id).execute()).length, 0);
 });
 
+test("postgres sessions: deleteExpired removes only the expired ones (of every user) and says how many, like the in-memory one", { skip }, async () => {
+    const hour = 60 * 60 * 1000;
+    const scenario = async ({ usersRepository, sessionsRepository, list }) => {
+        const first = await usersRepository.upsertFromGithub({ githubId: 999101, login: "sweep-one", avatarUrl: null, role: "user" });
+        const second = await usersRepository.upsertFromGithub({ githubId: 999102, login: "sweep-two", avatarUrl: null, role: "user" });
+        const at = new Date();
+        await sessionsRepository.create({ idHash: "s-valid-1", userId: first.id, expiresAt: new Date(at.getTime() + hour) });
+        await sessionsRepository.create({ idHash: "s-valid-2", userId: second.id, expiresAt: new Date(at.getTime() + hour) });
+        await sessionsRepository.create({ idHash: "s-old-1", userId: first.id, expiresAt: new Date(at.getTime() - hour) });
+        await sessionsRepository.create({ idHash: "s-old-2", userId: second.id, expiresAt: new Date(at.getTime() - 1) });
+        const removed = await sessionsRepository.deleteExpired(at);
+        const again = await sessionsRepository.deleteExpired(at);
+        return { removed, again, left: (await list([first.id, second.id])).sort() };
+    };
+    const memory = createMemoryAuthRepositories();
+    const memoryResult = await scenario({ ...memory, list: async () => [...memory.sessions.keys()] });
+    const users = createPgUsers(db);
+    const sessions = createPgSessions(db);
+    const pgResult = await scenario({
+        usersRepository: users,
+        sessionsRepository: sessions,
+        list: async (ids) => (await db.selectFrom("sessions").select("id_hash").where("user_id", "in", ids).execute()).map((row) => row.id_hash),
+    });
+    assert.deepEqual(memoryResult, { removed: 2, again: 0, left: ["s-valid-1", "s-valid-2"] });
+    assert.deepEqual(pgResult, memoryResult);
+});
+
 // API keys and role sync: the same scenario against the in-memory repositories and the Postgres ones.
 // Only fake hashes here ("hash-...") and ids from the scenario: nothing real.
 async function apiKeysScenario({ usersRepository, apiKeysRepository }) {

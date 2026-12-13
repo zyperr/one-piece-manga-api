@@ -40,3 +40,9 @@ Las reglas completas están en `.agent/rules/` (proyecto y capas, estilo y tests
 ## Comandos de Claude Code
 - `/implementar [tareas]`: ejecuta las tareas pendientes de `TASKS.md` en un subagente aparte con Sonnet (`.claude/skills/implementar`).
 - `/auditar`: audita la ronda con el checklist de `.agent/skills/auditar` (`.claude/skills/auditar`).
+
+## Ramas
+`main` es producción. Todo trabajo nuevo va en una rama `feat/`, `fix/`, `docs/` o `chore/` y entra a `main` por Pull Request después de la auditoría (ver `.agent/rules/06-ramas.md`).
+
+## Despliegue
+Render (Free, `render.yaml`) + Neon + Upstash; guía paso a paso en `docs/DEPLOY.md`. Cada push a `main` corre `.github/workflows/deploy.yml`: tests (`ci.yml`) → `db:migrate` con la URL del dueño (secreto del environment `production`) → deploy hook de Render con `ref=<sha>`. Render tiene el auto-deploy apagado y solo conoce el rol `onepiece_app`. Las migraciones corren antes que el código nuevo: tienen que ser compatibles con la versión anterior.

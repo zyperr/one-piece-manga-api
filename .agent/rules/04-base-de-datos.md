@@ -9,7 +9,7 @@
 
 ## Permisos y conexión
 - La aplicación se conecta con un usuario de base de datos **sin** permisos de crear o borrar tablas (solo `SELECT`, `INSERT`, `UPDATE`, `DELETE` sobre sus tablas). Las migraciones y la semilla usan otro usuario (`DATABASE_MIGRATION_URL`, opcional; si falta se usa `DATABASE_URL`).
-- En producción la conexión usa TLS (`sslmode=require` en la URL).
+- En producción la conexión usa TLS con verificación del certificado (`sslmode=verify-full` en la URL; `require` también verifica con `pg` 8 pero imprime un aviso). Nunca `no-verify` ni `rejectUnauthorized: false`.
 - Las credenciales solo viven en variables de entorno; nunca en código, logs, tests ni mensajes de error.
 - Límites para que una consulta no tumbe el servidor: `statement_timeout` de 5 s, pool con máximo 10 conexiones, y toda consulta de listado con `LIMIT`.
 

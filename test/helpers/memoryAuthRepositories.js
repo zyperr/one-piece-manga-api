@@ -63,6 +63,16 @@ export function createMemoryAuthRepositories({ now = () => new Date() } = {}) {
             sessions.delete(idHash);
         },
 
+        async deleteExpired(at) {
+            let removed = 0;
+            for (const [idHash, session] of sessions) {
+                if (session.expiresAt > at) continue;
+                sessions.delete(idHash);
+                removed += 1;
+            }
+            return removed;
+        },
+
         async deleteExpiredForUser(userId) {
             for (const [idHash, session] of sessions) {
                 if (session.userId === userId && session.expiresAt <= now()) sessions.delete(idHash);

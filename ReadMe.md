@@ -89,11 +89,14 @@ Create your environment file and fill it in (see `.env.example`)
 | `RATE_LIMIT_AUTH` | no | Requests per window to the login flow (`/auth/github` and its callback, per IP) and to account changes (keys and `DELETE /account`, per user). Default `10`. |
 | `REDIS_URL` | no | Redis for the per-key and per-IP counters (`redis://localhost:6379` locally, `rediss://` with TLS in production). It may contain a password: never commit it. Without it the counters are kept in memory. |
 | `TRUST_PROXY` | no | Number of proxies in front of the server (integer >= 1). Leave it unset without a proxy. See [Rate limits](#rate-limits). |
+| `NODE_ENV` | no | Set to `production` in production: the server then refuses to start without `DATABASE_URL`, or with login enabled and an `APP_ORIGIN` that is not `https://`, and warns about a missing `REDIS_URL` or `TRUST_PROXY`. |
+| `DEBUG_IP` | no | Exactly `1` mounts the temporary `GET /debug/ip` (admin API key) used to measure `TRUST_PROXY` behind a proxy. Leave it unset otherwise. See [docs/DEPLOY.md](docs/DEPLOY.md). |
+| `PUPPETEER_SKIP_DOWNLOAD` | no | `true` when installing where no scraper will run (CI, Render): skips the Chromium download. |
 | `TEST_REDIS_URL` | no | Throwaway Redis for the Redis integration tests. Without it they are skipped. |
 
 Rate limit values that are not positive integers fall back to the default (with a warning).
 
-In production both URLs must end with `?sslmode=require` and `DATABASE_URL` must belong to a user that only has `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
+In production both URLs must end with `?sslmode=verify-full` (TLS with certificate check; `require` works too but the installed `pg` prints a security warning for it) and `DATABASE_URL` must belong to a user that only has `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
 
 Start the server
 
@@ -399,6 +402,10 @@ The window is `RATE_LIMIT_WINDOW_SECONDS` (default 60). `/` and `/health` do not
 ### TRUST_PROXY
 
 The limiter uses the IP that Express sees. Behind a proxy (e.g. Render) that is the proxy's IP unless you set `TRUST_PROXY` to the **exact** number of proxies in front of the server (an integer >= 1; `true` is not accepted). The risk goes both ways: with a number higher than the real one, or with `TRUST_PROXY` set when there is no proxy, anyone can fake their IP with the `X-Forwarded-For` header and skip the rate limit; with it unset behind a proxy, every client shares the proxy's IP and the limit is hit by everyone together. Leave it unset in local development, and in production check your host's documentation and which IP the server sees.
+
+## Deployment
+
+The API runs on Render (free web service) with Neon (PostgreSQL) and Upstash (Redis). `main` is production: every push to `main` runs the tests, applies the migrations from GitHub Actions and then calls Render's deploy hook; every Pull Request runs the same tests in CI. The step-by-step guide (accounts, database roles, secrets, the production OAuth callback, how to measure `TRUST_PROXY` and the final checks) is in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Login with GitHub
 

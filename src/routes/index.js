@@ -9,6 +9,7 @@ import { createSearchRouter } from "./search.routes.js";
 import { createHealthRouter } from "./health.routes.js";
 import { createAuthRouter, createAccountRouter } from "./auth.routes.js";
 import { createDocsRouter } from "./docs.routes.js";
+import { createDebugRouter } from "./debug.routes.js";
 
 export function createRouter(deps) {
     const router = Router();
@@ -43,6 +44,8 @@ export function createRouter(deps) {
 
     router.use(createDocsRouter(deps));
     router.use("/health", createHealthRouter(deps));
+    // temporary TRUST_PROXY diagnostic: not mounted at all (plain 404) unless DEBUG_IP=1
+    if (deps.debugIp) router.use("/debug", createDebugRouter(deps));
     // login and account (cookie-based): no CORS here, see createApp
     router.use("/auth", deps.authAvailable ? createAuthRouter(deps) : deps.authUnavailable);
     router.use("/account", deps.authAvailable ? createAccountRouter(deps) : deps.authUnavailable);
