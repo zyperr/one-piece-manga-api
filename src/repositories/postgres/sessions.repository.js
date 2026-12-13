@@ -23,6 +23,12 @@ export function createSessionsRepository(db) {
             await db.deleteFrom("sessions").where("id_hash", "=", idHash).execute();
         },
 
+        // Housekeeping for the whole table (run at startup and every few hours): how many rows were removed
+        async deleteExpired(now) {
+            const result = await db.deleteFrom("sessions").where("expires_at", "<=", now).executeTakeFirst();
+            return Number(result.numDeletedRows);
+        },
+
         async deleteExpiredForUser(userId) {
             await db.deleteFrom("sessions").where("user_id", "=", userId).where("expires_at", "<=", new Date()).execute();
         },

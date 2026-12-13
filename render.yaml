@@ -1,0 +1,47 @@
+# Render Blueprint: one free web service. The database (Neon) and Redis (Upstash) live outside Render.
+# Deploys are triggered from GitHub Actions (.github/workflows/deploy.yml) through the service's deploy hook,
+# after the tests and the migrations pass: that is why auto-deploy is off.
+# Variables with `sync: false` are asked for once, when the Blueprint creates the service; later changes and any
+# new variable are made in the Render dashboard (a later sync does not touch them).
+services:
+  - type: web
+    name: onepiece-manga-api
+    runtime: node
+    plan: free
+    # Render has no South America region: Virginia is the closest one
+    region: virginia
+    branch: main
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    # "off" in quotes: unquoted, YAML 1.1 reads it as the boolean false
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # puppeteer is installed (it is in dependencies) but only the scrapers use it: do not download Chrome
+      - key: PUPPETEER_SKIP_DOWNLOAD
+        value: "true"
+      # Secrets and per-environment values, loaded in the dashboard. DATABASE_URL is the limited user (onepiece_app).
+      # DATABASE_MIGRATION_URL is NOT here on purpose: migrations run from GitHub Actions.
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      # Number of proxies in front of the app: leave it empty at first and measure it (docs/DEPLOY.md)
+      - key: TRUST_PROXY
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_CALLBACK_URL
+        sync: false
+      - key: APP_ORIGIN
+        sync: false
+      - key: ADMIN_GITHUB_IDS
+        sync: false
+      - key: API_KEY_PEPPER
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false

@@ -44,9 +44,13 @@ const accountDir = fileURLToPath(new URL("../public/account", import.meta.url));
 const docsDir = fileURLToPath(new URL("../public/docs", import.meta.url));
 const swaggerUiDir = createRequire(import.meta.url)("swagger-ui-dist/absolute-path.js")();
 const SWAGGER_UI_FILES = new Set(["swagger-ui.css", "swagger-ui-bundle.js"]);
+const faviconFile = fileURLToPath(new URL("../public/favicon.svg", import.meta.url));
+// Static assets without a hash in their name (Swagger UI files, favicon): one day is the compromise between
+// not downloading them on every visit and picking up a new version after an upgrade
+const STATIC_ASSET_CACHE = "public, max-age=86400";
 
 // Builds the Express app from its dependencies (no listen, no env access): easy to test.
-export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000, authConfig, usersRepository, sessionsRepository, apiKeysRepository, githubClient, now = () => new Date(), trustProxy = false, rateLimitStore, ipShieldStore, rateLimits = {} }) {
+export function createApp({ chaptersRepository, volumesRepository, arcsRepository, charactersRepository, devilFruitsRepository, organizationsRepository, imageService, uploadMaxBytes = 5 * 1024 * 1024, coverWidth = 600, cacheMaxAge = 300, healthCheck = async () => {}, healthDatabase = "json", healthTimeoutMs = 2000, authConfig, usersRepository, sessionsRepository, apiKeysRepository, githubClient, now = () => new Date(), trustProxy = false, debugIp = false, rateLimitStore, ipShieldStore, rateLimits = {} }) {
     const app = express();
     // Only a number of proxies (never `true`): see TRUST_PROXY in the README
     if (typeof trustProxy === "number") app.set("trust proxy", trustProxy);
@@ -126,6 +130,8 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
         organizationsController,
         searchController,
         healthController,
+        debugIp,
+        trustProxy,
         authAvailable,
         authUnavailable,
         authController,
@@ -152,13 +158,25 @@ export function createApp({ chaptersRepository, volumesRepository, arcsRepositor
     const docsAssets = (req, res, next) => {
         const name = req.path.slice(1);
         if ((req.method !== "GET" && req.method !== "HEAD") || !SWAGGER_UI_FILES.has(name)) return next();
-        res.sendFile(path.join(swaggerUiDir, name));
+        res.set("Cache-Control", STATIC_ASSET_CACHE);
+        res.sendFile(path.join(swaggerUiDir, name), { cacheControl: false });
     };
     const docsPage = express.Router();
     docsPage.use(express.static(docsDir, { index: false, redirect: false, cacheControl: false }));
     docsPage.get("/", (req, res) => res.sendFile(path.join(docsDir, "index.html"), { cacheControl: false }));
     app.use("/docs/assets", docsAssets);
     app.use("/docs", docsPage);
+
+    // Favicon: the SVG one is linked from /docs and /account; browsers also ask for /favicon.ico by themselves,
+    // so it answers 204 (no icon, no 404 in the logs) with the same cache. Not documented in OpenAPI (not part of the API).
+    app.get("/favicon.svg", (req, res) => {
+        res.set("Cache-Control", STATIC_ASSET_CACHE);
+        res.sendFile(faviconFile, { cacheControl: false });
+    });
+    app.get("/favicon.ico", (req, res) => {
+        res.set("Cache-Control", STATIC_ASSET_CACHE);
+        res.status(204).end();
+    });
 
     app.use(notFound);
     app.use(errorHandler);

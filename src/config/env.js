@@ -84,6 +84,31 @@ export function parseTrustProxy(raw) {
     return value;
 }
 
+// Startup checks for NODE_ENV=production, from the parsed config and the raw env (pure: easy to test).
+// Returns { errors, warnings } as lists of messages. Errors stop the start; warnings are only logged.
+// The messages name variables, never their values.
+export function checkProductionConfig(config, env) {
+    const errors = [];
+    const warnings = [];
+    if (env.NODE_ENV !== "production") return { errors, warnings };
+
+    if (config.auth.enabled && !config.auth.appOrigin.startsWith("https://")) errors.push("APP_ORIGIN must start with https:// in production (the login cookies must be Secure)");
+    if (!config.databaseUrl) errors.push("DATABASE_URL is required in production");
+    if (!config.rateLimit.redisUrl) warnings.push("REDIS_URL is not set: the rate limit is kept in memory (per process)");
+    if (config.trustProxy === false) warnings.push("TRUST_PROXY is not set (or invalid): every client will look like the proxy's IP to the rate limit");
+    if (env.DATABASE_MIGRATION_URL) warnings.push("DATABASE_MIGRATION_URL is set: the web service should not hold the credentials of the database owner (migrate from CI)");
+    return { errors, warnings };
+}
+
+// First log line once the server listens: the port, and the public origin when there is one (never "localhost" then)
+export function listenMessage(config) {
+    const where = config.auth.appOrigin || `http://localhost:${config.port}`;
+    return `One Piece API listening on port ${config.port} (${where})`;
+}
+
+// DEBUG_IP: only the exact value "1" turns the temporary diagnostic route on (pure: easy to test)
+export const parseDebugIp = (raw) => raw === "1";
+
 export const config = {
     rootDir,
     port: Number(process.env.PORT) || 8080,
@@ -99,6 +124,8 @@ export const config = {
     auth: buildAuthConfig(process.env),
     rateLimit: buildRateLimitConfig(process.env),
     trustProxy: parseTrustProxy(process.env.TRUST_PROXY),
+    // Temporary GET /debug/ip (admin key) to measure TRUST_PROXY
+    debugIp: parseDebugIp(process.env.DEBUG_IP),
     cloudinary: {
         // Either CLOUDINARY_URL (cloudinary://key:secret@cloud) or the three variables below
         url: process.env.CLOUDINARY_URL || "",

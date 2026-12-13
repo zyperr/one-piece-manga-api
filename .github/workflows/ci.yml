@@ -1,0 +1,84 @@
+name: CI
+
+# Runs on every Pull Request, and is reused by deploy.yml (workflow_call) before a deploy.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still going
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      # Throwaway services with fake credentials: they only live during this job
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: onepiece
+          POSTGRES_PASSWORD: onepiece
+          POSTGRES_DB: onepiece
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U onepiece -d onepiece"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # The tests never launch a browser (puppeteer is only used by the scrapers): do not download Chrome
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The migrations grant privileges to onepiece_app, so the role must exist before the tests run them
+      - name: Create the limited database role
+        env:
+          PGPASSWORD: onepiece
+        run: psql -v ON_ERROR_STOP=1 -h localhost -U onepiece -d onepiece -f docker/postgres/init.sql
+
+      - name: Test
+        shell: bash
+        env:
+          TEST_DATABASE_URL: postgres://onepiece:onepiece@localhost:5432/onepiece
+          TEST_REDIS_URL: redis://localhost:6379
+        run: pnpm test 2>&1 | tee test-output.txt
+
+      # The integration tests skip themselves without the two URLs above: a skipped test would hide a broken setup.
+      # `node --test` ends with a summary ("# skipped N" in TAP, "ℹ skipped N" in spec): it must say 0.
+      - name: Fail if any test was skipped
+        shell: bash
+        run: |
+          if ! grep -Eq '^(# |ℹ )skipped 0$' test-output.txt; then
+            echo "::error::Some tests were skipped (or the summary is missing): the integration tests must run in CI"
+            grep -E '^(# |ℹ )(tests|pass|fail|skipped)' test-output.txt || true
+            exit 1
+          fi
